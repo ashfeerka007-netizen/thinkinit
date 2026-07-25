@@ -59,7 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <ThinkinITLogo size="md" />
+            <ThinkinITLogo size="lg" />
           </Link>
 
           {/* Desktop Navigation Links */}
