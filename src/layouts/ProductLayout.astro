@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
-import DeviceMockup from '@/components/common/DeviceMockup.astro';
+import ProductVisual from '@/components/visuals/ProductVisual.astro';
 import CtaSection from '@/components/common/CtaSection.astro';
 import { FaqAccordion } from '@/components/common/FaqAccordion';
 import { IconMap } from '@/components/common/IconMap';
@@ -60,30 +60,30 @@ const softwareSchema = {
   whatsappMessage={product.whatsappMessage}
 >
   {/* 1. Product Hero */}
-  <section class="bg-navy bg-tech-grid text-white py-16 lg:py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="bg-obsidian-ambient bg-tech-grid-faint text-white py-14 lg:py-20">
+    <div class="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
       <Breadcrumbs items={breadcrumbs} dark={true} />
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-deep border border-slate-700 text-xs font-bold uppercase tracking-wider text-brand-cyan">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-midnight border border-white/10 text-xs font-semibold uppercase tracking-wider text-lavender">
             <IconMap name={product.iconName} className="w-4 h-4" />
             <span>{product.name}</span>
           </div>
           <h1 class="text-page-title text-white">{product.heroHeading}</h1>
-          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
             {product.overview}
           </p>
           <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
             <a
               href={`/request-demo/?product=${product.id}`}
-              class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white text-sm sm:text-base font-semibold transition-colors"
+              class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-xl bg-violet-primary hover:bg-violet-deep text-white text-sm sm:text-base font-semibold transition-colors"
             >
               <span>Request a Demo</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <a
               href="/contact/"
-              class="inline-flex items-center justify-center min-h-[48px] px-7 py-3.5 rounded-xl border border-slate-600 hover:border-slate-400 bg-slate-deep/70 text-white text-sm sm:text-base font-semibold transition-colors"
+              class="inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-xl border border-white/15 hover:border-white/35 bg-midnight/75 text-white text-sm sm:text-base font-semibold transition-colors"
             >
               Contact for Pricing
             </a>
@@ -91,8 +91,8 @@ const softwareSchema = {
         </div>
 
         {/* 6. Illustrative Interface Preview */}
-        <div class="lg:col-span-5">
-          <DeviceMockup variant={mockupVariant} />
+        <div class="lg:col-span-6">
+          <ProductVisual variant={mockupVariant} />
         </div>
       </div>
     </div>
@@ -234,7 +234,7 @@ const softwareSchema = {
       <h2 class="text-section-title text-text-primary text-center mb-10">
         Product Questions
       </h2>
-      <FaqAccordion client:visible items={product.faqs} idPrefix={product.id} />
+      <FaqAccordion client:idle items={product.faqs} idPrefix={product.id} />
     </div>
   </section>
 

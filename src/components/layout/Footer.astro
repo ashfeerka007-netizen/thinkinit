@@ -6,32 +6,42 @@ const currentYear = new Date().getFullYear();
 const whatsappUrl = buildWhatsAppUrl();
 ---
 
-<footer class="bg-navy text-slate-300 border-t border-slate-800">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
+<footer class="relative bg-obsidian text-slate-300 border-t border-white/10 overflow-hidden">
+  {/* Subtle decorative background wordmark */}
+  <div
+    class="pointer-events-none select-none absolute inset-x-0 -bottom-6 flex justify-center overflow-hidden"
+    aria-hidden="true"
+  >
+    <span class="font-heading font-extrabold text-[18vw] lg:text-[13rem] leading-none tracking-tighter text-white/[0.025] whitespace-nowrap">
+      ThinkinIT
+    </span>
+  </div>
+
+  <div class="relative z-10 max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
       {/* Column 1: Company */}
       <div class="sm:col-span-2 lg:col-span-1 space-y-4">
         <a href="/" class="inline-block" aria-label="ThinkinIT Technologies Home">
           <img
             src="/images/brand/logo-dark.png"
             alt="ThinkinIT Technologies"
-            width="150"
-            height="48"
-            class="h-10 w-auto object-contain"
+            width="175"
+            height="56"
+            class="h-11 w-auto object-contain"
             loading="lazy"
           />
         </a>
         <p class="text-sm text-slate-400 leading-relaxed">
           Practical, intelligent, and scalable software products and custom digital solutions built around real business workflows.
         </p>
-        <p class="text-xs font-semibold tracking-wider uppercase text-brand-cyan">
+        <p class="text-xs font-semibold tracking-wider uppercase text-lavender">
           {siteConfig.tagline}
         </p>
       </div>
 
       {/* Column 2: Products */}
-      <div class="space-y-4">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-white">Products</h3>
+      <div class="space-y-3.5">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Products</h3>
         <ul class="space-y-2.5 text-sm">
           <li>
             <a href="/products/gym-management-software/" class="text-slate-400 hover:text-white transition-colors">
@@ -49,16 +59,16 @@ const whatsappUrl = buildWhatsAppUrl();
             </a>
           </li>
           <li>
-            <a href="/products/" class="text-brand-cyan hover:underline transition-colors text-xs font-medium">
-              All Software Products →
+            <a href="/products/" class="text-lavender hover:text-white transition-colors text-xs font-medium">
+              All Products ↗
             </a>
           </li>
         </ul>
       </div>
 
       {/* Column 3: Services */}
-      <div class="space-y-4">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-white">Services</h3>
+      <div class="space-y-3.5">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Services</h3>
         <ul class="space-y-2.5 text-sm">
           <li>
             <a href="/services/custom-website-development/" class="text-slate-400 hover:text-white transition-colors">
@@ -94,14 +104,14 @@ const whatsappUrl = buildWhatsAppUrl();
       </div>
 
       {/* Column 4: Company Links */}
-      <div class="space-y-4">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-white">Company</h3>
+      <div class="space-y-3.5">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Company</h3>
         <ul class="space-y-2.5 text-sm">
           <li>
             <a href="/about/" class="text-slate-400 hover:text-white transition-colors">About</a>
           </li>
           <li>
-            <a href="/portfolio/" class="text-slate-400 hover:text-white transition-colors">Portfolio</a>
+            <a href="/portfolio/" class="text-slate-400 hover:text-white transition-colors">Our Work</a>
           </li>
           <li>
             <a href="/contact/" class="text-slate-400 hover:text-white transition-colors">Contact</a>
@@ -116,8 +126,8 @@ const whatsappUrl = buildWhatsAppUrl();
       </div>
 
       {/* Column 5: Contact */}
-      <div class="space-y-4">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-white">Contact</h3>
+      <div class="space-y-3.5">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Contact</h3>
         <ul class="space-y-3 text-sm">
           {siteConfig.email && (
             <li>
@@ -125,7 +135,7 @@ const whatsappUrl = buildWhatsAppUrl();
                 href={`mailto:${siteConfig.email}`}
                 class="flex items-start gap-2.5 text-slate-400 hover:text-white transition-colors"
               >
-                <Mail className="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" aria-hidden="true" />
+                <Mail className="w-4 h-4 text-lavender shrink-0 mt-0.5" aria-hidden="true" />
                 <span class="break-all">{siteConfig.email}</span>
               </a>
             </li>
@@ -136,7 +146,7 @@ const whatsappUrl = buildWhatsAppUrl();
                 href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}
                 class="flex items-start gap-2.5 text-slate-400 hover:text-white transition-colors"
               >
-                <Phone className="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" aria-hidden="true" />
+                <Phone className="w-4 h-4 text-lavender shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{siteConfig.phone}</span>
               </a>
             </li>
@@ -155,7 +165,7 @@ const whatsappUrl = buildWhatsAppUrl();
             </li>
           )}
           <li class="flex items-start gap-2.5 text-slate-400">
-            <MapPin className="w-4 h-4 text-brand-blue shrink-0 mt-0.5" aria-hidden="true" />
+            <MapPin className="w-4 h-4 text-lavender shrink-0 mt-0.5" aria-hidden="true" />
             <span>{siteConfig.locationLabel}</span>
           </li>
         </ul>
@@ -178,7 +188,7 @@ const whatsappUrl = buildWhatsAppUrl();
     </div>
 
     {/* Bottom Bar */}
-    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+    <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <p>© {currentYear} {siteConfig.companyName}. All rights reserved.</p>
       <div class="flex items-center gap-6">
         <a href="/privacy-policy/" class="hover:text-white transition-colors">

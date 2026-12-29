@@ -1,0 +1,144 @@
+---
+import { Activity, CheckCircle2, Layers, ShieldCheck, Smartphone } from 'lucide-react';
+---
+
+<div
+  class="relative w-full max-w-[620px] mx-auto lg:ml-auto sm:pb-6 sm:pr-3 select-none"
+  role="img"
+  aria-label="ThinkinIT Business Software Suite — Concept Preview showing desktop workspace, analytics chart, and mobile companion interface"
+>
+  {/* Subtle ambient glow behind composition */}
+  <div
+    class="absolute -inset-6 bg-radial from-violet-primary/25 via-indigo-accent/10 to-transparent blur-2xl pointer-events-none"
+    aria-hidden="true"
+  ></div>
+
+  {/* Main Desktop Software Interface */}
+  <div class="relative rounded-2xl border border-white/12 bg-midnight/95 shadow-2xl overflow-hidden backdrop-blur-sm">
+    {/* Window Header */}
+    <div class="flex items-center justify-between px-4 py-3 bg-obsidian/90 border-b border-white/10">
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5" aria-hidden="true">
+          <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+        </div>
+        <span class="ml-2 text-xs font-medium text-slate-300">ThinkinIT Operations Console</span>
+      </div>
+      <span class="px-2 py-0.5 rounded-md bg-violet-primary/15 border border-lavender/25 text-[10px] font-semibold tracking-wide text-lavender whitespace-nowrap shrink-0">
+        Concept Preview
+      </span>
+    </div>
+
+    {/* App Body with Sidebar + Main Canvas */}
+    <div class="grid grid-cols-12 min-h-[290px] sm:min-h-[320px]">
+      {/* Sidebar */}
+      <div class="hidden sm:flex sm:col-span-3 flex-col justify-between p-3.5 border-r border-white/8 bg-obsidian/50">
+        <div class="space-y-1.5">
+          <div class="px-2.5 py-1.5 rounded-lg bg-violet-primary/20 border border-lavender/25 text-[11px] font-semibold text-white flex items-center gap-2">
+            <Layers className="w-3.5 h-3.5 text-lavender" aria-hidden="true" />
+            <span>Overview</span>
+          </div>
+          <div class="px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400">Memberships</div>
+          <div class="px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400">Orders &amp; Billing</div>
+          <div class="px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400">Live Queue</div>
+          <div class="px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400">Reports</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-deep/70 border border-white/8">
+          <div class="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-400">
+            <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>System Ready</span>
+          </div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Role-based access</div>
+        </div>
+      </div>
+
+      {/* Main Canvas */}
+      <div class="col-span-12 sm:col-span-9 p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-[11px] text-slate-400">Daily Operations</div>
+            <div class="text-sm font-semibold text-white">Unified Workflow View</div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[10px] font-semibold text-emerald-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Synced
+          </span>
+        </div>
+
+        {/* Visual SVG Activity Curve */}
+        <div class="rounded-xl bg-obsidian/70 border border-white/8 p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-medium text-slate-300 flex items-center gap-1.5">
+              <Activity className="w-3.5 h-3.5 text-lavender" aria-hidden="true" />
+              <span>Operational Throughput</span>
+            </span>
+            <span class="text-[10px] text-slate-400">Illustrative Trend</span>
+          </div>
+          <svg viewBox="0 0 320 72" class="w-full h-16 overflow-visible" aria-hidden="true">
+            <defs>
+              <linearGradient id="heroCurveFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#7C3AED" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0 58 C 40 52, 65 36, 105 40 C 145 44, 170 20, 215 24 C 255 28, 285 10, 320 8 L 320 72 L 0 72 Z"
+              fill="url(#heroCurveFill)"
+            />
+            <path
+              d="M0 58 C 40 52, 65 36, 105 40 C 145 44, 170 20, 215 24 C 255 28, 285 10, 320 8"
+              fill="none"
+              stroke="#A78BFA"
+              stroke-width="2.25"
+              stroke-linecap="round"
+            />
+            <circle cx="215" cy="24" r="3.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
+            <circle cx="320" cy="8" r="3.5" fill="#06B6D4" />
+          </svg>
+        </div>
+
+        {/* Module Status Pills */}
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-xl bg-slate-deep/60 border border-white/8">
+            <div class="text-[10px] text-slate-400">Subscriptions &amp; Dues</div>
+            <div class="text-xs font-semibold text-white mt-0.5 flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-lavender" aria-hidden="true" />
+              <span>Automated Tracking</span>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-deep/60 border border-white/8">
+            <div class="text-[10px] text-slate-400">Billing &amp; Ledgers</div>
+            <div class="text-xs font-semibold text-white mt-0.5 flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-brand-cyan" aria-hidden="true" />
+              <span>Structured Records</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {/* Secondary Floating Mobile App Interface */}
+  <div class="hidden sm:block absolute bottom-0 right-0 w-44 rounded-2xl border border-white/15 bg-slate-deep/95 p-3 shadow-2xl backdrop-blur-md animate-float-subtle">
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/10">
+      <span class="inline-flex items-center gap-1.5 text-[10px] font-semibold text-white">
+        <Smartphone className="w-3 h-3 text-lavender" aria-hidden="true" />
+        <span>Mobile Companion</span>
+      </span>
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+    </div>
+    <div class="space-y-1.5">
+      <div class="p-2 rounded-lg bg-obsidian/80 border border-white/8">
+        <div class="text-[9px] text-slate-400">Live Queue Token</div>
+        <div class="text-xs font-bold text-white mt-0.5">Active &amp; Visible</div>
+      </div>
+      <div class="p-2 rounded-lg bg-obsidian/80 border border-white/8 flex items-center justify-between">
+        <span class="text-[10px] text-slate-300">Order Status</span>
+        <span class="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-violet-primary/25 text-lavender">
+          Ready
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

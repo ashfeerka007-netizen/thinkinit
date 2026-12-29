@@ -1,6 +1,6 @@
 ---
 import { buildWhatsAppUrl } from '@/config/site';
-import { ArrowRight, MessageSquare } from 'lucide-react';
+import { ArrowUpRight, MessageSquare } from 'lucide-react';
 
 interface Props {
   heading?: string;
@@ -13,39 +13,46 @@ interface Props {
 }
 
 const {
-  heading = "Let's Build Something Great Together.",
-  description = 'Whether you need a business management application, a professional website or a completely customised software solution, we are ready to understand your requirements.',
-  primaryLabel = 'Discuss Your Project',
-  primaryHref = '/contact/',
+  heading = "Have an idea?\nLet's build it.",
+  description = 'Tell us what your business needs. We will help you explore the right digital solution.',
+  primaryLabel = 'Start Your Project',
+  primaryHref = '/get-a-quote/',
   secondaryLabel = 'Request a Demo',
   secondaryHref = '/request-demo/',
   whatsappMessage,
 } = Astro.props;
 
 const whatsappUrl = buildWhatsAppUrl(whatsappMessage);
+const headingLines = heading.split('\n');
 ---
 
-<section class="relative bg-navy bg-tech-grid py-20 lg:py-28 overflow-hidden">
-  <div
-    class="absolute inset-0 bg-gradient-to-br from-brand-blue/10 via-transparent to-brand-cyan/10 pointer-events-none"
-    aria-hidden="true"
-  ></div>
-  <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <h2 class="text-section-title text-white">{heading}</h2>
+<section class="relative bg-obsidian-ambient bg-tech-grid-faint text-white py-20 lg:py-24 overflow-hidden">
+  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-page-title text-white">
+      {headingLines.map((line, i) => (
+        <>
+          {i > 0 && <br />}
+          <span class={i === 1 ? 'text-lavender' : ''}>{line}</span>
+        </>
+      ))}
+    </h2>
     <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
       {description}
     </p>
-    <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
       <a
         href={primaryHref}
-        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white text-sm sm:text-base font-semibold shadow-lg transition-colors"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-xl bg-violet-primary hover:bg-violet-deep text-white text-sm sm:text-base font-semibold shadow-lg transition-all duration-200 group"
       >
         <span>{primaryLabel}</span>
-        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        <ArrowUpRight
+          className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          aria-hidden="true"
+        />
       </a>
       <a
         href={secondaryHref}
-        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 rounded-xl border border-slate-600 hover:border-slate-400 bg-slate-deep/60 text-white text-sm sm:text-base font-semibold transition-colors"
+        class="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-xl border border-white/15 hover:border-white/30 bg-midnight/80 text-white text-sm sm:text-base font-semibold transition-colors duration-200"
       >
         <span>{secondaryLabel}</span>
       </a>
@@ -54,7 +61,7 @@ const whatsappUrl = buildWhatsAppUrl(whatsappMessage);
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-sm sm:text-base font-semibold transition-colors"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl border border-emerald-500/35 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-sm sm:text-base font-semibold transition-colors"
         >
           <MessageSquare className="w-4 h-4" aria-hidden="true" />
           <span>WhatsApp Us</span>

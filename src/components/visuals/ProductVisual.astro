@@ -1,0 +1,149 @@
+---
+interface Props {
+  variant: 'gym' | 'laundry' | 'salon';
+}
+
+const { variant } = Astro.props;
+---
+
+{variant === 'gym' && (
+  <div
+    class="rounded-2xl border border-white/12 bg-obsidian/90 p-4 sm:p-5 shadow-2xl"
+    role="img"
+    aria-label="Gym Management Software Concept Preview"
+  >
+    <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-violet-primary"></span>
+        <span class="text-xs font-semibold text-white">Gym &amp; Membership Console</span>
+      </div>
+      <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-medium text-lavender">
+        Concept Preview
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+      <div class="sm:col-span-7 rounded-xl bg-midnight border border-white/8 p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-medium text-slate-300">Weekly Check-ins</span>
+          <span class="text-[10px] text-lavender font-semibold">Attendance Log</span>
+        </div>
+        <div class="flex items-end gap-2 h-20 pt-2" aria-hidden="true">
+          {[42, 68, 56, 84, 72, 90, 62].map((h, i) => (
+            <div class="flex-1 flex flex-col items-center gap-1">
+              <div
+                class={`w-full rounded-t-md ${i === 5 ? 'bg-violet-primary' : 'bg-violet-primary/35'}`}
+                style={`height: ${h}%`}
+              ></div>
+              <span class="text-[9px] text-slate-500">
+                {['M', 'T', 'W', 'T', 'F', 'S', 'S'][i]}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="sm:col-span-5 space-y-2.5">
+        <div class="rounded-xl bg-midnight border border-white/8 p-3">
+          <div class="text-[10px] text-slate-400">Subscriptions</div>
+          <div class="text-xs font-semibold text-white mt-0.5">Renewal Alerts</div>
+          <div class="mt-2 h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full w-3/4 rounded-full bg-lavender"></div>
+          </div>
+        </div>
+        <div class="rounded-xl bg-midnight border border-white/8 p-3">
+          <div class="text-[10px] text-slate-400">Fee Ledger</div>
+          <div class="text-xs font-semibold text-emerald-300 mt-0.5">Dues &amp; Expenses</div>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+
+{variant === 'laundry' && (
+  <div
+    class="rounded-2xl border border-indigo-200/80 bg-white p-4 shadow-sm"
+    role="img"
+    aria-label="Laundry Management Application Concept Preview"
+  >
+    <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-100">
+      <span class="text-xs font-semibold text-text-primary">Order Pipeline</span>
+      <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-accent text-[10px] font-semibold">
+        Concept Preview
+      </span>
+    </div>
+
+    <div class="grid grid-cols-4 gap-1.5 mb-3 text-center">
+      {['Intake', 'Washing', 'Pressing', 'Ready'].map((stage, i) => (
+        <div
+          class={`py-1.5 px-1 rounded-lg text-[10px] font-semibold ${
+            i === 3
+              ? 'bg-indigo-accent text-white'
+              : 'bg-cloud text-text-secondary border border-border-slate'
+          }`}
+        >
+          {stage}
+        </div>
+      ))}
+    </div>
+
+    <div class="space-y-2">
+      <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-cloud border border-border-slate text-xs">
+        <div>
+          <div class="font-semibold text-text-primary">Garment Batch #104</div>
+          <div class="text-[10px] text-text-secondary">Wash &amp; Steam Press</div>
+        </div>
+        <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-status-success text-[10px] font-semibold">
+          Ready
+        </span>
+      </div>
+      <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-cloud border border-border-slate text-xs">
+        <div>
+          <div class="font-semibold text-text-primary">Dry Clean Order #105</div>
+          <div class="text-[10px] text-text-secondary">Balance Tracked</div>
+        </div>
+        <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-accent text-[10px] font-semibold">
+          Billing
+        </span>
+      </div>
+    </div>
+  </div>
+)}
+
+{variant === 'salon' && (
+  <div
+    class="rounded-2xl border border-purple-200/80 bg-white p-4 shadow-sm"
+    role="img"
+    aria-label="Salon Queue Management Concept Preview"
+  >
+    <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-100">
+      <span class="text-xs font-semibold text-text-primary">Live Token &amp; Chair Queue</span>
+      <span class="px-2 py-0.5 rounded bg-lavender-soft text-violet-deep text-[10px] font-semibold">
+        Concept Preview
+      </span>
+    </div>
+
+    <div class="grid grid-cols-12 gap-3 items-stretch">
+      <div class="col-span-5 rounded-xl bg-obsidian text-white p-3 flex flex-col justify-between">
+        <div>
+          <div class="text-[9px] uppercase tracking-wider text-lavender">Token</div>
+          <div class="text-xl font-extrabold mt-0.5">#A-12</div>
+        </div>
+        <div class="pt-2 border-t border-white/10 text-[10px] text-slate-300">
+          Est. Wait Visible
+        </div>
+      </div>
+
+      <div class="col-span-7 space-y-1.5">
+        <div class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-lavender-soft/50 text-xs">
+          <span class="font-semibold text-text-primary">Chair 01 • Stylist</span>
+          <span class="text-[10px] font-semibold text-violet-deep">In Service</span>
+        </div>
+        <div class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-cloud border border-border-slate text-xs">
+          <span class="font-medium text-text-primary">Token #A-13</span>
+          <span class="text-[10px] text-text-secondary">Next Up</span>
+        </div>
+      </div>
+    </div>
+  </div>
+)}

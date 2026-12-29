@@ -8,42 +8,48 @@ const stages = [
   {
     number: '02',
     title: 'Design',
-    description: 'Define the solution architecture and create intuitive user experiences.',
+    description: 'Define solution architecture and intuitive user experiences.',
   },
   {
     number: '03',
     title: 'Develop',
-    description: 'Build the software using appropriate, maintainable technologies.',
+    description: 'Build software using appropriate, maintainable technologies.',
   },
   {
     number: '04',
     title: 'Test & Launch',
-    description: 'Validate functionality, performance and usability before deployment.',
+    description: 'Validate functionality, performance and usability before release.',
   },
   {
     number: '05',
     title: 'Support & Improve',
-    description:
-      'Provide agreed support and continuously improve the solution according to evolving requirements.',
+    description: 'Provide agreed support and evolve with your requirements.',
   },
 ];
 ---
 
 <div class="relative">
-  {/* Desktop horizontal connector */}
+  {/* Thin horizontal connector on desktop */}
   <div
-    class="hidden lg:block absolute top-7 left-[10%] right-[10%] h-0.5 bg-border-slate"
+    class="hidden lg:block absolute top-6 left-[8%] right-[8%] h-px bg-border-slate"
     aria-hidden="true"
   ></div>
 
   <ol class="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-5">
-    {stages.map((stage) => (
-      <li class="relative flex lg:flex-col items-start lg:items-center gap-4 lg:gap-0 lg:text-center">
-        <div class="relative z-10 w-14 h-14 rounded-2xl bg-navy text-white font-heading font-bold text-base flex items-center justify-center shadow-sm shrink-0 border-4 border-surface-cloud">
+    {stages.map((stage, idx) => (
+      <li class="relative flex lg:flex-col items-start gap-4 lg:gap-0">
+        {/* Vertical connector on mobile */}
+        {idx < stages.length - 1 && (
+          <div
+            class="lg:hidden absolute left-6 top-12 bottom-[-24px] w-px bg-border-slate"
+            aria-hidden="true"
+          ></div>
+        )}
+        <div class="relative z-10 inline-flex items-center justify-center w-12 h-12 rounded-xl bg-obsidian text-white font-heading font-bold text-sm border border-white/10 shadow-xs shrink-0">
           {stage.number}
         </div>
         <div class="lg:mt-5">
-          <h3 class="text-lg font-bold text-text-primary">{stage.title}</h3>
+          <h3 class="text-base sm:text-lg font-bold text-text-primary">{stage.title}</h3>
           <p class="mt-1.5 text-sm text-text-secondary leading-relaxed">{stage.description}</p>
         </div>
       </li>

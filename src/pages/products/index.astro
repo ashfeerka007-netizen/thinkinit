@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
-import DeviceMockup from '@/components/common/DeviceMockup.astro';
+import ProductVisual from '@/components/visuals/ProductVisual.astro';
 import CtaSection from '@/components/common/CtaSection.astro';
 import { IconMap } from '@/components/common/IconMap';
 import { products } from '@/data/products';
@@ -20,15 +20,15 @@ const breadcrumbs = [
   breadcrumbs={breadcrumbs}
 >
   {/* Hero */}
-  <section class="bg-navy bg-tech-grid text-white py-16 lg:py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="bg-obsidian-ambient bg-tech-grid-faint text-white py-14 lg:py-20">
+    <div class="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
       <Breadcrumbs items={breadcrumbs} dark={true} />
       <div class="max-w-3xl">
-        <p class="text-xs font-bold uppercase tracking-widest text-brand-cyan mb-3">
-          OUR SOFTWARE PRODUCTS
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-lavender mb-3">
+          OUR SOFTWARE ECOSYSTEM
         </p>
         <h1 class="text-page-title text-white">Software Designed for the Way You Work.</h1>
-        <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
+        <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
           Discover industry-focused applications built to simplify everyday business operations.
         </p>
       </div>
@@ -115,7 +115,7 @@ const breadcrumbs = [
               </div>
 
               <div class={`lg:col-span-5 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
-                <DeviceMockup variant={mockupVariant} />
+                <ProductVisual variant={mockupVariant} />
               </div>
             </div>
           </article>

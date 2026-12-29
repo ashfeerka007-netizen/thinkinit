@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
 import ProcessTimeline from '@/components/common/ProcessTimeline.astro';
+import ServiceVisual from '@/components/visuals/ServiceVisual.astro';
 import PortfolioMockup from '@/components/portfolio/PortfolioMockup.astro';
 import CtaSection from '@/components/common/CtaSection.astro';
 import { FaqAccordion } from '@/components/common/FaqAccordion';
@@ -53,30 +54,45 @@ const serviceSchema = {
   whatsappMessage={service.whatsappMessage}
 >
   {/* Service Hero */}
-  <section class="bg-navy bg-tech-grid text-white py-16 lg:py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="bg-obsidian-ambient bg-tech-grid-faint text-white py-14 lg:py-20">
+    <div class="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
       <Breadcrumbs items={breadcrumbs} dark={true} />
-      <div class="max-w-3xl space-y-5">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-deep border border-slate-700 text-xs font-bold uppercase tracking-wider text-brand-cyan">
-          <IconMap name={service.iconName} className="w-4 h-4" />
-          <span>{service.name}</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-midnight border border-white/10 text-xs font-semibold uppercase tracking-wider text-lavender">
+            <IconMap name={service.iconName} className="w-4 h-4" />
+            <span>{service.name}</span>
+          </div>
+          <h1 class="text-page-title text-white">{service.heroHeading}</h1>
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">{service.description}</p>
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <a
+              href={`/get-a-quote/?service=${service.id}`}
+              class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-xl bg-violet-primary hover:bg-violet-deep text-white text-sm sm:text-base font-semibold transition-colors"
+            >
+              <span>Get a Quote</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a
+              href="/contact/"
+              class="inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-xl border border-white/15 hover:border-white/35 bg-midnight/75 text-white text-sm sm:text-base font-semibold transition-colors"
+            >
+              Discuss Requirements
+            </a>
+          </div>
         </div>
-        <h1 class="text-page-title text-white">{service.heroHeading}</h1>
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed">{service.description}</p>
-        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
-          <a
-            href={`/get-a-quote/?service=${service.id}`}
-            class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white text-sm sm:text-base font-semibold transition-colors"
-          >
-            <span>Get a Quote</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </a>
-          <a
-            href="/contact/"
-            class="inline-flex items-center justify-center min-h-[48px] px-7 py-3.5 rounded-xl border border-slate-600 hover:border-slate-400 bg-slate-deep/70 text-white text-sm sm:text-base font-semibold transition-colors"
-          >
-            Discuss Requirements
-          </a>
+        <div class="lg:col-span-5">
+          <ServiceVisual
+            variant={
+              service.id as
+                | 'resort-homestay-websites'
+                | 'custom-websites'
+                | 'accounting-software'
+                | 'business-management'
+                | 'delivery-management'
+                | 'custom-software'
+            }
+          />
         </div>
       </div>
     </div>
@@ -206,7 +222,7 @@ const serviceSchema = {
   <section class="bg-white py-16 lg:py-20">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-section-title text-text-primary text-center mb-10">Common Questions</h2>
-      <FaqAccordion client:visible items={service.faqs} idPrefix={service.id} />
+      <FaqAccordion client:idle items={service.faqs} idPrefix={service.id} />
     </div>
   </section>
 

@@ -84,7 +84,7 @@ export const mainNavigation: NavItem[] = [
     ],
   },
   {
-    label: 'Portfolio',
+    label: 'Our Work',
     href: '/portfolio/',
   },
   {

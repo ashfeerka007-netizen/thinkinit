@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react';
+import { ChevronDown, Menu, X, ArrowUpRight } from 'lucide-react';
 import { mainNavigation } from '@/data/navigation';
 import { IconMap } from '@/components/common/IconMap';
 
@@ -11,6 +11,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<Record<string, boolean>>({});
+  const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
   const normalizePath = (path: string) => (path === '/' ? '/' : path.replace(/\/+$/, '') + '/');
@@ -21,6 +22,13 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
     if (target === '/') return activePath === '/';
     return activePath.startsWith(target);
   };
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -45,11 +53,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
   }, []);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
@@ -66,22 +70,26 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-border-slate"
+      className={`sticky top-0 z-50 w-full transition-colors duration-200 border-b ${
+        scrolled
+          ? 'bg-white/90 backdrop-blur-md border-border-slate/90'
+          : 'bg-white/98 backdrop-blur-xs border-border-slate/60'
+      }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
-          {/* Brand Logo */}
+      <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-[72px] lg:h-[78px]">
+          {/* Prominent Brand Logo */}
           <a
             href="/"
-            className="flex items-center gap-3 shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-brand-blue"
+            className="flex items-center shrink-0 rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-violet-primary"
             aria-label="ThinkinIT Technologies Home"
           >
             <img
               src="/images/brand/logo.png"
               alt="ThinkinIT Technologies"
-              width="160"
-              height="52"
-              className="h-10 lg:h-12 w-auto object-contain"
+              width="210"
+              height="68"
+              className="h-12 sm:h-13 lg:h-14 w-auto object-contain"
             />
           </a>
 
@@ -98,10 +106,10 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
                     key={item.label}
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
                       active
-                        ? 'text-brand-blue bg-blue-50/80'
-                        : 'text-text-primary hover:text-brand-blue hover:bg-surface-cloud'
+                        ? 'text-violet-deep bg-lavender-soft/60'
+                        : 'text-text-primary/85 hover:text-text-primary hover:bg-cloud'
                     }`}
                   >
                     {item.label}
@@ -114,18 +122,18 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
                   <button
                     type="button"
                     aria-expanded={isOpen}
-                    aria-controls={`dropdown-${item.label.toLowerCase()}`}
+                    aria-controls={`dropdown-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                     onClick={() => toggleDropdown(item.label)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-200 cursor-pointer ${
                       active || isOpen
-                        ? 'text-brand-blue bg-blue-50/80'
-                        : 'text-text-primary hover:text-brand-blue hover:bg-surface-cloud'
+                        ? 'text-violet-deep bg-lavender-soft/60'
+                        : 'text-text-primary/85 hover:text-text-primary hover:bg-cloud'
                     }`}
                   >
                     <span>{item.label}</span>
                     <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-violet-primary' : ''
                       }`}
                       aria-hidden="true"
                     />
@@ -133,32 +141,49 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
 
                   {isOpen && item.children && (
                     <div
-                      id={`dropdown-${item.label.toLowerCase()}`}
-                      className="absolute left-0 top-full mt-2 w-80 bg-white rounded-2xl shadow-xl border border-border-slate p-2 z-50"
+                      id={`dropdown-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                      className={`absolute left-1/2 -translate-x-1/2 top-full mt-2.5 bg-white rounded-2xl shadow-xl border border-border-slate p-3 z-50 ${
+                        item.children.length > 4 ? 'w-[600px]' : 'w-[360px]'
+                      }`}
                       role="region"
                       aria-label={`${item.label} submenu`}
                     >
-                      <div className="space-y-1">
+                      <div
+                        className={`grid gap-1.5 ${
+                          item.children.length > 4 ? 'grid-cols-2' : 'grid-cols-1'
+                        }`}
+                      >
                         {item.children.map((child) => (
                           <a
                             key={child.href + child.label}
                             href={child.href}
                             onClick={() => setOpenDropdown(null)}
-                            className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-surface-cloud transition-colors group"
+                            className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-cloud transition-colors duration-150 group"
                           >
-                            <div className="mt-0.5 p-2 rounded-lg bg-blue-50 text-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-colors shrink-0">
+                            <div className="mt-0.5 p-2 rounded-lg bg-lavender-soft/70 text-violet-deep group-hover:bg-violet-primary group-hover:text-white transition-colors duration-150 shrink-0">
                               <IconMap name={child.iconName} className="w-4 h-4" />
                             </div>
                             <div className="min-w-0">
-                              <div className="text-sm font-semibold text-text-primary group-hover:text-brand-blue transition-colors">
+                              <div className="text-sm font-semibold text-text-primary group-hover:text-violet-deep transition-colors">
                                 {child.label}
                               </div>
-                              <div className="text-xs text-text-secondary line-clamp-2 mt-0.5">
+                              <div className="text-xs text-text-secondary line-clamp-1 mt-0.5">
                                 {child.description}
                               </div>
                             </div>
                           </a>
                         ))}
+                      </div>
+                      <div className="mt-2.5 pt-2.5 border-t border-border-slate flex items-center justify-between px-2 text-xs text-text-secondary">
+                        <span>Need help choosing a solution?</span>
+                        <a
+                          href="/get-a-quote/"
+                          onClick={() => setOpenDropdown(null)}
+                          className="font-semibold text-violet-deep hover:underline inline-flex items-center gap-1"
+                        >
+                          <span>Get a Quote</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
                       </div>
                     </div>
                   )}
@@ -167,14 +192,17 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
             })}
           </nav>
 
-          {/* Desktop CTA & Mobile Menu Button */}
+          {/* Compact Primary CTA & Mobile Toggle */}
           <div className="flex items-center gap-3">
             <a
-              href="/get-a-quote/"
-              className="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white text-sm font-semibold shadow-sm transition-colors"
+              href="/contact/"
+              className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-obsidian hover:bg-midnight text-white text-sm font-semibold transition-all duration-200 group"
             >
-              <span>Get a Quote</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <span>Let&apos;s Talk</span>
+              <ArrowUpRight
+                className="w-4 h-4 text-lavender transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
 
             <button
@@ -183,7 +211,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-border-slate text-text-primary hover:bg-surface-cloud transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-border-slate text-text-primary hover:bg-cloud transition-colors"
             >
               <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -200,28 +228,26 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
           aria-modal="true"
           aria-label="Mobile navigation"
         >
-          {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-navy/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-obsidian/65 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
 
-          {/* Drawer Panel */}
           <div className="fixed inset-y-0 right-0 w-full max-w-sm bg-white shadow-2xl flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between px-5 h-16 border-b border-border-slate shrink-0">
+            <div className="flex items-center justify-between px-5 h-[72px] border-b border-border-slate shrink-0">
               <img
                 src="/images/brand/logo.png"
                 alt="ThinkinIT Technologies"
-                width="136"
-                height="44"
-                className="h-9 w-auto object-contain"
+                width="160"
+                height="52"
+                className="h-11 w-auto object-contain"
               />
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-border-slate text-text-primary hover:bg-surface-cloud"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-border-slate text-text-primary hover:bg-cloud"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -243,8 +269,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
                       onClick={() => setMobileOpen(false)}
                       className={`flex items-center min-h-[44px] px-3.5 py-2.5 rounded-xl text-base font-medium transition-colors ${
                         isActive(item.href)
-                          ? 'bg-blue-50 text-brand-blue'
-                          : 'text-text-primary hover:bg-surface-cloud'
+                          ? 'bg-lavender-soft/60 text-violet-deep'
+                          : 'text-text-primary hover:bg-cloud'
                       }`}
                     >
                       {item.label}
@@ -253,24 +279,27 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
                 }
 
                 return (
-                  <div key={item.label} className="rounded-xl border border-border-slate/80 overflow-hidden">
+                  <div
+                    key={item.label}
+                    className="rounded-xl border border-border-slate/80 overflow-hidden"
+                  >
                     <button
                       type="button"
                       onClick={() => toggleMobileGroup(item.label)}
                       aria-expanded={expanded}
-                      className="w-full flex items-center justify-between min-h-[44px] px-3.5 py-2.5 text-base font-medium text-text-primary hover:bg-surface-cloud transition-colors"
+                      className="w-full flex items-center justify-between min-h-[44px] px-3.5 py-2.5 text-base font-medium text-text-primary hover:bg-cloud transition-colors"
                     >
                       <span>{item.label}</span>
                       <ChevronDown
-                        className={`w-4 h-4 text-text-secondary transition-transform ${
-                          expanded ? 'rotate-180' : ''
+                        className={`w-4 h-4 text-text-secondary transition-transform duration-200 ${
+                          expanded ? 'rotate-180 text-violet-primary' : ''
                         }`}
                         aria-hidden="true"
                       />
                     </button>
 
                     {expanded && item.children && (
-                      <div className="bg-surface-cloud px-2 py-2 space-y-1 border-t border-border-slate/60">
+                      <div className="bg-cloud px-2 py-2 space-y-1 border-t border-border-slate/60">
                         {item.children.map((child) => (
                           <a
                             key={child.href + child.label}
@@ -278,7 +307,10 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
                             onClick={() => setMobileOpen(false)}
                             className="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium text-text-primary hover:bg-white transition-colors"
                           >
-                            <IconMap name={child.iconName} className="w-4 h-4 text-brand-blue shrink-0" />
+                            <IconMap
+                              name={child.iconName}
+                              className="w-4 h-4 text-violet-primary shrink-0"
+                            />
                             <span>{child.label}</span>
                           </a>
                         ))}
@@ -289,7 +321,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
               })}
             </nav>
 
-            <div className="p-4 border-t border-border-slate bg-surface-cloud space-y-2.5 shrink-0">
+            <div className="p-4 border-t border-border-slate bg-cloud space-y-2.5 shrink-0">
               <a
                 href="/request-demo/"
                 onClick={() => setMobileOpen(false)}
@@ -298,12 +330,12 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
                 Request a Demo
               </a>
               <a
-                href="/get-a-quote/"
+                href="/contact/"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center gap-2 w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-brand-blue text-white text-sm font-semibold hover:bg-brand-blue-hover transition-colors"
+                className="flex items-center justify-center gap-1.5 w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-violet-primary text-white text-sm font-semibold hover:bg-violet-deep transition-colors"
               >
-                <span>Get a Quote</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <span>Let&apos;s Talk</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
           </div>
