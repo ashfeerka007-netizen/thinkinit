@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/common/SectionHeading.astro';
-import HeroProductComposition from '@/components/visuals/HeroProductComposition.astro';
 import ProductVisual from '@/components/visuals/ProductVisual.astro';
 import ServiceVisual from '@/components/visuals/ServiceVisual.astro';
 import PortfolioMockup from '@/components/portfolio/PortfolioMockup.astro';
@@ -91,44 +90,38 @@ const faqSchema = {
   extraSchema={faqSchema}
 >
   {/* SECTION 1 — HERO */}
-  <section class="py-10 sm:py-14 lg:py-18">
+  <section class="py-12 sm:py-16 lg:py-24">
     <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div class="lg:col-span-6 space-y-5 animate-fade-up">
-          <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-brand-violet">
-            SOFTWARE ENGINEERING &amp; DIGITAL SOLUTIONS
-          </p>
+      <div class="max-w-3xl space-y-5 animate-fade-up">
+        <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-brand-violet">
+          SOFTWARE ENGINEERING &amp; DIGITAL SOLUTIONS
+        </p>
 
-          <h1 class="text-hero text-graphite">
-            Technology built around your business.
-          </h1>
+        <h1 class="text-hero text-graphite">
+          Technology built around your business.
+        </h1>
 
-          <p class="text-base sm:text-lg text-secondary-text leading-relaxed max-w-xl">
-            We design and develop reliable software, intelligent business applications and exceptional digital experiences tailored to your business needs.
-          </p>
+        <p class="text-base sm:text-lg text-secondary-text leading-relaxed max-w-2xl">
+          We design and develop reliable software, intelligent business applications and exceptional digital experiences tailored to your business needs.
+        </p>
 
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-            <a
-              href="/products/"
-              class="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-lg bg-graphite hover:bg-graphite-secondary text-white text-sm sm:text-base font-medium transition-colors duration-150 group"
-            >
-              <span>Explore Our Solutions</span>
-              <ArrowRight
-                className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </a>
-            <a
-              href="/portfolio/"
-              class="inline-flex items-center justify-center min-h-[46px] px-6 py-2.5 rounded-lg border border-[#D0D5DD] hover:border-graphite-secondary bg-white/80 text-graphite text-sm sm:text-base font-medium transition-colors duration-150"
-            >
-              View Our Work
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 animate-fade-up-delay-1">
-          <HeroProductComposition />
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+          <a
+            href="/products/"
+            class="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-lg bg-graphite hover:bg-graphite-secondary text-white text-sm sm:text-base font-medium transition-colors duration-150 group"
+          >
+            <span>Explore Our Solutions</span>
+            <ArrowRight
+              className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </a>
+          <a
+            href="/portfolio/"
+            class="inline-flex items-center justify-center min-h-[46px] px-6 py-2.5 rounded-lg border border-[#D0D5DD] hover:border-graphite-secondary bg-white/80 text-graphite text-sm sm:text-base font-medium transition-colors duration-150"
+          >
+            View Our Work
+          </a>
         </div>
       </div>
     </div>
