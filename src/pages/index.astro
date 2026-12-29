@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/common/SectionHeading.astro';
-import HeroEverydayPanorama from '@/components/visuals/HeroEverydayPanorama.astro';
+import { ConnectedBusinessWorld } from '@/components/visuals/ConnectedBusinessWorld';
 import ProductVisual from '@/components/visuals/ProductVisual.astro';
 import ServiceVisual from '@/components/visuals/ServiceVisual.astro';
 import PortfolioMockup from '@/components/portfolio/PortfolioMockup.astro';
@@ -126,12 +126,12 @@ const faqSchema = {
   canonicalPath="/"
   extraSchema={faqSchema}
 >
-  {/* 1 & 2. CENTRED CUSTOMER-CENTRIC HERO + PANORAMIC EVERYDAY COMPOSITION */}
-  <section class="py-12 sm:py-16 lg:py-20">
+  {/* 1 & 2. SIGNATURE ANIMATED HERO — CONNECTED BUSINESS WORLD */}
+  <section class="py-10 sm:py-14 lg:py-16">
     <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
-      <div class="max-w-3xl mx-auto text-center space-y-5 animate-fade-up">
+      <div class="max-w-3xl mx-auto text-center space-y-4 animate-fade-up">
         <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-brand-violet">
-          TECHNOLOGY. SIMPLIFIED.
+          INNOVATE. INTEGRATE. ELEVATE.
         </p>
 
         <h1 class="text-hero text-graphite">
@@ -140,7 +140,7 @@ const faqSchema = {
         </h1>
 
         <p class="text-base sm:text-lg text-secondary-text leading-relaxed max-w-2xl mx-auto">
-          Whatever your business, whatever your ambition, we make technology easier to adopt, simpler to use and more meaningful to your growth.
+          We understand your needs, simplify technology and create digital solutions that help your business move forward.
         </p>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
@@ -158,14 +158,12 @@ const faqSchema = {
             href="/contact/"
             class="inline-flex items-center justify-center min-h-[46px] px-6 py-2.5 rounded-lg border border-[#D0D5DD] hover:border-graphite-secondary bg-white/80 text-graphite text-sm sm:text-base font-medium transition-colors duration-150"
           >
-            Let&apos;s Talk About Your Needs
+            Let&apos;s Discuss Your Needs
           </a>
         </div>
       </div>
 
-      <div class="animate-fade-up-delay-1">
-        <HeroEverydayPanorama />
-      </div>
+      <ConnectedBusinessWorld client:load />
     </div>
   </section>
 
