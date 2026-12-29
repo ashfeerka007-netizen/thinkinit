@@ -1,0 +1,500 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import DeviceMockup from '@/components/common/DeviceMockup.astro';
+import ProcessTimeline from '@/components/common/ProcessTimeline.astro';
+import PortfolioMockup from '@/components/portfolio/PortfolioMockup.astro';
+import CtaSection from '@/components/common/CtaSection.astro';
+import { FaqAccordion } from '@/components/common/FaqAccordion';
+import { IconMap } from '@/components/common/IconMap';
+import { products } from '@/data/products';
+import { services } from '@/data/services';
+import { portfolioProjects } from '@/data/portfolio';
+import { homeFaqs } from '@/data/faqs';
+import { siteConfig } from '@/config/site';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Dumbbell,
+  Shirt,
+  Scissors,
+  Building2,
+  Store,
+  Truck,
+  Landmark,
+  Target,
+  Sliders,
+  Layout,
+  TrendingUp,
+  Zap,
+  LifeBuoy,
+  ExternalLink,
+} from 'lucide-react';
+
+const industries = [
+  { name: 'Fitness & Wellness', href: '/products/gym-management-software/', icon: 'Dumbbell' },
+  { name: 'Laundry Services', href: '/products/laundry-management-software/', icon: 'Shirt' },
+  { name: 'Salons & Grooming', href: '/products/salon-queue-management-software/', icon: 'Scissors' },
+  { name: 'Hospitality', href: '/services/resort-homestay-website-development/', icon: 'Building2' },
+  { name: 'Retail & Enterprises', href: '/services/business-management-software/', icon: 'Store' },
+  { name: 'Delivery & Logistics', href: '/services/delivery-management-software/', icon: 'Truck' },
+  { name: 'Co-operative Institutions', href: '/services/custom-website-development/', icon: 'Landmark' },
+];
+
+const whyThinkinIT = [
+  {
+    title: 'Business-first approach',
+    description:
+      'We start by understanding your daily workflows, bottlenecks, and goals before writing code.',
+    icon: Target,
+  },
+  {
+    title: 'Customised solutions',
+    description:
+      'Software tailored to how your organisation actually operates—never forcing rigid templates.',
+    icon: Sliders,
+  },
+  {
+    title: 'User-friendly interfaces',
+    description:
+      'Clean, intuitive screens designed so counter staff, managers, and customers adopt them quickly.',
+    icon: Layout,
+  },
+  {
+    title: 'Scalable architecture',
+    description:
+      'Structured foundations built to grow from single-location operations to multi-branch needs.',
+    icon: TrendingUp,
+  },
+  {
+    title: 'Performance-focused development',
+    description:
+      'Fast-loading websites and responsive applications engineered for everyday reliability.',
+    icon: Zap,
+  },
+  {
+    title: 'Long-term support options',
+    description:
+      'Dedicated post-launch support and iterative improvement options as your business evolves.',
+    icon: LifeBuoy,
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homeFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={siteConfig.defaultSeo.title}
+  description={siteConfig.defaultSeo.description}
+  canonicalPath="/"
+  extraSchema={faqSchema}
+>
+  {/* SECTION 1 — HERO */}
+  <section class="relative bg-navy bg-tech-grid text-white py-16 sm:py-20 lg:py-28 overflow-hidden">
+    <div
+      class="absolute -top-24 right-0 w-[480px] h-[480px] rounded-full bg-brand-blue/15 blur-3xl pointer-events-none"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute -bottom-24 left-0 w-[400px] h-[400px] rounded-full bg-brand-cyan/10 blur-3xl pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        {/* Left: Copy & CTAs */}
+        <div class="lg:col-span-6 space-y-6 animate-fade-up">
+          <p class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-deep border border-slate-700 text-xs font-bold uppercase tracking-widest text-brand-cyan">
+            SOFTWARE DEVELOPMENT &amp; DIGITAL SOLUTIONS
+          </p>
+
+          <h1 class="text-hero text-white">
+            Technology That Moves Your Business Forward.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+            We build intelligent software, professional websites and customised digital solutions that simplify business operations and help businesses grow.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <a
+              href="/products/"
+              class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white text-sm sm:text-base font-semibold shadow-lg transition-colors"
+            >
+              <span>Explore Our Products</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a
+              href="/contact/"
+              class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 rounded-xl border border-slate-600 hover:border-slate-400 bg-slate-deep/70 text-white text-sm sm:text-base font-semibold transition-colors"
+            >
+              <span>Discuss Your Project</span>
+            </a>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-400 pt-1">
+            Practical technology. Thoughtful design. Built around your business.
+          </p>
+        </div>
+
+        {/* Right: Illustrative Software Dashboard & Mobile Composition */}
+        <div class="lg:col-span-6 animate-fade-up-delay-1">
+          <div class="relative rounded-2xl border border-slate-700/80 bg-slate-deep/90 p-4 sm:p-5 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600" aria-hidden="true"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600" aria-hidden="true"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600" aria-hidden="true"></span>
+                <span class="ml-2 text-xs font-semibold text-slate-300">
+                  ThinkinIT Business Suite
+                </span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-[10px] font-semibold text-brand-cyan">
+                Illustrative Interface Mockup
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+              {/* Desktop Panel */}
+              <div class="sm:col-span-8 space-y-3">
+                <div class="grid grid-cols-3 gap-2.5">
+                  <div class="p-3 rounded-xl bg-navy border border-slate-800">
+                    <div class="text-[11px] text-slate-400">Operations</div>
+                    <div class="text-sm font-bold text-white mt-0.5">Centralised</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-navy border border-slate-800">
+                    <div class="text-[11px] text-slate-400">Billing &amp; Dues</div>
+                    <div class="text-sm font-bold text-brand-cyan mt-0.5">Tracked</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-navy border border-slate-800">
+                    <div class="text-[11px] text-slate-400">Workflows</div>
+                    <div class="text-sm font-bold text-emerald-400 mt-0.5">Streamlined</div>
+                  </div>
+                </div>
+
+                <div class="rounded-xl bg-navy border border-slate-800 p-3.5 space-y-2.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-semibold text-slate-200">Active Software Modules</span>
+                    <span class="text-slate-400">Web &amp; Mobile Ready</span>
+                  </div>
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-deep border border-slate-800 text-xs">
+                      <span class="text-slate-200 font-medium">Gym Membership &amp; Renewals</span>
+                      <span class="text-brand-cyan font-semibold">Product</span>
+                    </div>
+                    <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-deep border border-slate-800 text-xs">
+                      <span class="text-slate-200 font-medium">Laundry Order &amp; Garment Tracking</span>
+                      <span class="text-brand-cyan font-semibold">Product</span>
+                    </div>
+                    <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-deep border border-slate-800 text-xs">
+                      <span class="text-slate-200 font-medium">Salon Digital Queue &amp; Tokens</span>
+                      <span class="text-brand-cyan font-semibold">Product</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Mobile Companion Mockup */}
+              <div class="sm:col-span-4 rounded-xl bg-navy border border-slate-700 p-3 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-800">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      Mobile View
+                    </span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                  </div>
+                  <div class="space-y-2">
+                    <div class="p-2 rounded-lg bg-slate-deep border border-slate-800">
+                      <div class="text-[10px] text-slate-400">Queue Status</div>
+                      <div class="text-xs font-semibold text-white">Live Updates</div>
+                    </div>
+                    <div class="p-2 rounded-lg bg-slate-deep border border-slate-800">
+                      <div class="text-[10px] text-slate-400">Custom Apps</div>
+                      <div class="text-xs font-semibold text-white">Tailored UI</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-3 pt-2 border-t border-slate-800 text-[10px] text-slate-400 text-center">
+                  Responsive Across Devices
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* SECTION 2 — INDUSTRIES WE SERVE */}
+  <section class="bg-surface-cloud border-b border-border-slate py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="text-section-title text-text-primary">Built for Businesses Like Yours.</h2>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 sm:gap-4">
+        {industries.map((ind) => (
+          <a
+            href={ind.href}
+            class="group flex flex-col items-center text-center p-4 rounded-2xl bg-white border border-border-slate hover:border-brand-blue/50 hover:shadow-sm transition-all min-h-[112px] justify-center"
+          >
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-colors flex items-center justify-center mb-2.5">
+              {ind.icon === 'Dumbbell' && <Dumbbell className="w-5 h-5" aria-hidden="true" />}
+              {ind.icon === 'Shirt' && <Shirt className="w-5 h-5" aria-hidden="true" />}
+              {ind.icon === 'Scissors' && <Scissors className="w-5 h-5" aria-hidden="true" />}
+              {ind.icon === 'Building2' && <Building2 className="w-5 h-5" aria-hidden="true" />}
+              {ind.icon === 'Store' && <Store className="w-5 h-5" aria-hidden="true" />}
+              {ind.icon === 'Truck' && <Truck className="w-5 h-5" aria-hidden="true" />}
+              {ind.icon === 'Landmark' && <Landmark className="w-5 h-5" aria-hidden="true" />}
+            </div>
+            <span class="text-xs sm:text-sm font-semibold text-text-primary group-hover:text-brand-blue transition-colors">
+              {ind.name}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* SECTION 3 — SOFTWARE PRODUCTS */}
+  <section class="bg-white py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="OUR SOFTWARE PRODUCTS"
+        heading="Powerful Software. Simpler Operations."
+        description="Industry-focused software solutions designed to reduce administrative work, improve efficiency and help businesses stay in control."
+      />
+
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {products.map((product) => {
+          const mockupVariant =
+            product.id === 'gym-management'
+              ? 'gym'
+              : product.id === 'laundry-management'
+                ? 'laundry'
+                : 'salon';
+          const ctaLabel =
+            product.id === 'gym-management'
+              ? 'Explore Gym Software'
+              : product.id === 'laundry-management'
+                ? 'Explore Laundry Software'
+                : 'Explore Salon Software';
+
+          return (
+            <article class="flex flex-col rounded-2xl border border-border-slate bg-white p-6 shadow-xs hover:shadow-md transition-shadow">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center shrink-0">
+                  <IconMap name={product.iconName} className="w-5 h-5" />
+                </div>
+                <h3 class="text-card-title text-text-primary">
+                  <a
+                    href={`/products/${product.slug}/`}
+                    class="hover:text-brand-blue transition-colors"
+                  >
+                    {product.name}
+                  </a>
+                </h3>
+              </div>
+
+              <p class="text-sm sm:text-base text-text-secondary leading-relaxed mb-5">
+                {product.shortDescription}
+              </p>
+
+              <div class="mb-5">
+                <DeviceMockup variant={mockupVariant} compact={true} />
+              </div>
+
+              <ul class="space-y-2 mb-6 flex-1">
+                {product.keyBenefits.map((benefit) => (
+                  <li class="flex items-start gap-2 text-sm text-text-primary">
+                    <CheckCircle2
+                      className="w-4 h-4 text-status-success shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="space-y-2.5 pt-4 border-t border-border-slate">
+                <a
+                  href={`/products/${product.slug}/`}
+                  class="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white text-sm font-semibold transition-colors"
+                >
+                  <span>{ctaLabel}</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={`/request-demo/?product=${product.id}`}
+                  class="w-full inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-xl border border-border-slate hover:bg-surface-cloud text-text-primary text-sm font-semibold transition-colors"
+                >
+                  Request a Demo
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  {/* SECTION 4 — CUSTOM DEVELOPMENT SERVICES */}
+  <section class="bg-surface-cloud border-y border-border-slate py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="TAILORED DIGITAL SOLUTIONS"
+        heading="Your Business. Your Requirements. Your Software."
+        description="Every business operates differently. We develop customised technology solutions designed around your unique processes, challenges and growth objectives."
+      />
+
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {services.map((service) => (
+          <article class="group flex flex-col justify-between rounded-2xl border border-border-slate bg-white p-6 hover:-translate-y-0.5 hover:shadow-md transition-all">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-blue-50 text-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-colors flex items-center justify-center mb-5">
+                <IconMap name={service.iconName} className="w-5 h-5" />
+              </div>
+              <h3 class="text-card-title text-text-primary mb-2.5">{service.name}</h3>
+              <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
+                {service.shortDescription}
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-border-slate/70">
+              <a
+                href={`/services/${service.slug}/`}
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue hover:text-brand-blue-hover transition-colors"
+              >
+                <span>Learn More</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* SECTION 5 — FEATURED PORTFOLIO */}
+  <section class="bg-white py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="OUR WORK"
+        heading="Ideas Transformed into Digital Experiences."
+      />
+
+      <div class="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {portfolioProjects.map((project) => (
+          <article class="flex flex-col rounded-2xl border border-border-slate bg-white p-6 shadow-xs">
+            <PortfolioMockup
+              title={project.title}
+              liveUrl={project.liveUrl}
+              category={project.service}
+              screenshotDesktop={project.screenshotDesktop}
+              screenshotMobile={project.screenshotMobile}
+            />
+
+            <div class="mt-6 flex-1 flex flex-col">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-blue">
+                {project.service}
+              </span>
+              <h3 class="text-card-title text-text-primary mt-1.5">{project.title}</h3>
+              <p class="mt-2.5 text-sm sm:text-base text-text-secondary leading-relaxed flex-1">
+                {project.shortDescription}
+              </p>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3 pt-4 border-t border-border-slate">
+                <a
+                  href={`/portfolio/${project.slug}/`}
+                  class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-navy hover:bg-slate-deep text-white text-sm font-semibold transition-colors"
+                >
+                  <span>View Project</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl border border-border-slate hover:bg-surface-cloud text-text-primary text-sm font-semibold transition-colors"
+                >
+                  <span>Visit Live Website</span>
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* SECTION 6 — WHY THINKINIT */}
+  <section class="bg-navy bg-tech-grid text-white py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="WHY THINKINIT"
+        heading="Technology Built Around Real Business Needs."
+        dark={true}
+      />
+
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {whyThinkinIT.map((item) => {
+          const IconComponent = item.icon;
+          return (
+            <div class="rounded-2xl border border-slate-800 bg-slate-deep/80 p-6">
+              <div class="w-11 h-11 rounded-xl bg-brand-blue/15 text-brand-cyan flex items-center justify-center mb-4">
+                <IconComponent className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2">{item.title}</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  {/* SECTION 7 — DEVELOPMENT PROCESS */}
+  <section class="bg-surface-cloud border-b border-border-slate py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="OUR PROCESS"
+        heading="From Your Idea to a Working Solution."
+      />
+
+      <div class="mt-14">
+        <ProcessTimeline />
+      </div>
+    </div>
+  </section>
+
+  {/* SECTION 8 — FREQUENTLY ASKED QUESTIONS */}
+  <section class="bg-white py-20 lg:py-28">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="FAQ"
+        heading="Frequently Asked Questions"
+        description="Clear answers about our software products, custom development process, and support."
+      />
+
+      <div class="mt-12">
+        <FaqAccordion client:visible items={homeFaqs} idPrefix="home-faq" />
+      </div>
+    </div>
+  </section>
+
+  {/* SECTION 9 — FINAL CTA */}
+  <CtaSection />
+</BaseLayout>

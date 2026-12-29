@@ -1,0 +1,151 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import PortfolioMockup from '@/components/portfolio/PortfolioMockup.astro';
+import CtaSection from '@/components/common/CtaSection.astro';
+import { portfolioProjects } from '@/data/portfolio';
+import { ArrowLeft, CheckCircle2, ExternalLink } from 'lucide-react';
+
+export function getStaticPaths() {
+  return portfolioProjects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Portfolio', url: '/portfolio/' },
+  { name: project.title, url: `/portfolio/${project.slug}/` },
+];
+---
+
+<BaseLayout
+  title={project.seo.title}
+  description={project.seo.description}
+  canonicalPath={`/portfolio/${project.slug}/`}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-navy bg-tech-grid text-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} dark={true} />
+      <div class="max-w-3xl space-y-4">
+        <span class="inline-flex px-3 py-1 rounded-full bg-slate-deep border border-slate-700 text-xs font-bold uppercase tracking-wider text-brand-cyan">
+          {project.service}
+        </span>
+        <h1 class="text-page-title text-white">{project.title}</h1>
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed">{project.overview}</p>
+        <div class="pt-3 flex flex-wrap gap-3">
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white text-sm font-semibold transition-colors"
+          >
+            <span>Visit Live Website</span>
+            <ExternalLink className="w-4 h-4" aria-hidden="true" />
+          </a>
+          <a
+            href="/portfolio/"
+            class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl border border-slate-600 hover:border-slate-400 text-white text-sm font-semibold transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Back to Portfolio</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7">
+          <PortfolioMockup
+            title={project.title}
+            liveUrl={project.liveUrl}
+            category={project.service}
+            screenshotDesktop={project.screenshotDesktop}
+            screenshotMobile={project.screenshotMobile}
+          />
+        </div>
+
+        <div class="lg:col-span-5 rounded-2xl border border-border-slate bg-surface-cloud p-6 sm:p-8 space-y-5">
+          <h2 class="text-xl font-bold text-text-primary">Project Summary</h2>
+          <dl class="space-y-4 text-sm">
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-text-secondary">Client</dt>
+              <dd class="font-semibold text-text-primary mt-0.5">{project.title}</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-text-secondary">Industry</dt>
+              <dd class="font-semibold text-text-primary mt-0.5">{project.category}</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-text-secondary">Service</dt>
+              <dd class="font-semibold text-text-primary mt-0.5">{project.service}</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-text-secondary">Location</dt>
+              <dd class="font-semibold text-text-primary mt-0.5">{project.location}</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-text-secondary">Live URL</dt>
+              <dd class="mt-0.5">
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 font-semibold text-brand-blue hover:underline break-all"
+                >
+                  <span>{project.liveUrl}</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="rounded-2xl border border-border-slate p-6 sm:p-8 space-y-3">
+          <h2 class="text-2xl font-bold text-text-primary">
+            {project.category === 'Hospitality' ? 'Business Context' : 'Organisational Context'}
+          </h2>
+          <p class="text-base text-text-secondary leading-relaxed">{project.businessContext}</p>
+        </div>
+
+        <div class="rounded-2xl border border-border-slate p-6 sm:p-8 space-y-3">
+          <h2 class="text-2xl font-bold text-text-primary">Design Direction</h2>
+          <p class="text-base text-text-secondary leading-relaxed">{project.designDirection}</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-border-slate bg-surface-cloud p-6 sm:p-8">
+        <h2 class="text-2xl font-bold text-text-primary mb-5">Verified Website Functionality</h2>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {project.verifiedFunctionality.map((item) => (
+            <li class="flex items-start gap-2.5 text-sm sm:text-base text-text-primary">
+              <CheckCircle2
+                className="w-5 h-5 text-status-success shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    heading="Interested in a Similar Website?"
+    description="Let us discuss how we can build a fast, credible digital presence for your business or institution."
+    primaryLabel="Get a Quote"
+    primaryHref="/get-a-quote/"
+    secondaryLabel="Contact Us"
+    secondaryHref="/contact/"
+  />
+</BaseLayout>

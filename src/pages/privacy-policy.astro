@@ -1,0 +1,78 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import { siteConfig } from '@/config/site';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Privacy Policy', url: '/privacy-policy/' },
+];
+---
+
+<BaseLayout
+  title="Privacy Policy | ThinkinIT Technologies"
+  description="Privacy Policy for ThinkinIT Technologies explaining enquiry data collection, form processing, retention, and contact information."
+  canonicalPath="/privacy-policy/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-navy text-white py-14 lg:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} dark={true} />
+      <h1 class="text-page-title text-white">Privacy Policy</h1>
+    </div>
+  </section>
+
+  <section class="bg-white py-14 lg:py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-text-secondary leading-relaxed">
+      <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm">
+        <strong>Notice:</strong> This document is a baseline corporate privacy policy prepared for business review and formal approval prior to final publication.
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-bold text-text-primary">1. Information We Collect</h2>
+        <p>
+          When you submit a contact enquiry, software demonstration request, or project quote request on this website, we collect the information you voluntarily provide—such as your full name, business name, email address, phone number, and project or product requirements.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-bold text-text-primary">2. How We Use Your Information</h2>
+        <p>
+          We use the submitted information solely to respond to your enquiry, coordinate requested software demonstrations, prepare project proposals, and communicate regarding ThinkinIT Technologies products and services. We do not sell or rent your personal details to third parties.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-bold text-text-primary">3. Hosting &amp; Form Processing</h2>
+        <p>
+          This website is hosted statically on Netlify, and enquiry forms are processed through Netlify Forms. Submitted enquiry data is transmitted securely over HTTPS and stored by our hosting provider for enquiry management and notification delivery.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-bold text-text-primary">4. Analytics</h2>
+        <p>
+          If website analytics are enabled by configuration, aggregated usage data may be collected to understand site performance and improve user experience. Enquiry form submissions are not stored in browser localStorage.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-bold text-text-primary">5. Data Retention &amp; Your Rights</h2>
+        <p>
+          We retain enquiry records only as long as necessary to address your request or maintain business correspondence. You may request access to, correction of, or deletion of your submitted enquiry details at any time.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-bold text-text-primary">6. Contact</h2>
+        <p>
+          For privacy-related questions or requests, please contact {siteConfig.companyName} at{' '}
+          <a href={`mailto:${siteConfig.email}`} class="text-brand-blue underline">
+            {siteConfig.email}
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

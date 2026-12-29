@@ -1,0 +1,52 @@
+---
+const stages = [
+  {
+    number: '01',
+    title: 'Discover',
+    description: 'Understand business requirements, workflows and challenges.',
+  },
+  {
+    number: '02',
+    title: 'Design',
+    description: 'Define the solution architecture and create intuitive user experiences.',
+  },
+  {
+    number: '03',
+    title: 'Develop',
+    description: 'Build the software using appropriate, maintainable technologies.',
+  },
+  {
+    number: '04',
+    title: 'Test & Launch',
+    description: 'Validate functionality, performance and usability before deployment.',
+  },
+  {
+    number: '05',
+    title: 'Support & Improve',
+    description:
+      'Provide agreed support and continuously improve the solution according to evolving requirements.',
+  },
+];
+---
+
+<div class="relative">
+  {/* Desktop horizontal connector */}
+  <div
+    class="hidden lg:block absolute top-7 left-[10%] right-[10%] h-0.5 bg-border-slate"
+    aria-hidden="true"
+  ></div>
+
+  <ol class="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-5">
+    {stages.map((stage) => (
+      <li class="relative flex lg:flex-col items-start lg:items-center gap-4 lg:gap-0 lg:text-center">
+        <div class="relative z-10 w-14 h-14 rounded-2xl bg-navy text-white font-heading font-bold text-base flex items-center justify-center shadow-sm shrink-0 border-4 border-surface-cloud">
+          {stage.number}
+        </div>
+        <div class="lg:mt-5">
+          <h3 class="text-lg font-bold text-text-primary">{stage.title}</h3>
+          <p class="mt-1.5 text-sm text-text-secondary leading-relaxed">{stage.description}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>

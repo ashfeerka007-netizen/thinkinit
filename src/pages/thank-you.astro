@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
+---
+
+<BaseLayout
+  title="Thank You | ThinkinIT Technologies"
+  description="Thank you for contacting ThinkinIT Technologies. Your enquiry has been received."
+  canonicalPath="/thank-you/"
+  noindex={true}
+>
+  <section class="bg-surface-cloud py-24 lg:py-32">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-50 text-status-success flex items-center justify-center mx-auto mb-6">
+        <CheckCircle2 className="w-9 h-9" aria-hidden="true" />
+      </div>
+      <h1 class="text-page-title text-text-primary">Thank You for Your Enquiry.</h1>
+      <p class="mt-4 text-base sm:text-lg text-text-secondary leading-relaxed">
+        We have received your submission. Our team will review your details and follow up with you.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a
+          href="/"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white text-sm font-semibold transition-colors"
+        >
+          <span>Return to Homepage</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </a>
+        <a
+          href="/products/"
+          class="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-xl border border-border-slate bg-white hover:bg-slate-50 text-text-primary text-sm font-semibold transition-colors"
+        >
+          Explore Products
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

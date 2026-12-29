@@ -1,0 +1,61 @@
+---
+import '@/styles/global.css';
+import SeoHead, { type BreadcrumbItem } from '@/components/seo/SeoHead.astro';
+import { Header } from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer.astro';
+import WhatsAppButton from '@/components/common/WhatsAppButton.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  extraSchema?: Record<string, unknown> | Array<Record<string, unknown>>;
+  whatsappMessage?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage,
+  noindex,
+  breadcrumbs,
+  extraSchema,
+  whatsappMessage,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SeoHead
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      ogImage={ogImage}
+      noindex={noindex}
+      breadcrumbs={breadcrumbs}
+      extraSchema={extraSchema}
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-surface-white text-text-primary">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-brand-blue focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
+    >
+      Skip to main content
+    </a>
+
+    <Header client:load currentPath={Astro.url.pathname} />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <WhatsAppButton message={whatsappMessage} />
+  </body>
+</html>

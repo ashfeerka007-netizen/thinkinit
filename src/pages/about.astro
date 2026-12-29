@@ -1,0 +1,158 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import ProcessTimeline from '@/components/common/ProcessTimeline.astro';
+import CtaSection from '@/components/common/CtaSection.astro';
+import { siteConfig } from '@/config/site';
+import { CheckCircle2, Compass, Eye, HeartHandshake, Target } from 'lucide-react';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'About', url: '/about/' },
+];
+
+const industriesServed = [
+  'Small and medium enterprises',
+  'Retail businesses',
+  'Gyms, fitness centres & boxing clubs',
+  'Laundries & dry cleaners',
+  'Barber shops & salons',
+  'Resorts, homestays & hospitality businesses',
+  'Delivery service providers',
+  'Co-operative institutions & startups',
+];
+---
+
+<BaseLayout
+  title="About ThinkinIT Technologies | Software Development Company"
+  description="Learn about ThinkinIT Technologies—our vision, mission, core values, and business-first software development approach in Wayanad, Kerala."
+  canonicalPath="/about/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-navy bg-tech-grid text-white py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} dark={true} />
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-brand-cyan mb-3">
+          ABOUT THINKINIT TECHNOLOGIES
+        </p>
+        <h1 class="text-page-title text-white">Building Technology That Makes Business Better.</h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
+          {siteConfig.description}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* Company Introduction & Philosophy */}
+  <section class="bg-white py-16 lg:py-24 border-b border-border-slate">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+      <div class="space-y-5">
+        <p class="text-xs font-bold uppercase tracking-widest text-brand-blue">WHO WE ARE</p>
+        <h2 class="text-section-title text-text-primary">
+          Practical Software. Thoughtful Design.
+        </h2>
+        <p class="text-base text-text-secondary leading-relaxed">
+          We develop industry-specific software products, custom business management applications, accounting solutions, professional websites and digital platforms tailored to the unique requirements of businesses.
+        </p>
+        <p class="text-base text-text-secondary leading-relaxed">
+          Our approach combines thoughtful design, modern technology and a deep understanding of business workflows to deliver solutions that help organisations operate efficiently and grow confidently.
+        </p>
+        <p class="text-sm font-semibold text-brand-blue tracking-wide uppercase">
+          {siteConfig.tagline}
+        </p>
+      </div>
+
+      {/* Vision & Mission */}
+      <div class="space-y-6">
+        <div class="rounded-2xl border border-border-slate bg-surface-cloud p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
+              <Eye className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <h3 class="text-xl font-bold text-text-primary">Our Vision</h3>
+          </div>
+          <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
+            {siteConfig.vision}
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-border-slate bg-surface-cloud p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
+              <Target className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <h3 class="text-xl font-bold text-text-primary">Our Mission</h3>
+          </div>
+          <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
+            {siteConfig.mission}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Core Values */}
+  <section class="bg-surface-cloud py-16 lg:py-24 border-b border-border-slate">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="CORE VALUES"
+        heading="Principles That Guide Every Project"
+      />
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {siteConfig.coreValues.map((value) => (
+          <div class="flex items-center gap-3 p-5 rounded-2xl bg-white border border-border-slate">
+            <HeartHandshake className="w-5 h-5 text-brand-blue shrink-0" aria-hidden="true" />
+            <span class="text-base font-semibold text-text-primary">{value}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Business-First Approach & Industries */}
+  <section class="bg-white py-16 lg:py-24 border-b border-border-slate">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <div class="rounded-2xl border border-border-slate p-6 sm:p-8 space-y-4">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
+          <Compass className="w-5 h-5" aria-hidden="true" />
+        </div>
+        <h2 class="text-2xl font-bold text-text-primary">Business-First Development Approach</h2>
+        <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
+          Technology only creates value when it fits the people and processes using it. We begin by mapping your real operational workflows, keeping interfaces clean and intuitive, and choosing maintainable architectures built for long-term reliability.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-border-slate bg-surface-cloud p-6 sm:p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-text-primary">Industries We Serve</h2>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {industriesServed.map((ind) => (
+            <li class="flex items-start gap-2 text-sm text-text-primary">
+              <CheckCircle2
+                className="w-4 h-4 text-status-success shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
+              <span>{ind}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* Development Process */}
+  <section class="bg-surface-cloud py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        eyebrow="HOW WE WORK"
+        heading="From Your Idea to a Working Solution."
+      />
+      <div class="mt-12">
+        <ProcessTimeline />
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</BaseLayout>
