@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/common/SectionHeading.astro';
+import HeroEverydayPanorama from '@/components/visuals/HeroEverydayPanorama.astro';
 import ProductVisual from '@/components/visuals/ProductVisual.astro';
 import ServiceVisual from '@/components/visuals/ServiceVisual.astro';
 import PortfolioMockup from '@/components/portfolio/PortfolioMockup.astro';
@@ -26,6 +27,54 @@ import {
   ExternalLink,
 } from 'lucide-react';
 
+const taglinePillars = [
+  {
+    word: 'Innovate.',
+    subtitle: 'Solve better.',
+    description:
+      'We understand your challenges and create practical technology solutions around your needs.',
+  },
+  {
+    word: 'Integrate.',
+    subtitle: 'Work smarter.',
+    description:
+      'We bring technology into your existing workflows, making everyday operations easier.',
+  },
+  {
+    word: 'Elevate.',
+    subtitle: 'Grow further.',
+    description:
+      'We help your business become more efficient, adaptable and ready for growth.',
+  },
+];
+
+const whyThinkinIT = [
+  {
+    title: 'Technology made simple',
+    description: 'Intuitive digital solutions designed to make everyday operations easier.',
+  },
+  {
+    title: 'Built around your needs',
+    description: 'Customised solutions that reflect your actual business requirements.',
+  },
+  {
+    title: 'Practical and accessible',
+    description: 'Technology solutions developed with your operational needs and budget in mind.',
+  },
+  {
+    title: 'Designed for growth',
+    description: 'Flexible software architecture that can evolve alongside your business.',
+  },
+  {
+    title: 'A collaborative approach',
+    description: 'Clear communication and customer involvement throughout the development process.',
+  },
+  {
+    title: 'Beyond development',
+    description: 'Support and improvement options based on your evolving business requirements.',
+  },
+];
+
 const industries = [
   { name: 'Fitness & Wellness', href: '/products/gym-management-software/', icon: 'Dumbbell' },
   { name: 'Laundry', href: '/products/laundry-management-software/', icon: 'Shirt' },
@@ -36,37 +85,25 @@ const industries = [
   { name: 'Co-operative Institutions', href: '/services/custom-website-development/', icon: 'Landmark' },
 ];
 
-const whyThinkinIT = [
-  {
-    title: 'Business-first development',
-    description: 'We map your real operational workflows and goals before writing code.',
-  },
-  {
-    title: 'Customised solutions',
-    description: 'Software tailored around how your organisation operates—not rigid templates.',
-  },
-  {
-    title: 'Intuitive user experiences',
-    description: 'Clean interfaces designed so counter staff, managers, and guests adopt them quickly.',
-  },
-  {
-    title: 'Scalable architecture',
-    description: 'Structured foundations built to grow from single-location setups to multi-branch needs.',
-  },
-  {
-    title: 'Performance-focused engineering',
-    description: 'Fast-loading websites and responsive applications built for everyday reliability.',
-  },
-  {
-    title: 'Long-term support options',
-    description: 'Agreed post-launch support and iterative improvements as your business evolves.',
-  },
-];
-
 const productLayouts = [
-  { product: products[0]!, variant: 'gym' as const, reverse: false },
-  { product: products[1]!, variant: 'laundry' as const, reverse: true },
-  { product: products[2]!, variant: 'salon' as const, reverse: false },
+  {
+    product: products[0]!,
+    outcome: 'Spend more time growing your fitness business and less time managing records.',
+    variant: 'gym' as const,
+    reverse: false,
+  },
+  {
+    product: products[1]!,
+    outcome: 'Keep every order organised, from collection to delivery.',
+    variant: 'laundry' as const,
+    reverse: true,
+  },
+  {
+    product: products[2]!,
+    outcome: 'Reduce waiting and create a smoother customer experience.',
+    variant: 'salon' as const,
+    reverse: false,
+  },
 ];
 
 const faqSchema = {
@@ -89,47 +126,107 @@ const faqSchema = {
   canonicalPath="/"
   extraSchema={faqSchema}
 >
-  {/* SECTION 1 — HERO */}
-  <section class="py-12 sm:py-16 lg:py-24">
+  {/* 1 & 2. CENTRED CUSTOMER-CENTRIC HERO + PANORAMIC EVERYDAY COMPOSITION */}
+  <section class="py-12 sm:py-16 lg:py-20">
     <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
-      <div class="max-w-3xl space-y-5 animate-fade-up">
-        <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-brand-violet">
-          SOFTWARE ENGINEERING &amp; DIGITAL SOLUTIONS
+      <div class="max-w-3xl mx-auto text-center space-y-5 animate-fade-up">
+        <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-brand-violet">
+          TECHNOLOGY. SIMPLIFIED.
         </p>
 
         <h1 class="text-hero text-graphite">
-          Technology built around your business.
+          Life needs technology.<br />
+          We make it simple.
         </h1>
 
-        <p class="text-base sm:text-lg text-secondary-text leading-relaxed max-w-2xl">
-          We design and develop reliable software, intelligent business applications and exceptional digital experiences tailored to your business needs.
+        <p class="text-base sm:text-lg text-secondary-text leading-relaxed max-w-2xl mx-auto">
+          Whatever your business, whatever your ambition, we make technology easier to adopt, simpler to use and more meaningful to your growth.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
           <a
             href="/products/"
             class="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-lg bg-graphite hover:bg-graphite-secondary text-white text-sm sm:text-base font-medium transition-colors duration-150 group"
           >
-            <span>Explore Our Solutions</span>
+            <span>Find Your Solution</span>
             <ArrowRight
               className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5"
               aria-hidden="true"
             />
           </a>
           <a
-            href="/portfolio/"
+            href="/contact/"
             class="inline-flex items-center justify-center min-h-[46px] px-6 py-2.5 rounded-lg border border-[#D0D5DD] hover:border-graphite-secondary bg-white/80 text-graphite text-sm sm:text-base font-medium transition-colors duration-150"
           >
-            View Our Work
+            Let&apos;s Talk About Your Needs
           </a>
+        </div>
+      </div>
+
+      <div class="animate-fade-up-delay-1">
+        <HeroEverydayPanorama />
+      </div>
+    </div>
+  </section>
+
+  {/* 3. SIGNATURE TAGLINE — INNOVATE. INTEGRATE. ELEVATE. */}
+  <section class="py-12 sm:py-16 lg:py-20">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+        {taglinePillars.map((pillar, idx) => (
+          <div class="space-y-2.5">
+            <span class="text-xs font-semibold text-brand-violet">
+              {String(idx + 1).padStart(2, '0')}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-graphite">{pillar.word}</h2>
+            <p class="text-sm font-semibold text-brand-violet">{pillar.subtitle}</p>
+            <p class="text-sm sm:text-base text-secondary-text leading-relaxed">
+              {pillar.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* 4. WHY CHOOSE THINKINIT */}
+  <section class="py-12 sm:py-16 lg:py-20">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-violet">
+            WHY CHOOSE THINKINIT
+          </p>
+          <h2 class="text-section-title text-graphite">
+            You understand your business.<br />
+            We understand technology.
+          </h2>
+          <p class="text-base text-secondary-text leading-relaxed">
+            We believe technology should adapt to your business, not force your business to adapt to technology. Our approach begins with understanding your needs and developing solutions that make a meaningful difference.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+          {whyThinkinIT.map((item) => (
+            <div class="flex items-start gap-3">
+              <Check className="w-4 h-4 text-brand-violet shrink-0 mt-1" aria-hidden="true" />
+              <div>
+                <h3 class="text-base font-semibold text-graphite">{item.title}</h3>
+                <p class="text-sm text-secondary-text mt-1 leading-relaxed">{item.description}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>
   </section>
 
-  {/* SECTION 2 — INDUSTRIES STRIP (TRANSPARENT, BORDERLESS) */}
-  <section class="py-6 lg:py-8">
+  {/* 5. INDUSTRIES WE SERVE */}
+  <section class="py-8 lg:py-10">
     <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted-text mb-4">
+        Industries we serve
+      </p>
       <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-y-3 gap-x-4">
         {industries.map((ind) => (
           <a
@@ -154,7 +251,7 @@ const faqSchema = {
     </div>
   </section>
 
-  {/* SECTION 3 — SOFTWARE PRODUCTS (BORDERLESS EDITORIAL SHOWCASE) */}
+  {/* 6. INDUSTRY-SPECIFIC SOFTWARE PRODUCTS (OUTCOME-LED) */}
   <section class="py-12 sm:py-16 lg:py-20">
     <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
       <SectionHeading
@@ -163,24 +260,19 @@ const faqSchema = {
       />
 
       <div class="mt-12 space-y-14 lg:space-y-16">
-        {productLayouts.map(({ product, variant, reverse }) => (
+        {productLayouts.map(({ product, outcome, variant, reverse }) => (
           <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div class={`lg:col-span-5 space-y-4 ${reverse ? 'lg:order-2' : ''}`}>
-              <h3 class="text-2xl sm:text-[26px] font-semibold text-graphite leading-snug">
+              <p class="text-xs font-semibold uppercase tracking-wider text-brand-violet">
                 {product.name}
+              </p>
+              <h3 class="text-2xl sm:text-[26px] font-semibold text-graphite leading-snug">
+                {outcome}
               </h3>
               <p class="text-sm sm:text-base text-secondary-text leading-relaxed">
                 {product.shortDescription}
               </p>
-              <ul class="space-y-2 pt-1">
-                {product.keyBenefits.map((benefit) => (
-                  <li class="flex items-start gap-2.5 text-sm text-graphite-secondary">
-                    <Check className="w-4 h-4 text-brand-violet shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{benefit}</span>
-                  </li>
-                ))}
-              </ul>
-              <div class="pt-2">
+              <div class="pt-1">
                 <a
                   href={`/products/${product.slug}/`}
                   class="inline-flex items-center gap-1.5 text-sm font-semibold text-graphite hover:text-brand-violet transition-colors group"
@@ -203,13 +295,14 @@ const faqSchema = {
     </div>
   </section>
 
-  {/* SECTION 4 — CUSTOM DEVELOPMENT SERVICES */}
+  {/* 7. CUSTOM DEVELOPMENT SERVICES */}
   <section class="py-12 sm:py-16 lg:py-20">
     <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-12">
         <SectionHeading
           eyebrow="02 / CUSTOM DEVELOPMENT"
-          heading="Engineered for your requirements."
+          heading="Your business is unique. Your technology should be too."
+          description="ThinkinIT develops customised websites, accounting software, management applications and delivery platforms around individual business requirements."
         />
         <a
           href="/services/"
@@ -276,7 +369,7 @@ const faqSchema = {
     </div>
   </section>
 
-  {/* SECTION 5 — PORTFOLIO (BORDERLESS EDITORIAL SHOWCASE) */}
+  {/* 8. COMPLETED CLIENT PROJECTS */}
   <section class="py-12 sm:py-16 lg:py-20">
     <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-12">
@@ -350,38 +443,7 @@ const faqSchema = {
     </div>
   </section>
 
-  {/* SECTION 6 — WHY THINKINIT (TRANSPARENT SPLIT EDITORIAL) */}
-  <section class="py-12 sm:py-16 lg:py-20">
-    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        <div class="lg:col-span-5 space-y-4">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-violet">
-            WHY THINKINIT
-          </p>
-          <h2 class="text-section-title text-graphite">
-            Good technology starts with understanding your business.
-          </h2>
-          <p class="text-base text-secondary-text leading-relaxed">
-            We combine practical engineering, clean design, and a deep respect for real operational workflows to deliver software your team can rely on every day.
-          </p>
-        </div>
-
-        <div class="lg:col-span-7 space-y-5">
-          {whyThinkinIT.map((item) => (
-            <div class="flex items-start gap-3.5">
-              <Check className="w-4 h-4 text-brand-violet shrink-0 mt-1" aria-hidden="true" />
-              <div>
-                <h3 class="text-base font-semibold text-graphite">{item.title}</h3>
-                <p class="text-sm text-secondary-text mt-0.5">{item.description}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  {/* SECTION 7 — DEVELOPMENT PROCESS */}
+  {/* 9. DEVELOPMENT PROCESS */}
   <section class="py-12 sm:py-16 lg:py-20">
     <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
       <SectionHeading
@@ -394,7 +456,7 @@ const faqSchema = {
     </div>
   </section>
 
-  {/* SECTION 8 — FREQUENTLY ASKED QUESTIONS */}
+  {/* 10. FREQUENTLY ASKED QUESTIONS */}
   <section class="py-12 sm:py-16 lg:py-20">
     <div class="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10">
       <SectionHeading
@@ -408,6 +470,6 @@ const faqSchema = {
     </div>
   </section>
 
-  {/* SECTION 9 — FINAL CTA */}
+  {/* 11. FINAL CTA */}
   <CtaSection />
 </BaseLayout>

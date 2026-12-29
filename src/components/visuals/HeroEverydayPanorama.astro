@@ -1,0 +1,82 @@
+---
+import {
+  Dumbbell,
+  Building2,
+  Scissors,
+  Shirt,
+  Store,
+  Truck,
+} from 'lucide-react';
+
+const environments = [
+  {
+    title: 'Fitness & Wellness',
+    context: 'Effortless member check-ins & renewals',
+    href: '/products/gym-management-software/',
+    icon: Dumbbell,
+    tone: 'bg-soft-lavender/70',
+  },
+  {
+    title: 'Hospitality',
+    context: 'Welcoming digital stays & guest enquiries',
+    href: '/services/resort-homestay-website-development/',
+    icon: Building2,
+    tone: 'bg-cloud-white',
+  },
+  {
+    title: 'Salons & Grooming',
+    context: 'Calm, predictable queue experiences',
+    href: '/products/salon-queue-management-software/',
+    icon: Scissors,
+    tone: 'bg-soft-lavender/50',
+  },
+  {
+    title: 'Laundry Services',
+    context: 'Organised orders from pickup to handover',
+    href: '/products/laundry-management-software/',
+    icon: Shirt,
+    tone: 'bg-mist-grey/70',
+  },
+  {
+    title: 'Retail Businesses',
+    context: 'Clearer billing, stock & daily accounts',
+    href: '/services/business-management-software/',
+    icon: Store,
+    tone: 'bg-cloud-white',
+  },
+  {
+    title: 'Delivery Services',
+    context: 'Coordinated dispatch & live updates',
+    href: '/services/delivery-management-software/',
+    icon: Truck,
+    tone: 'bg-mist-grey/60',
+  },
+];
+---
+
+<div
+  class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5"
+  aria-label="Everyday businesses powered by simple technology"
+>
+  {environments.map((env) => {
+    const IconComp = env.icon;
+    return (
+      <a
+        href={env.href}
+        class={`group rounded-xl ${env.tone} p-4 sm:p-5 flex flex-col justify-between min-h-[132px] transition-transform duration-200 hover:-translate-y-0.5`}
+      >
+        <div class="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-brand-violet shadow-xs">
+          <IconComp className="w-4 h-4" aria-hidden="true" />
+        </div>
+        <div class="mt-4">
+          <div class="text-sm font-semibold text-graphite group-hover:text-brand-violet transition-colors">
+            {env.title}
+          </div>
+          <p class="text-xs text-muted-text mt-1 leading-relaxed">
+            {env.context}
+          </p>
+        </div>
+      </a>
+    );
+  })}
+</div>
