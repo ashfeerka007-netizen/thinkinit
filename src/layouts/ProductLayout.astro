@@ -60,30 +60,30 @@ const softwareSchema = {
   whatsappMessage={product.whatsappMessage}
 >
   {/* 1. Product Hero */}
-  <section class="bg-obsidian-ambient bg-tech-grid-faint text-white py-14 lg:py-20">
-    <div class="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
-      <Breadcrumbs items={breadcrumbs} dark={true} />
+  <section class="py-10 lg:py-16">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <Breadcrumbs items={breadcrumbs} dark={false} />
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-6 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-midnight border border-white/10 text-xs font-semibold uppercase tracking-wider text-lavender">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-violet">
             <IconMap name={product.iconName} className="w-4 h-4" />
             <span>{product.name}</span>
           </div>
-          <h1 class="text-page-title text-white">{product.heroHeading}</h1>
-          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+          <h1 class="text-page-title text-graphite">{product.heroHeading}</h1>
+          <p class="text-base sm:text-lg text-secondary-text leading-relaxed max-w-xl">
             {product.overview}
           </p>
-          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
             <a
               href={`/request-demo/?product=${product.id}`}
-              class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-xl bg-violet-primary hover:bg-violet-deep text-white text-sm sm:text-base font-semibold transition-colors"
+              class="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-lg bg-graphite hover:bg-graphite-secondary text-white text-sm sm:text-base font-medium transition-colors"
             >
               <span>Request a Demo</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <a
               href="/contact/"
-              class="inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-xl border border-white/15 hover:border-white/35 bg-midnight/75 text-white text-sm sm:text-base font-semibold transition-colors"
+              class="inline-flex items-center justify-center min-h-[46px] px-6 py-2.5 rounded-lg border border-[#D0D5DD] hover:border-graphite-secondary bg-white text-graphite text-sm sm:text-base font-medium transition-colors"
             >
               Contact for Pricing
             </a>
@@ -99,7 +99,7 @@ const softwareSchema = {
   </section>
 
   {/* 2, 3, 4. Product Overview, Business Challenges & Proposed Solution */}
-  <section class="bg-white py-16 lg:py-24 border-b border-border-slate">
+  <section class="py-12 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
         <div class="rounded-2xl border border-border-slate bg-surface-cloud p-6 sm:p-8 space-y-4">
@@ -138,7 +138,7 @@ const softwareSchema = {
   </section>
 
   {/* 5. Feature Grid */}
-  <section class="bg-surface-cloud py-16 lg:py-24 border-b border-border-slate">
+  <section class="py-12 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
       <div>
         <div class="max-w-2xl mb-10">
@@ -197,7 +197,7 @@ const softwareSchema = {
   </section>
 
   {/* 8 & 9. Business Benefits & Product Workflow */}
-  <section class="bg-white py-16 lg:py-24 border-b border-border-slate">
+  <section class="py-12 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
       <div>
         <h2 class="text-section-title text-text-primary mb-8">Key Business Benefits</h2>
@@ -229,7 +229,7 @@ const softwareSchema = {
   </section>
 
   {/* 10. Product FAQs */}
-  <section class="bg-surface-cloud py-16 lg:py-24 border-b border-border-slate">
+  <section class="py-12 lg:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-section-title text-text-primary text-center mb-10">
         Product Questions
@@ -239,7 +239,7 @@ const softwareSchema = {
   </section>
 
   {/* 12. Related Products & Services */}
-  <section class="bg-white py-16 lg:py-20">
+  <section class="py-12 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-2xl font-bold text-text-primary mb-8">Explore Related Solutions</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">

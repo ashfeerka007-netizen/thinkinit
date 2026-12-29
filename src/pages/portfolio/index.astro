@@ -17,20 +17,20 @@ const breadcrumbs = [
   canonicalPath="/portfolio/"
   breadcrumbs={breadcrumbs}
 >
-  <section class="bg-obsidian-ambient bg-tech-grid-faint text-white py-14 lg:py-20">
-    <div class="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
-      <Breadcrumbs items={breadcrumbs} dark={true} />
+  <section class="py-10 lg:py-16">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <Breadcrumbs items={breadcrumbs} dark={false} />
       <div class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-lavender mb-3">SELECTED WORK</p>
-        <h1 class="text-page-title text-white">Our Work. Your Possibilities.</h1>
-        <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-violet mb-2.5">SELECTED WORK</p>
+        <h1 class="text-page-title text-graphite">Our Work. Your Possibilities.</h1>
+        <p class="mt-4 text-base sm:text-lg text-secondary-text leading-relaxed">
           Explore how we transform business requirements into meaningful digital experiences.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="bg-white py-16 lg:py-24">
+  <section class="py-10 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <PortfolioGrid client:load projects={portfolioProjects} />
     </div>

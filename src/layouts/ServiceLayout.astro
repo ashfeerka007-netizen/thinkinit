@@ -54,28 +54,28 @@ const serviceSchema = {
   whatsappMessage={service.whatsappMessage}
 >
   {/* Service Hero */}
-  <section class="bg-obsidian-ambient bg-tech-grid-faint text-white py-14 lg:py-20">
-    <div class="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
-      <Breadcrumbs items={breadcrumbs} dark={true} />
+  <section class="py-10 lg:py-16">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <Breadcrumbs items={breadcrumbs} dark={false} />
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-midnight border border-white/10 text-xs font-semibold uppercase tracking-wider text-lavender">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-violet">
             <IconMap name={service.iconName} className="w-4 h-4" />
             <span>{service.name}</span>
           </div>
-          <h1 class="text-page-title text-white">{service.heroHeading}</h1>
-          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">{service.description}</p>
-          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+          <h1 class="text-page-title text-graphite">{service.heroHeading}</h1>
+          <p class="text-base sm:text-lg text-secondary-text leading-relaxed max-w-2xl">{service.description}</p>
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
             <a
               href={`/get-a-quote/?service=${service.id}`}
-              class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-xl bg-violet-primary hover:bg-violet-deep text-white text-sm sm:text-base font-semibold transition-colors"
+              class="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-lg bg-graphite hover:bg-graphite-secondary text-white text-sm sm:text-base font-medium transition-colors"
             >
               <span>Get a Quote</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <a
               href="/contact/"
-              class="inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-xl border border-white/15 hover:border-white/35 bg-midnight/75 text-white text-sm sm:text-base font-semibold transition-colors"
+              class="inline-flex items-center justify-center min-h-[46px] px-6 py-2.5 rounded-lg border border-[#D0D5DD] hover:border-graphite-secondary bg-white text-graphite text-sm sm:text-base font-medium transition-colors"
             >
               Discuss Requirements
             </a>
@@ -99,7 +99,7 @@ const serviceSchema = {
   </section>
 
   {/* Problems Addressed & Target Customers */}
-  <section class="bg-white py-16 lg:py-20 border-b border-border-slate">
+  <section class="py-12 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10">
       <div class="rounded-2xl border border-border-slate bg-surface-cloud p-6 sm:p-8 space-y-4">
         <h2 class="text-2xl font-bold text-text-primary">Challenges We Address</h2>
@@ -146,7 +146,7 @@ const serviceSchema = {
   </section>
 
   {/* Development Capabilities */}
-  <section class="bg-surface-cloud py-16 lg:py-24 border-b border-border-slate">
+  <section class="py-12 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl mb-10">
         <p class="text-xs font-bold uppercase tracking-widest text-brand-blue mb-2">
@@ -167,7 +167,7 @@ const serviceSchema = {
   </section>
 
   {/* Development Process */}
-  <section class="bg-white py-16 lg:py-24 border-b border-border-slate">
+  <section class="py-12 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-section-title text-text-primary text-center mb-12">
         How We Deliver Your Project
@@ -178,7 +178,7 @@ const serviceSchema = {
 
   {/* Related Portfolio Projects (only if relevant) */}
   {relatedProjects.length > 0 && (
-    <section class="bg-surface-cloud py-16 lg:py-24 border-b border-border-slate">
+    <section class="py-12 lg:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-section-title text-text-primary mb-10">Relevant Completed Work</h2>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -219,7 +219,7 @@ const serviceSchema = {
   )}
 
   {/* FAQs */}
-  <section class="bg-white py-16 lg:py-20">
+  <section class="py-12 lg:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-section-title text-text-primary text-center mb-10">Common Questions</h2>
       <FaqAccordion client:idle items={service.faqs} idPrefix={service.id} />

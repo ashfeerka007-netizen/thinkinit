@@ -20,15 +20,15 @@ const breadcrumbs = [
   breadcrumbs={breadcrumbs}
 >
   {/* Hero */}
-  <section class="bg-obsidian-ambient bg-tech-grid-faint text-white py-14 lg:py-20">
-    <div class="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
-      <Breadcrumbs items={breadcrumbs} dark={true} />
+  <section class="py-10 lg:py-16">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <Breadcrumbs items={breadcrumbs} dark={false} />
       <div class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-lavender mb-3">
-          OUR SOFTWARE ECOSYSTEM
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-violet mb-2.5">
+          OUR PRODUCTS
         </p>
-        <h1 class="text-page-title text-white">Software Designed for the Way You Work.</h1>
-        <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
+        <h1 class="text-page-title text-graphite">Software Designed for the Way You Work.</h1>
+        <p class="mt-4 text-base sm:text-lg text-secondary-text leading-relaxed">
           Discover industry-focused applications built to simplify everyday business operations.
         </p>
       </div>
@@ -36,7 +36,7 @@ const breadcrumbs = [
   </section>
 
   {/* Product List */}
-  <section class="bg-white py-16 lg:py-24">
+  <section class="py-10 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
       {products.map((product, index) => {
         const mockupVariant =
@@ -125,7 +125,7 @@ const breadcrumbs = [
   </section>
 
   {/* Custom Solution Callout */}
-  <section class="bg-surface-cloud border-t border-border-slate py-16 lg:py-20">
+  <section class="py-12 lg:py-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h2 class="text-section-title text-text-primary">Need Something More Specific?</h2>
       <p class="mt-4 text-base sm:text-lg text-text-secondary leading-relaxed">

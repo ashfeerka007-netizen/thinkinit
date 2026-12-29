@@ -29,28 +29,26 @@ const stages = [
 ---
 
 <div class="relative">
-  {/* Thin horizontal connector on desktop */}
   <div
-    class="hidden lg:block absolute top-6 left-[8%] right-[8%] h-px bg-border-slate"
+    class="hidden lg:block absolute top-5 left-[5%] right-[5%] h-px bg-border-corporate"
     aria-hidden="true"
   ></div>
 
   <ol class="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-5">
     {stages.map((stage, idx) => (
       <li class="relative flex lg:flex-col items-start gap-4 lg:gap-0">
-        {/* Vertical connector on mobile */}
         {idx < stages.length - 1 && (
           <div
-            class="lg:hidden absolute left-6 top-12 bottom-[-24px] w-px bg-border-slate"
+            class="lg:hidden absolute left-5 top-10 bottom-[-24px] w-px bg-border-corporate"
             aria-hidden="true"
           ></div>
         )}
-        <div class="relative z-10 inline-flex items-center justify-center w-12 h-12 rounded-xl bg-obsidian text-white font-heading font-bold text-sm border border-white/10 shadow-xs shrink-0">
+        <div class="relative z-10 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-border-corporate text-graphite font-heading font-semibold text-xs shrink-0">
           {stage.number}
         </div>
-        <div class="lg:mt-5">
-          <h3 class="text-base sm:text-lg font-bold text-text-primary">{stage.title}</h3>
-          <p class="mt-1.5 text-sm text-text-secondary leading-relaxed">{stage.description}</p>
+        <div class="lg:mt-4">
+          <h3 class="text-base font-semibold text-graphite">{stage.title}</h3>
+          <p class="mt-1.5 text-sm text-secondary-text leading-relaxed">{stage.description}</p>
         </div>
       </li>
     ))}

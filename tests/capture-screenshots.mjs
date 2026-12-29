@@ -15,39 +15,43 @@ await new Promise((r) => setTimeout(r, 2500));
 
 const browser = await chromium.launch();
 try {
-  // Desktop 1440x900
-  const desktopPage = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  await desktopPage.goto('http://127.0.0.1:4322/', { waitUntil: 'networkidle' });
-  await desktopPage.screenshot({
-    path: path.join(ARTIFACT_DIR, 'desktop-1440-hero.png'),
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto('http://127.0.0.1:4322/', { waitUntil: 'networkidle' });
+  await page.screenshot({
+    path: path.join(ARTIFACT_DIR, 'corp-1440-hero.png'),
     fullPage: false,
   });
-  await desktopPage.screenshot({
-    path: path.join(ARTIFACT_DIR, 'desktop-1440-full.png'),
+  await page.screenshot({
+    path: path.join(ARTIFACT_DIR, 'corp-1440-full.png'),
     fullPage: true,
   });
 
-  // Laptop 1366x768
-  await desktopPage.setViewportSize({ width: 1366, height: 768 });
-  await desktopPage.goto('http://127.0.0.1:4322/', { waitUntil: 'networkidle' });
-  await desktopPage.screenshot({
-    path: path.join(ARTIFACT_DIR, 'laptop-1366-hero.png'),
-    fullPage: false,
-  });
+  const viewports = [
+    { name: 'corp-1920-hero.png', width: 1920, height: 1080 },
+    { name: 'corp-1366-hero.png', width: 1366, height: 768 },
+    { name: 'corp-1024-hero.png', width: 1024, height: 768 },
+    { name: 'corp-768-tablet.png', width: 768, height: 1024 },
+    { name: 'corp-390-mobile.png', width: 390, height: 844 },
+    { name: 'corp-375-mobile.png', width: 375, height: 812 },
+  ];
 
-  // Mobile 375x812
-  const mobilePage = await browser.newPage({ viewport: { width: 375, height: 812 } });
-  await mobilePage.goto('http://127.0.0.1:4322/', { waitUntil: 'networkidle' });
-  await mobilePage.screenshot({
-    path: path.join(ARTIFACT_DIR, 'mobile-375-hero.png'),
-    fullPage: false,
-  });
-  await mobilePage.screenshot({
-    path: path.join(ARTIFACT_DIR, 'mobile-375-full.png'),
+  for (const vp of viewports) {
+    await page.setViewportSize({ width: vp.width, height: vp.height });
+    await page.goto('http://127.0.0.1:4322/', { waitUntil: 'networkidle' });
+    await page.screenshot({
+      path: path.join(ARTIFACT_DIR, vp.name),
+      fullPage: false,
+    });
+  }
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('http://127.0.0.1:4322/', { waitUntil: 'networkidle' });
+  await page.screenshot({
+    path: path.join(ARTIFACT_DIR, 'corp-375-full.png'),
     fullPage: true,
   });
 
-  console.log('Screenshots captured successfully');
+  console.log('Corporate screenshots captured successfully');
 } finally {
   await browser.close();
   server.kill();
