@@ -1,744 +1,972 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { TechNodeCanvas } from '../components/TechNodeCanvas';
 import { 
   Sparkles, 
   ArrowRight, 
   CheckCircle2, 
-  Store, 
+  Dumbbell, 
+  Scissors, 
+  Calculator, 
+  Code2, 
+  Terminal, 
   Layers, 
   Smartphone, 
-  Cpu, 
-  Code2, 
   ShieldCheck, 
   Zap, 
   TrendingUp, 
-  Globe2, 
   Clock, 
-  Scissors, 
-  Shirt, 
-  Dumbbell, 
-  Stethoscope, 
-  GraduationCap, 
-  KeyRound, 
-  Building2, 
-  HardHat, 
-  ShoppingBag, 
-  Briefcase, 
-  Database, 
-  Cloud, 
-  GitBranch, 
-  ChevronRight, 
-  Star,
-  Lock,
-  BarChart3,
-  CreditCard,
-  CalendarDays,
-  Users,
-  Terminal,
-  Activity
+  Users, 
+  Laptop, 
+  BookOpen, 
+  Award, 
+  Check
 } from 'lucide-react';
 
 interface HomeProps {
-  onOpenDemo: () => void;
+  onOpenDemo: (productOrTopic?: string) => void;
 }
 
 export const Home: React.FC<HomeProps> = ({ onOpenDemo }) => {
-  const [activeTab, setActiveTab] = useState<'architecture' | 'ai' | 'security'>('architecture');
-  const [selectedRoadmapYear, setSelectedRoadmapYear] = useState('2026');
-
-  const products = [
-    {
-      id: 'marketplace',
-      title: 'Hyperlocal Marketplace Platform',
-      tagline: 'Connect local merchants & consumers',
-      desc: 'Multi-vendor platform with automated order routing, real-time dispatch, geo-location mapping, and localized digital payment gateways.',
-      icon: Store,
-      color: 'from-brand-primary to-brand-secondary',
-      accentColor: '#6D5DF6',
-      badge: 'Core Platform',
-      link: '/products#marketplace'
-    },
-    {
-      id: 'whitelabel',
-      title: 'White Label Business Apps',
-      tagline: 'Your brand, native speed',
-      desc: 'Turnkey iOS, Android, and Web applications customized under your company logo and domain with instant multi-tenant administration.',
-      icon: Smartphone,
-      color: 'from-brand-accent to-emerald-600',
-      accentColor: '#00C896',
-      badge: 'Turnkey SaaS',
-      link: '/products#whitelabel'
-    },
-    {
-      id: 'management',
-      title: 'Business ERP & CRM',
-      tagline: 'Complete operating system',
-      desc: 'All-in-one inventory management, automated appointment scheduling, staff commissions, customer loyalty CRM, and real-time financial reporting.',
-      icon: Layers,
-      color: 'from-brand-secondary to-blue-600',
-      accentColor: '#2C3EFD',
-      badge: 'Enterprise',
-      link: '/products#erp'
-    },
-    {
-      id: 'custom',
-      title: 'Custom Software Development',
-      tagline: 'Tailored digital solutions',
-      desc: 'Bespoke web applications, high-performance API architectures, cloud migrations, and microservice integrations built by senior engineers.',
-      icon: Code2,
-      color: 'from-purple-500 to-indigo-600',
-      accentColor: '#A855F7',
-      badge: 'Services',
-      link: '/services'
-    },
-    {
-      id: 'ai-platform',
-      title: 'Future AI Business Platform',
-      tagline: 'Intelligent automation assistant',
-      desc: 'AI-driven demand forecasting, automated customer support bots, sentiment analytics, and dynamic pricing models tailored for small businesses.',
-      icon: Cpu,
-      color: 'from-brand-highlight to-amber-500',
-      accentColor: '#FFD84D',
-      badge: 'AI R&D',
-      link: '/products#ai-assistant'
-    },
-  ];
-
-  const features = [
-    { title: 'Modular Architecture', desc: 'Plug-and-play microservices ready for hyper-scaling.', icon: Layers },
-    { title: 'Hybrid Mobile Apps', desc: 'Single codebase for silky-smooth iOS & Android performance.', icon: Smartphone },
-    { title: 'AI Ready Engine', desc: 'Pre-integrated LLM vectors & predictive customer intelligence.', icon: Cpu },
-    { title: 'Secure Cloud Stack', desc: 'Bank-grade SOC2 encryption with automatic multi-region failover.', icon: Lock },
-    { title: 'Multi Business Support', desc: 'Single master dashboard managing multiple business locations.', icon: Store },
-    { title: 'Real-time Analytics', desc: 'Live revenue streams, customer retention rates & stock alerts.', icon: BarChart3 },
-    { title: 'Smart Booking Engine', desc: 'Automated appointment slots with SMS/WhatsApp reminders.', icon: CalendarDays },
-    { title: 'Universal Payments', desc: 'Stripe, Razorpay, Apple Pay & localized wallet integrations.', icon: CreditCard },
-    { title: 'White Label Ready', desc: 'Custom domain mapping, branded themes, and white-labeled emails.', icon: CheckCircle2 },
-    { title: 'Omnichannel CRM', desc: '360° customer history, automated rewards & churn prevention.', icon: Users },
-  ];
-
-  const whyChooseUs = [
-    { title: 'Fast Development', desc: 'Launch complete white-label marketplace portals in under 14 days.', icon: Zap, color: 'text-amber-400' },
-    { title: 'Scalable Architecture', desc: 'Built to handle 100,000+ concurrent requests with zero bottleneck.', icon: TrendingUp, color: 'text-brand-accent' },
-    { title: 'Modern Tech Stack', desc: 'Powered by Flutter, React, Node.js, PostgreSQL & Docker.', icon: Terminal, color: 'text-brand-primary' },
-    { title: 'Exceptional UI/UX', desc: 'World-class visual design inspired by Stripe, Notion & Linear.', icon: Sparkles, color: 'text-brand-highlight' },
-    { title: 'Bank-Level Security', desc: 'End-to-end TLS encryption, JWT OAuth2.0 & rate-limiting protection.', icon: ShieldCheck, color: 'text-emerald-400' },
-    { title: 'Long-term Support', desc: '24/7 proactive infrastructure monitoring & regular software updates.', icon: Clock, color: 'text-sky-400' },
-  ];
-
-  const industries = [
-    { name: 'Barber Shops', icon: Scissors, count: 'Booking & Queue POS' },
-    { name: 'Laundry', icon: Shirt, count: 'Pickup & Delivery Workflow' },
-    { name: 'Gyms & Fitness', icon: Dumbbell, count: 'Member Portal & Passes' },
-    { name: 'Healthcare', icon: Stethoscope, count: 'Patient Tele-Consult' },
-    { name: 'Education', icon: GraduationCap, count: 'Tutor & Course Engine' },
-    { name: 'Rental', icon: KeyRound, count: 'Equipment & Fleet Asset' },
-    { name: 'Hospitality', icon: Building2, count: 'Stay & Service Concierge' },
-    { name: 'Construction', icon: HardHat, count: 'Contractor Dispatch' },
-    { name: 'Retail', icon: ShoppingBag, count: 'Omnichannel Commerce' },
-    { name: 'Services', icon: Briefcase, count: 'Professional Invoice ERP' },
-  ];
-
-  const techStack = [
-    { name: 'Flutter', category: 'Mobile & Desktop', color: 'border-sky-500/40 text-sky-400' },
-    { name: 'React', category: 'Frontend Web', color: 'border-cyan-500/40 text-cyan-400' },
-    { name: 'Node.js', category: 'Backend Microservices', color: 'border-emerald-500/40 text-emerald-400' },
-    { name: 'PostgreSQL', category: 'Relational DB', color: 'border-blue-500/40 text-blue-400' },
-    { name: 'Firebase', category: 'Real-time Sync', color: 'border-amber-500/40 text-amber-400' },
-    { name: 'Docker', category: 'Containerization', color: 'border-sky-400/40 text-sky-300' },
-    { name: 'AWS', category: 'Cloud Infrastructure', color: 'border-orange-500/40 text-orange-400' },
-    { name: 'GitHub', category: 'CI/CD Pipelines', color: 'border-slate-400/40 text-slate-200' },
-    { name: 'REST APIs', category: 'Integrations', color: 'border-purple-500/40 text-purple-400' },
-    { name: 'AI Integration', category: 'LLMs & Machine Learning', color: 'border-brand-primary/40 text-brand-primary' },
-  ];
-
-  const roadmap = [
-    {
-      year: '2026',
-      title: 'Hyperlocal Marketplace Platform',
-      details: 'Launch of multi-vendor local commerce ecosystem with automated logistics and white-label business mobile apps.',
-      status: 'Active Deployment',
-      accent: 'bg-brand-primary text-white'
-    },
-    {
-      year: '2027',
-      title: 'AI Business Assistant',
-      details: 'Integration of autonomous AI inventory predictors, customer support agents, and voice-assisted booking assistants.',
-      status: 'In Development',
-      accent: 'bg-brand-accent text-brand-dark'
-    },
-    {
-      year: '2028',
-      title: 'Universal Platform APIs',
-      details: 'Release of open developer APIs, webhook marketplace, and third-party accounting/POS software connectors.',
-      status: 'Planned',
-      accent: 'bg-brand-secondary text-white'
-    },
-    {
-      year: '2029',
-      title: 'International Expansion',
-      details: 'Multi-currency settlement, multi-language localization, and regional cloud node rollouts across Southeast Asia & Europe.',
-      status: 'Planned',
-      accent: 'bg-purple-500 text-white'
-    },
-    {
-      year: '2030',
-      title: 'Smart Commerce Ecosystem',
-      details: 'Fully autonomous hyper-connected ecosystem connecting local supply chains with predictive AI commerce infrastructure.',
-      status: 'Vision',
-      accent: 'bg-brand-highlight text-brand-dark'
-    },
-  ];
-
-  const testimonials = [
-    {
-      quote: "ThinkinIT delivered a custom hyperlocal booking platform that scaled our barber chain from 2 to 14 locations in 6 months with zero server downtime.",
-      author: "Marcus Vance",
-      role: "Founder & CEO, Apex Grooming Co.",
-      metrics: "+340% Booking Growth"
-    },
-    {
-      quote: "The white-label mobile app quality and real-time dispatch dashboard completely outclassed off-the-shelf software. Highly professional engineering team.",
-      author: "Elena Rostova",
-      role: "Operations Director, Express Cleaners",
-      metrics: "99.8% On-Time Delivery"
-    },
-    {
-      quote: "ThinkinIT’s architecture allows us to run multi-city rental fleets effortlessly. The team built custom Stripe payouts and automated billing in 3 weeks.",
-      author: "David Chen",
-      role: "CTO, FleetFlex Global",
-      metrics: "$2.4M Annual GMV"
-    },
-  ];
+  const [pricingCycle, setPricingCycle] = useState<'monthly' | 'full'>('full');
 
   return (
-    <div className="relative overflow-hidden pt-20">
-      {/* SECTION 1: HERO SECTION */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-12 pb-20 overflow-hidden">
-        {/* Background Interactive Tech Canvas */}
-        <TechNodeCanvas />
-
+    <div className="relative overflow-hidden bg-[#060919]">
+      {/* 
+        SECTION 1: HERO BANNER (Intellio Banner Layout with proper clearance & typography)
+      */}
+      <section className="relative min-h-[92vh] flex flex-col justify-start pt-36 sm:pt-44 md:pt-48 lg:pt-52 pb-24 overflow-hidden cyber-grid">
         {/* Ambient Gradient Glows */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-primary/15 rounded-full blur-[140px] pointer-events-none"></div>
-        <div className="absolute top-1/3 right-10 w-[400px] h-[400px] bg-brand-accent/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-brand-primary/15 rounded-full blur-[160px] pointer-events-none"></div>
+        <div className="absolute top-1/3 right-10 w-[450px] h-[450px] bg-brand-cyan/15 rounded-full blur-[140px] pointer-events-none"></div>
+        <div className="absolute bottom-10 left-10 w-[400px] h-[400px] bg-brand-accent/10 rounded-full blur-[140px] pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          {/* Badge Tag */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-card/90 border border-brand-primary/40 shadow-glow-primary mb-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <span className="flex h-2 w-2 rounded-full bg-brand-accent animate-ping"></span>
-            <span className="text-xs font-semibold text-slate-200">Next-Gen SaaS & Hyperlocal Platforms</span>
-            <span className="text-xs text-brand-accent font-mono font-semibold">| Live v2.0</span>
+          {/* Tagline Badge with generous clearance below fixed header */}
+          <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-[#0E1430]/90 border border-brand-primary/40 shadow-glow-primary mb-8 animate-in fade-in duration-500">
+            <span className="w-2 h-2 rounded-full bg-brand-cyan animate-neon-pulse"></span>
+            <span className="text-xs sm:text-sm font-semibold text-slate-100">Innovate, Integrate, Elevate</span>
+            <span className="text-xs sm:text-sm text-brand-cyan font-mono font-semibold">| ThinkinIT Technologies</span>
           </div>
 
-          {/* Large Headline */}
-          <h1 className="font-heading font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white max-w-5xl mx-auto leading-[1.1] mb-6">
-            Building the Digital Future of <span className="gradient-text">Local Businesses</span>
+          {/* Main Headline - Balanced Line Wrapping & Harmonious Font Sizing */}
+          <h1 className="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[64px] tracking-tight text-white max-w-5xl mx-auto leading-[1.16] mb-6">
+            Empowering Local Businesses with<br className="hidden sm:inline" />{' '}
+            <span className="gradient-text">Enterprise Software</span> &amp; <span className="gradient-text-cyan">Tech Education</span>
           </h1>
 
-          {/* Subheading */}
-          <p className="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed mb-10">
-            AI-powered software platforms that help local businesses connect, grow, and scale through intelligent digital solutions, hyperlocal marketplaces, and white-label SaaS.
+          {/* Formal B2B Subheading with balanced spacing and readable line-height */}
+          <p className="text-sm sm:text-base md:text-lg text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed mb-10">
+            ThinkinIT Technologies builds purpose-engineered software platforms for gyms, salons, and retail businesses — while mentoring the next generation of engineers through hands-on fullstack coding courses.
           </p>
 
-          {/* Dual Action Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto mb-16">
-            <Link
-              to="/products"
-              className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-accent text-white font-bold rounded-2xl shadow-glow-primary hover:scale-[1.03] active:scale-95 transition-all flex items-center justify-center gap-2 group"
-            >
-              <span>Explore Our Platform</span>
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-
+          {/* Action CTAs */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-lg mx-auto mb-14">
             <button
-              onClick={onOpenDemo}
-              className="w-full sm:w-auto px-8 py-4 bg-brand-card/80 hover:bg-brand-card border border-brand-border text-white font-bold rounded-2xl hover:border-brand-primary/50 transition-all flex items-center justify-center gap-2 shadow-lg"
+              onClick={() => onOpenDemo('Product Walkthrough')}
+              className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-cyan text-white font-bold rounded-xl shadow-glow-primary hover:scale-[1.03] active:scale-95 transition-all flex items-center justify-center gap-2 group text-xs sm:text-sm cursor-pointer"
             >
-              <Sparkles className="w-5 h-5 text-brand-highlight" />
-              <span>Book a Demo</span>
+              <span>Request a Demo</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
+
+            <Link
+              to="/training"
+              className="w-full sm:w-auto px-8 py-3.5 bg-[#0E1430] hover:bg-[#151D42] border border-white/[0.12] text-slate-200 hover:text-white font-bold rounded-xl hover:border-brand-primary/50 transition-all flex items-center justify-center gap-2 shadow-lg text-xs sm:text-sm"
+            >
+              <Code2 className="w-4 h-4 text-brand-cyan" />
+              <span>Explore Developer Training</span>
+            </Link>
           </div>
 
-          {/* Statistics Strip */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-6 border-t border-brand-border/60">
-            <div className="p-4 rounded-2xl bg-brand-card/40 border border-brand-border/40 backdrop-blur-md">
-              <h3 className="font-heading font-bold text-2xl sm:text-3xl text-brand-primary">10+</h3>
-              <p className="text-xs text-slate-400 mt-1">Vertical Industries</p>
+          {/* Floating Feature Badges */}
+          <div className="flex flex-wrap items-center justify-center gap-3 mb-14">
+            <div className="px-4 py-2 rounded-full bg-[#0E1430]/90 border border-white/[0.1] text-xs font-medium text-slate-300 flex items-center gap-2 shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-brand-accent"></span>
+              <span>3 In-House SaaS Products</span>
+            </div>
+            <div className="px-4 py-2 rounded-full bg-[#0E1430]/90 border border-white/[0.1] text-xs font-medium text-slate-300 flex items-center gap-2 shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-brand-primary"></span>
+              <span>Hands-On MERN & Python Tracks</span>
+            </div>
+            <div className="px-4 py-2 rounded-full bg-[#0E1430]/90 border border-white/[0.1] text-xs font-medium text-slate-300 flex items-center gap-2 shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-brand-cyan"></span>
+              <span>Production-Ready Delivery</span>
+            </div>
+          </div>
+
+          {/* Product Preview 3-Column Mockup Showcase */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto text-left">
+            {/* Mockup 1: Gym Software */}
+            <div className="glass-panel glass-panel-hover rounded-2xl p-6 border border-white/[0.08] group">
+              <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] mb-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-2 rounded-lg bg-purple-500/20 text-purple-400">
+                    <Dumbbell className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-xs text-white">Gym Management</h3>
+                    <p className="text-[10px] text-slate-400">Membership & Biometrics</p>
+                  </div>
+                </div>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono">Live Demo</span>
+              </div>
+              <div className="bg-[#03050D] p-3.5 rounded-xl border border-white/[0.05] space-y-2 text-xs">
+                <div className="flex justify-between text-[11px] text-slate-300">
+                  <span>Active Members Today</span>
+                  <span className="text-brand-cyan font-bold">342 Checked In</span>
+                </div>
+                <div className="w-full bg-[#1E294B] h-1.5 rounded-full overflow-hidden">
+                  <div className="bg-purple-500 h-full w-[82%]"></div>
+                </div>
+                <p className="text-[10px] text-slate-400">Automated fee renewal alerts sent via WhatsApp</p>
+              </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-brand-card/40 border border-brand-border/40 backdrop-blur-md">
-              <h3 className="font-heading font-bold text-2xl sm:text-3xl text-brand-accent">99.95%</h3>
-              <p className="text-xs text-slate-400 mt-1">Infrastructure Uptime</p>
+            {/* Mockup 2: Salon Queue Software */}
+            <div className="glass-panel glass-panel-hover rounded-2xl p-6 border border-white/[0.08] group">
+              <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] mb-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-2 rounded-lg bg-cyan-500/20 text-cyan-400">
+                    <Scissors className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-xs text-white">Salon Queue System</h3>
+                    <p className="text-[10px] text-slate-400">Smart Waitlist & Tokens</p>
+                  </div>
+                </div>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">Live Demo</span>
+              </div>
+              <div className="bg-[#03050D] p-3.5 rounded-xl border border-white/[0.05] space-y-2 text-xs">
+                <div className="flex justify-between text-[11px] text-slate-300">
+                  <span>Current Queue Wait Time</span>
+                  <span className="text-brand-accent font-bold">~12 Mins (4 in line)</span>
+                </div>
+                <div className="w-full bg-[#1E294B] h-1.5 rounded-full overflow-hidden">
+                  <div className="bg-cyan-400 h-full w-[65%]"></div>
+                </div>
+                <p className="text-[10px] text-slate-400">Customers receive live SMS token position updates</p>
+              </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-brand-card/40 border border-brand-border/40 backdrop-blur-md">
-              <h3 className="font-heading font-bold text-2xl sm:text-3xl text-brand-highlight">&lt; 25ms</h3>
-              <p className="text-xs text-slate-400 mt-1">API Response Time</p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-brand-card/40 border border-brand-border/40 backdrop-blur-md">
-              <h3 className="font-heading font-bold text-2xl sm:text-3xl text-emerald-400">14 Days</h3>
-              <p className="text-xs text-slate-400 mt-1">Average Launch Speed</p>
+            {/* Mockup 3: Retail Accounting Software */}
+            <div className="glass-panel glass-panel-hover rounded-2xl p-6 border border-white/[0.08] group">
+              <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] mb-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-2 rounded-lg bg-emerald-500/20 text-emerald-400">
+                    <Calculator className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-xs text-white">Retail Accounting</h3>
+                    <p className="text-[10px] text-slate-400">Billing & Inventory POS</p>
+                  </div>
+                </div>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono">Live Demo</span>
+              </div>
+              <div className="bg-[#03050D] p-3.5 rounded-xl border border-white/[0.05] space-y-2 text-xs">
+                <div className="flex justify-between text-[11px] text-slate-300">
+                  <span>Today's Net Revenue</span>
+                  <span className="text-emerald-400 font-bold">₹48,250 (114 Invoices)</span>
+                </div>
+                <div className="w-full bg-[#1E294B] h-1.5 rounded-full overflow-hidden">
+                  <div className="bg-emerald-500 h-full w-[94%]"></div>
+                </div>
+                <p className="text-[10px] text-slate-400">Automated GST filing & low stock alerts</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 2: COMPANY OVERVIEW */}
-      <section className="py-24 bg-brand-dark relative border-t border-brand-border/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-brand-primary/10 border border-brand-primary/30 text-xs font-semibold text-brand-primary">
-                About ThinkinIT Technologies
-              </div>
-              <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white leading-tight">
-                Empowering Local Commerce with Enterprise-Grade Software Infrastructure
-              </h2>
-              <p className="text-slate-300 text-base leading-relaxed">
-                ThinkinIT Technologies is a modern technology startup dedicated to bridging the gap between local service businesses and cutting-edge digital platforms. We build multi-tenant SaaS products, AI-driven business tools, and hyperlocal marketplaces that level the playing field.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-4 rounded-xl bg-brand-card border border-brand-border flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-brand-primary/20 text-brand-primary">
-                    <Store className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm text-white">Hyperlocal Ecosystems</h4>
-                    <p className="text-xs text-slate-400 mt-0.5">Connecting merchants with nearby consumers seamlessly.</p>
-                  </div>
-                </div>
-
-                <div className="p-4 rounded-xl bg-brand-card border border-brand-border flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-brand-accent/20 text-brand-accent">
-                    <Cpu className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm text-white">AI-Driven Automation</h4>
-                    <p className="text-xs text-slate-400 mt-0.5">Intelligent booking, dispatch, and demand prediction.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-4">
-                <Link to="/about" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-primary hover:text-brand-accent transition-colors">
-                  Learn more about our company mission & vision <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Interactive Feature Architecture Showcase Card */}
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-brand-border relative">
-              <div className="flex items-center justify-between border-b border-brand-border pb-4 mb-6">
-                <div className="flex items-center gap-2">
-                  <Activity className="w-5 h-5 text-brand-accent" />
-                  <span className="font-heading font-bold text-sm text-white">System Architecture Overview</span>
-                </div>
-                <div className="flex gap-1.5">
-                  <button 
-                    onClick={() => setActiveTab('architecture')}
-                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${activeTab === 'architecture' ? 'bg-brand-primary text-white' : 'text-slate-400 hover:text-white'}`}
-                  >
-                    Core Stack
-                  </button>
-                  <button 
-                    onClick={() => setActiveTab('ai')}
-                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${activeTab === 'ai' ? 'bg-brand-primary text-white' : 'text-slate-400 hover:text-white'}`}
-                  >
-                    AI Engine
-                  </button>
-                  <button 
-                    onClick={() => setActiveTab('security')}
-                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${activeTab === 'security' ? 'bg-brand-primary text-white' : 'text-slate-400 hover:text-white'}`}
-                  >
-                    Security
-                  </button>
-                </div>
-              </div>
-
-              {activeTab === 'architecture' && (
-                <div className="space-y-4 animate-in fade-in duration-300">
-                  <div className="p-4 rounded-2xl bg-brand-dark/90 border border-brand-border space-y-2">
-                    <div className="flex justify-between text-xs font-semibold">
-                      <span className="text-white">White Label App Client Layer</span>
-                      <span className="text-brand-accent">Flutter + React SPA</span>
-                    </div>
-                    <div className="w-full bg-brand-border h-2 rounded-full overflow-hidden">
-                      <div className="bg-brand-accent h-full w-[95%]"></div>
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-2xl bg-brand-dark/90 border border-brand-border space-y-2">
-                    <div className="flex justify-between text-xs font-semibold">
-                      <span className="text-white">API Gateway & Microservices</span>
-                      <span className="text-brand-primary">Node.js Express + REST</span>
-                    </div>
-                    <div className="w-full bg-brand-border h-2 rounded-full overflow-hidden">
-                      <div className="bg-brand-primary h-full w-[90%]"></div>
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-2xl bg-brand-dark/90 border border-brand-border space-y-2">
-                    <div className="flex justify-between text-xs font-semibold">
-                      <span className="text-white">Data Layer & Real-time Sync</span>
-                      <span className="text-brand-highlight">PostgreSQL + Firebase</span>
-                    </div>
-                    <div className="w-full bg-brand-border h-2 rounded-full overflow-hidden">
-                      <div className="bg-brand-highlight h-full w-[98%]"></div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {activeTab === 'ai' && (
-                <div className="space-y-3 animate-in fade-in duration-300 text-xs">
-                  <div className="p-3 bg-brand-dark/90 rounded-xl border border-brand-border flex items-center justify-between">
-                    <span className="text-slate-300">Predictive Dispatch Engine</span>
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-mono font-bold">Active</span>
-                  </div>
-                  <div className="p-3 bg-brand-dark/90 rounded-xl border border-brand-border flex items-center justify-between">
-                    <span className="text-slate-300">LLM Customer Assistant</span>
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-mono font-bold">v2.4 Ready</span>
-                  </div>
-                  <div className="p-3 bg-brand-dark/90 rounded-xl border border-brand-border flex items-center justify-between">
-                    <span className="text-slate-300">Dynamic Pricing Vector</span>
-                    <span className="px-2 py-0.5 rounded bg-brand-primary/20 text-brand-primary font-mono font-bold">Real-time</span>
-                  </div>
-                </div>
-              )}
-
-              {activeTab === 'security' && (
-                <div className="space-y-3 animate-in fade-in duration-300 text-xs">
-                  <div className="p-3 bg-brand-dark/90 rounded-xl border border-brand-border flex items-center justify-between">
-                    <span className="text-slate-300">JWT OAuth 2.0 Auth</span>
-                    <span className="text-brand-accent font-semibold">Verified</span>
-                  </div>
-                  <div className="p-3 bg-brand-dark/90 rounded-xl border border-brand-border flex items-center justify-between">
-                    <span className="text-slate-300">TLS 1.3 End-to-End Encryption</span>
-                    <span className="text-brand-accent font-semibold">Enforced</span>
-                  </div>
-                  <div className="p-3 bg-brand-dark/90 rounded-xl border border-brand-border flex items-center justify-between">
-                    <span className="text-slate-300">PostgreSQL Multi-Tenant Isolation</span>
-                    <span className="text-brand-accent font-semibold">Secure</span>
-                  </div>
-                </div>
-              )}
-            </div>
+      {/* 
+        SECTION 2: MARQUEE TICKER STRIP
+      */}
+      <div className="relative py-4 bg-[#0A0E27] border-y border-white/[0.08] overflow-hidden">
+        <div className="flex whitespace-nowrap animate-marquee">
+          <div className="flex items-center gap-8 text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-slate-400">
+            <span className="text-brand-cyan">INNOVATE</span>
+            <span>•</span>
+            <span className="text-white">INTEGRATE</span>
+            <span>•</span>
+            <span className="text-brand-accent">ELEVATE</span>
+            <span>•</span>
+            <span className="text-white">GYM MANAGEMENT SOFTWARE</span>
+            <span>•</span>
+            <span className="text-brand-primary">SALON QUEUE PLATFORM</span>
+            <span>•</span>
+            <span className="text-white">RETAIL ACCOUNTING</span>
+            <span>•</span>
+            <span className="text-brand-cyan">MERN STACK TRAINING</span>
+            <span>•</span>
+            <span className="text-brand-accent">PYTHON DEVELOPMENT</span>
+            <span>•</span>
+            <span className="text-white">CUSTOM SOFTWARE DEVELOPMENT</span>
+            <span>•</span>
+          </div>
+          <div className="flex items-center gap-8 text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-slate-400 pl-8">
+            <span className="text-brand-cyan">INNOVATE</span>
+            <span>•</span>
+            <span className="text-white">INTEGRATE</span>
+            <span>•</span>
+            <span className="text-brand-accent">ELEVATE</span>
+            <span>•</span>
+            <span className="text-white">GYM MANAGEMENT SOFTWARE</span>
+            <span>•</span>
+            <span className="text-brand-primary">SALON QUEUE PLATFORM</span>
+            <span>•</span>
+            <span className="text-white">RETAIL ACCOUNTING</span>
+            <span>•</span>
+            <span className="text-brand-cyan">MERN STACK TRAINING</span>
+            <span>•</span>
+            <span className="text-brand-accent">PYTHON DEVELOPMENT</span>
+            <span>•</span>
+            <span className="text-white">CUSTOM SOFTWARE DEVELOPMENT</span>
+            <span>•</span>
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* SECTION 3: PRODUCTS SHOWCASE */}
-      <section className="py-24 bg-brand-card/40 border-t border-brand-border relative">
+      {/* 
+        SECTION 3: STATS & QUALITATIVE HIGHLIGHTS
+      */}
+      <section className="py-24 bg-[#060919] relative border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="px-3 py-1 rounded-lg bg-brand-accent/10 border border-brand-accent/30 text-xs font-semibold text-brand-accent uppercase tracking-wider">
-              Core Products & SaaS Infrastructure
-            </span>
-            <h2 className="font-heading font-bold text-3xl sm:text-5xl text-white mt-3 mb-4">
-              Designed for Scale, Built for Business
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-brand-primary/10 border border-brand-primary/30 text-xs font-semibold text-brand-cyan uppercase tracking-wider mb-3">
+              Institutional Excellence
+            </div>
+            <h2 className="font-heading font-bold text-2xl sm:text-4xl text-white">
+              Engineered for Real-World Reliability & Practical Mastery
             </h2>
-            <p className="text-slate-300 text-base">
-              Explore our core platform suite created specifically to help local service providers and enterprise franchises digitize operations.
-            </p>
           </div>
 
-          {/* Product Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {products.map((prod) => {
-              const Icon = prod.icon;
-              return (
-                <div
-                  key={prod.id}
-                  className="glass-panel glass-panel-hover rounded-3xl p-8 flex flex-col justify-between relative group overflow-hidden"
-                >
-                  {/* Top Badge */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className={`p-3.5 rounded-2xl bg-gradient-to-br ${prod.color} text-white shadow-lg`}>
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-brand-dark/80 text-slate-300 border border-brand-border">
-                      {prod.badge}
-                    </span>
-                  </div>
-
-                  {/* Body Content */}
-                  <div>
-                    <h3 className="font-heading font-bold text-xl text-white group-hover:text-brand-primary transition-colors">
-                      {prod.title}
-                    </h3>
-                    <p className="text-xs font-semibold text-brand-accent mt-1 mb-3">
-                      {prod.tagline}
-                    </p>
-                    <p className="text-slate-400 text-xs leading-relaxed mb-6">
-                      {prod.desc}
-                    </p>
-                  </div>
-
-                  {/* Footer Link */}
-                  <div className="pt-4 border-t border-brand-border/60 flex items-center justify-between">
-                    <Link
-                      to={prod.link}
-                      className="text-xs font-bold text-white flex items-center gap-1.5 group-hover:text-brand-primary transition-colors"
-                    >
-                      <span>Learn More</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </Link>
-
-                    <button
-                      onClick={onOpenDemo}
-                      className="text-[11px] font-semibold text-slate-400 hover:text-white"
-                    >
-                      Book Demo
-                    </button>
-                  </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="glass-panel p-6 rounded-2xl border border-white/[0.08] relative overflow-hidden group hover:border-brand-primary/50 transition-all">
+              <div className="flex items-center justify-between mb-4">
+                <span className="font-heading font-extrabold text-4xl text-brand-primary">3</span>
+                <div className="p-2.5 rounded-xl bg-brand-primary/20 text-brand-cyan">
+                  <Layers className="w-5 h-5" />
                 </div>
-              );
-            })}
+              </div>
+              <h3 className="font-heading font-bold text-sm text-white mb-1">In-House SaaS Products</h3>
+              <p className="text-xs text-slate-400">Production-ready solutions for gyms, salons, and retail businesses.</p>
+            </div>
+
+            <div className="glass-panel p-6 rounded-2xl border border-white/[0.08] relative overflow-hidden group hover:border-brand-cyan/50 transition-all">
+              <div className="flex items-center justify-between mb-4">
+                <span className="font-heading font-extrabold text-4xl text-brand-cyan">2</span>
+                <div className="p-2.5 rounded-xl bg-cyan-500/20 text-cyan-400">
+                  <Code2 className="w-5 h-5" />
+                </div>
+              </div>
+              <h3 className="font-heading font-bold text-sm text-white mb-1">Core Training Tracks</h3>
+              <p className="text-xs text-slate-400">Comprehensive MERN Stack & Python curricula from basics to production.</p>
+            </div>
+
+            <div className="glass-panel p-6 rounded-2xl border border-white/[0.08] relative overflow-hidden group hover:border-brand-accent/50 transition-all">
+              <div className="flex items-center justify-between mb-4">
+                <span className="font-heading font-extrabold text-4xl text-brand-accent">100%</span>
+                <div className="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-400">
+                  <Laptop className="w-5 h-5" />
+                </div>
+              </div>
+              <h3 className="font-heading font-bold text-sm text-white mb-1">Hands-On Training</h3>
+              <p className="text-xs text-slate-400">Live project building, code reviews, and industry-standard workflows.</p>
+            </div>
+
+            <div className="glass-panel p-6 rounded-2xl border border-white/[0.08] relative overflow-hidden group hover:border-amber-500/50 transition-all">
+              <div className="flex items-center justify-between mb-4">
+                <span className="font-heading font-extrabold text-4xl text-brand-highlight">24/7</span>
+                <div className="p-2.5 rounded-xl bg-amber-500/20 text-amber-400">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+              </div>
+              <h3 className="font-heading font-bold text-sm text-white mb-1">Dedicated Support</h3>
+              <p className="text-xs text-slate-400">Direct senior engineering support and enterprise SLA guarantees.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 4: PLATFORM FEATURES INTERACTIVE MATRIX */}
-      <section className="py-24 bg-brand-dark border-t border-brand-border relative">
+      {/* 
+        SECTION 4: CORE VALUE PROPOSITIONS / BENEFITS
+      */}
+      <section className="py-24 bg-[#0A0E27] relative border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white">
-              Platform Features & Technical Matrix
-            </h2>
-            <p className="text-slate-300 text-sm mt-2">
-              Everything your business needs out of the box with zero custom plugin overhead.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {features.map((feat, idx) => {
-              const Icon = feat.icon;
-              return (
-                <div
-                  key={idx}
-                  className="p-5 rounded-2xl bg-brand-card/60 border border-brand-border hover:border-brand-primary/50 transition-all hover:-translate-y-1 group"
-                >
-                  <div className="w-9 h-9 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center mb-3 group-hover:bg-brand-primary group-hover:text-white transition-colors">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h4 className="font-bold text-sm text-white mb-1">{feat.title}</h4>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">{feat.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5: WHY CHOOSE THINKINIT */}
-      <section className="py-24 bg-brand-card/20 border-t border-brand-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="px-3 py-1 rounded-lg bg-brand-primary/10 border border-brand-primary/30 text-xs font-semibold text-brand-primary">
-              Engineering Excellence
+            <span className="px-3 py-1 rounded-lg bg-brand-cyan/10 border border-brand-cyan/30 text-xs font-semibold text-brand-cyan uppercase tracking-wider">
+              Core Capabilities
             </span>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white mt-3">
-              Why Forward-Thinking Businesses Choose ThinkinIT
+              Why Businesses & Aspirants Partner with ThinkinIT
             </h2>
+            <p className="text-slate-300 text-sm mt-2">
+              End-to-end technological execution combining custom digital product development with technical education.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {whyChooseUs.map((pillar, idx) => {
-              const Icon = pillar.icon;
-              return (
-                <div
-                  key={idx}
-                  className="p-6 rounded-2xl bg-brand-card border border-brand-border flex items-start gap-4 hover:border-brand-primary/40 transition-all"
-                >
-                  <div className={`p-3 rounded-xl bg-brand-dark border border-brand-border ${pillar.color}`}>
-                    <Icon className="w-6 h-6" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="glass-panel p-6 rounded-2xl border border-white/[0.08] hover:border-brand-primary/50 transition-all group">
+              <div className="w-12 h-12 rounded-xl bg-brand-primary/20 text-brand-primary flex items-center justify-center mb-4 group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                <Layers className="w-6 h-6" />
+              </div>
+              <h3 className="font-bold text-base text-white mb-2">Custom Software Development</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Bespoke web applications, high-performance API backends, and cloud microservices tailored to your exact business workflow.
+              </p>
+            </div>
+
+            <div className="glass-panel p-6 rounded-2xl border border-white/[0.08] hover:border-brand-cyan/50 transition-all group">
+              <div className="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center mb-4 group-hover:bg-cyan-500 group-hover:text-black transition-colors">
+                <Zap className="w-6 h-6" />
+              </div>
+              <h3 className="font-bold text-base text-white mb-2">Business Automation Tools</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Automated customer queue routing, WhatsApp notification triggers, inventory alerts, and instant GST invoice generation.
+              </p>
+            </div>
+
+            <div className="glass-panel p-6 rounded-2xl border border-white/[0.08] hover:border-brand-accent/50 transition-all group">
+              <div className="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4 group-hover:bg-emerald-500 group-hover:text-black transition-colors">
+                <Code2 className="w-6 h-6" />
+              </div>
+              <h3 className="font-bold text-base text-white mb-2">Hands-On Coding Training</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Practical, project-based coaching in MERN Stack and Python. Small batches, live deployment labs, and direct code mentoring.
+              </p>
+            </div>
+
+            <div className="glass-panel p-6 rounded-2xl border border-white/[0.08] hover:border-amber-500/50 transition-all group">
+              <div className="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4 group-hover:bg-amber-500 group-hover:text-black transition-colors">
+                <ShieldCheck className="w-6 h-6" />
+              </div>
+              <h3 className="font-bold text-base text-white mb-2">Ongoing Support & Consulting</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Long-term infrastructure maintenance, software upgrades, bug fixes, and strategic digital transformation roadmaps.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 
+        SECTION 5: 3 IN-HOUSE PRODUCTS SPOTLIGHT
+      */}
+      <section className="py-24 bg-[#060919] relative border-b border-white/[0.08]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="px-3 py-1 rounded-lg bg-brand-primary/15 border border-brand-primary/30 text-xs font-semibold text-brand-cyan uppercase tracking-wider">
+              Featured In-House Products
+            </span>
+            <h2 className="font-heading font-bold text-3xl sm:text-5xl text-white mt-3">
+              Intelligent Software for Local Enterprises
+            </h2>
+            <p className="text-slate-300 text-sm mt-2">
+              Three purpose-built SaaS software solutions engineered to eliminate manual administrative bottlenecks.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Product Card 1: Gym Management */}
+            <div id="gym" className="glass-panel glass-panel-hover rounded-3xl p-8 border border-white/[0.08] flex flex-col justify-between group">
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <div className="p-3.5 rounded-2xl bg-purple-500/20 text-purple-400 border border-purple-500/30 group-hover:bg-purple-500 group-hover:text-white transition-colors">
+                    <Dumbbell className="w-7 h-7" />
                   </div>
-                  <div>
-                    <h3 className="font-bold text-base text-white mb-1">{pillar.title}</h3>
-                    <p className="text-xs text-slate-400 leading-relaxed">{pillar.desc}</p>
+                  <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#03050D] text-purple-300 border border-purple-500/30">
+                    Fitness & Gyms
+                  </span>
+                </div>
+
+                <h3 className="font-heading font-bold text-xl text-white group-hover:text-brand-cyan transition-colors mb-2">
+                  Gym Management Software
+                </h3>
+                <p className="text-xs text-slate-400 leading-relaxed mb-6">
+                  Complete operating system for modern gyms and fitness centers. Automates member admissions, biometric entry, membership renewals, trainer slots, and locker allotments.
+                </p>
+
+                <div className="space-y-2.5 mb-8">
+                  <div className="flex items-center gap-2 text-xs text-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-purple-400 flex-shrink-0" />
+                    <span>Biometric & RFID Attendance Integration</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-purple-400 flex-shrink-0" />
+                    <span>Automated WhatsApp Fee Expiry Reminders</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-purple-400 flex-shrink-0" />
+                    <span>Trainer Assignment & Workout Schedule Logs</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-purple-400 flex-shrink-0" />
+                    <span>Daily Financial & Revenue Summary Dashboards</span>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+              </div>
 
-      {/* SECTION 6: INDUSTRIES GRID */}
-      <section className="py-24 bg-brand-dark border-t border-brand-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
-            <div>
-              <span className="text-xs font-bold text-brand-accent uppercase tracking-wider">Vertical Solutions</span>
-              <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white mt-2">
-                Tailored for 10+ Vertical Industries
-              </h2>
-            </div>
-            <Link
-              to="/solutions"
-              className="mt-4 md:mt-0 text-sm font-semibold text-brand-primary hover:text-white flex items-center gap-1.5"
-            >
-              Explore Industry Solutions <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            {industries.map((ind, idx) => {
-              const Icon = ind.icon;
-              return (
+              <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
                 <Link
-                  key={idx}
-                  to={`/solutions?ind=${ind.name.toLowerCase().replace(/ /g, '')}`}
-                  className="p-5 rounded-2xl bg-brand-card/70 border border-brand-border hover:border-brand-accent/50 hover:bg-brand-card transition-all text-center group"
+                  to="/products#gym"
+                  className="text-xs font-bold text-white group-hover:text-brand-cyan flex items-center gap-1.5 transition-colors"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-brand-dark border border-brand-border mx-auto flex items-center justify-center text-brand-accent group-hover:scale-110 group-hover:bg-brand-accent group-hover:text-brand-dark transition-all mb-3">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h4 className="font-bold text-sm text-white group-hover:text-brand-accent transition-colors">{ind.name}</h4>
-                  <p className="text-[10px] text-slate-400 mt-1">{ind.count}</p>
+                  <span>Learn More</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
-              );
-            })}
+
+                <button
+                  onClick={() => onOpenDemo('Gym Management Software')}
+                  className="px-3.5 py-1.5 bg-purple-500/20 hover:bg-purple-500 text-purple-300 hover:text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                >
+                  Book Demo
+                </button>
+              </div>
+            </div>
+
+            {/* Product Card 2: Salon Queue Software */}
+            <div id="salon" className="glass-panel glass-panel-hover rounded-3xl p-8 border border-white/[0.08] flex flex-col justify-between group">
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <div className="p-3.5 rounded-2xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 group-hover:bg-cyan-500 group-hover:text-black transition-colors">
+                    <Scissors className="w-7 h-7" />
+                  </div>
+                  <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#03050D] text-cyan-300 border border-cyan-500/30">
+                    Salons & Spas
+                  </span>
+                </div>
+
+                <h3 className="font-heading font-bold text-xl text-white group-hover:text-brand-cyan transition-colors mb-2">
+                  Salon Queue Management
+                </h3>
+                <p className="text-xs text-slate-400 leading-relaxed mb-6">
+                  Intelligent token and walk-in queue management software for barber shops, beauty salons, and spas. Eliminates waiting room overcrowding with real-time digital tracking.
+                </p>
+
+                <div className="space-y-2.5 mb-8">
+                  <div className="flex items-center gap-2 text-xs text-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                    <span>Live QR Code Token Generation for Walk-Ins</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                    <span>Real-time WhatsApp Queue Position Notifications</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                    <span>Stylist & Chair Allocation Matrix</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                    <span>Staff Commission & Service Sales Calculator</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
+                <Link
+                  to="/products#salon"
+                  className="text-xs font-bold text-white group-hover:text-brand-cyan flex items-center gap-1.5 transition-colors"
+                >
+                  <span>Learn More</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+
+                <button
+                  onClick={() => onOpenDemo('Salon Queue Management Software')}
+                  className="px-3.5 py-1.5 bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-black text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                >
+                  Book Demo
+                </button>
+              </div>
+            </div>
+
+            {/* Product Card 3: Retail Accounting */}
+            <div id="accounting" className="glass-panel glass-panel-hover rounded-3xl p-8 border border-white/[0.08] flex flex-col justify-between group">
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <div className="p-3.5 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 group-hover:bg-emerald-500 group-hover:text-black transition-colors">
+                    <Calculator className="w-7 h-7" />
+                  </div>
+                  <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#03050D] text-emerald-300 border border-emerald-500/30">
+                    Retail & Stores
+                  </span>
+                </div>
+
+                <h3 className="font-heading font-bold text-xl text-white group-hover:text-brand-cyan transition-colors mb-2">
+                  Accounting Solution for Small Retail
+                </h3>
+                <p className="text-xs text-slate-400 leading-relaxed mb-6">
+                  Simplified financial management, GST invoicing, and barcode inventory software built specifically for local retail shops, supermarkets, and trading outlets.
+                </p>
+
+                <div className="space-y-2.5 mb-8">
+                  <div className="flex items-center gap-2 text-xs text-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                    <span>Quick Barcode Billing & Thermal Printer Support</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                    <span>Live Stock Count & Automatic Reorder Triggers</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                    <span>Customer Credit (Khata) & Vendor Ledger</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                    <span>One-Click GST Filing Reports (GSTR-1, GSTR-3B)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
+                <Link
+                  to="/products#accounting"
+                  className="text-xs font-bold text-white group-hover:text-brand-cyan flex items-center gap-1.5 transition-colors"
+                >
+                  <span>Learn More</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+
+                <button
+                  onClick={() => onOpenDemo('Retail Accounting Solution')}
+                  className="px-3.5 py-1.5 bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-black text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                >
+                  Book Demo
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 7: TECH STACK SHOWCASE */}
-      <section className="py-20 bg-brand-card/30 border-t border-brand-border">
+      {/* 
+        SECTION 6: TECHNOLOGIES WE WORK WITH
+      */}
+      <section className="py-24 bg-[#0A0E27] relative border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h3 className="font-heading font-bold text-xs uppercase tracking-widest text-slate-400 mb-8">
-            Powered by Modern Enterprise Technologies
-          </h3>
+          <span className="text-xs font-bold text-brand-cyan uppercase tracking-widest">
+            Technology Foundation
+          </span>
+          <h2 className="font-heading font-bold text-2xl sm:text-4xl text-white mt-2 mb-8">
+            Technologies We Build With & Teach
+          </h2>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {techStack.map((tech, idx) => (
+          <div className="flex flex-wrap items-center justify-center gap-3.5 max-w-5xl mx-auto">
+            {[
+              { name: 'React.js', role: 'Frontend SPAs', color: 'border-cyan-500/30 text-cyan-400' },
+              { name: 'Node.js & Express', role: 'Backend APIs', color: 'border-emerald-500/30 text-emerald-400' },
+              { name: 'MongoDB', role: 'NoSQL Database', color: 'border-green-500/30 text-green-400' },
+              { name: 'Python', role: 'Core & Data Handling', color: 'border-amber-500/30 text-amber-400' },
+              { name: 'FastAPI / Django', role: 'Python Frameworks', color: 'border-teal-500/30 text-teal-400' },
+              { name: 'TypeScript', role: 'Type-Safe Architecture', color: 'border-blue-500/30 text-blue-400' },
+              { name: 'PostgreSQL', role: 'Relational DB', color: 'border-indigo-500/30 text-indigo-400' },
+              { name: 'Tailwind CSS', role: 'Modern Responsive UI', color: 'border-sky-500/30 text-sky-400' },
+              { name: 'Docker', role: 'Containerization', color: 'border-blue-400/30 text-blue-300' },
+              { name: 'Cloud & Linux', role: 'Production Hosting', color: 'border-purple-500/30 text-purple-400' },
+            ].map((t, idx) => (
               <div
                 key={idx}
-                className={`px-4 py-2.5 rounded-xl bg-brand-card border ${tech.color} text-xs font-semibold flex items-center gap-2 hover:scale-105 transition-transform`}
+                className={`px-4 py-2.5 rounded-xl bg-[#0E1430] border ${t.color} text-xs font-semibold flex items-center gap-2 shadow-sm hover:scale-105 transition-transform`}
               >
-                <span>{tech.name}</span>
-                <span className="text-[10px] opacity-70">({tech.category})</span>
+                <span className="text-white">{t.name}</span>
+                <span className="text-[10px] text-slate-400">({t.role})</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 8: PRODUCT ROADMAP 2026-2030 */}
-      <section className="py-24 bg-brand-dark border-t border-brand-border relative">
+      {/* 
+        SECTION 7: SERVICES & TRAINING CALLOUT
+      */}
+      <section className="py-24 bg-[#060919] relative border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="px-3 py-1 rounded-lg bg-brand-highlight/20 border border-brand-highlight/40 text-xs font-semibold text-brand-highlight uppercase tracking-wider">
-              Strategic Vision
-            </span>
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white mt-3">
-              Product Roadmap (2026 – 2030)
-            </h2>
-            <p className="text-slate-300 text-sm mt-2">
-              Our long-term commitment to evolving digital commerce software infrastructure.
-            </p>
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <span className="px-3 py-1 rounded-md bg-brand-primary/15 text-brand-cyan text-xs font-bold uppercase tracking-wider">
+                Services & Engineering
+              </span>
+              <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white leading-tight">
+                Complete Engineering Services from Idea to Scaled Infrastructure
+              </h2>
+              <p className="text-slate-300 text-sm leading-relaxed">
+                Beyond our off-the-shelf SaaS products, ThinkinIT delivers end-to-end custom digital engineering for enterprises requiring bespoke architectures, third-party integrations, or hands-on team upskilling.
+              </p>
 
-          <div className="relative">
-            {/* Timeline Line */}
-            <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-1 bg-brand-border -translate-y-1/2 z-0"></div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 relative z-10">
-              {roadmap.map((item) => (
-                <div
-                  key={item.year}
-                  onClick={() => setSelectedRoadmapYear(item.year)}
-                  className={`p-6 rounded-2xl border transition-all cursor-pointer ${
-                    selectedRoadmapYear === item.year
-                      ? 'bg-brand-card border-brand-primary shadow-glow-primary scale-105'
-                      : 'bg-brand-card/50 border-brand-border hover:border-slate-500'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-3">
-                    <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${item.accent}`}>
-                      {item.year}
-                    </span>
-                    <span className="text-[10px] font-mono text-slate-400">{item.status}</span>
+              <div className="space-y-4 pt-2">
+                <div className="p-4 rounded-xl bg-[#0E1430] border border-white/[0.08] flex items-start gap-4">
+                  <div className="p-2.5 rounded-xl bg-brand-primary/20 text-brand-primary">
+                    <Laptop className="w-5 h-5" />
                   </div>
-                  <h4 className="font-bold text-sm text-white mb-2">{item.title}</h4>
-                  <p className="text-xs text-slate-400 leading-relaxed">{item.details}</p>
+                  <div>
+                    <h4 className="font-bold text-sm text-white">Web Application Development</h4>
+                    <p className="text-xs text-slate-400 mt-0.5">High-speed React, Next.js, and Node.js web portals built for scalability.</p>
+                  </div>
                 </div>
-              ))}
+
+                <div className="p-4 rounded-xl bg-[#0E1430] border border-white/[0.08] flex items-start gap-4">
+                  <div className="p-2.5 rounded-xl bg-cyan-500/20 text-cyan-400">
+                    <Smartphone className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-sm text-white">Mobile Application Development</h4>
+                    <p className="text-xs text-slate-400 mt-0.5">Responsive mobile solutions and progressive web apps for client-facing operations.</p>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-xl bg-[#0E1430] border border-white/[0.08] flex items-start gap-4">
+                  <div className="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-400">
+                    <Zap className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-sm text-white">Business Software Consulting</h4>
+                    <p className="text-xs text-slate-400 mt-0.5">Architecture auditing, automation planning, and enterprise software roadmaps.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <Link
+                  to="/services"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-brand-cyan hover:underline"
+                >
+                  <span>Explore full service capabilities</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Education Highlight Card */}
+            <div className="glass-panel p-8 sm:p-10 rounded-3xl border border-white/[0.08] relative overflow-hidden bg-gradient-to-br from-[#0E1430] to-[#080D26]">
+              <div className="w-12 h-12 rounded-2xl bg-brand-accent/20 text-brand-accent flex items-center justify-center mb-6">
+                <BookOpen className="w-6 h-6" />
+              </div>
+
+              <span className="text-[11px] font-bold uppercase tracking-wider text-brand-accent block mb-2">
+                ThinkinIT Academy
+              </span>
+              <h3 className="font-heading font-bold text-2xl sm:text-3xl text-white mb-4">
+                Launch Your Career in Full-Stack Engineering
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+                Learn directly from senior software engineers who build production SaaS software every day. Our short-term and full-stack development tracks offer hands-on project experience, code reviews, and production deployment mentorship.
+              </p>
+
+              <div className="p-4 rounded-2xl bg-[#03050D] border border-white/[0.08] space-y-2 mb-6">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-white font-semibold">MERN Stack Fullstack Track</span>
+                  <span className="text-brand-cyan font-mono">Hands-on Labs</span>
+                </div>
+                <div className="flex items-center justify-between text-xs pt-1">
+                  <span className="text-white font-semibold">Python Backend & Automation Track</span>
+                  <span className="text-brand-accent font-mono">Production Ready</span>
+                </div>
+              </div>
+
+              <Link
+                to="/training"
+                className="w-full py-3.5 bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-cyan text-white text-xs font-bold rounded-xl shadow-glow-primary hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2"
+              >
+                <span>View Training Details & Syllabus</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 9: TESTIMONIALS */}
-      <section className="py-24 bg-brand-card/30 border-t border-brand-border">
+      {/* 
+        SECTION 8: TRAINING TRACKS & COURSE PLANS
+      */}
+      <section className="py-24 bg-[#0A0E27] relative border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white">
-              Trusted by Innovators & Business Leaders
+            <span className="px-3 py-1 rounded-lg bg-brand-primary/20 text-brand-cyan border border-brand-primary/30 text-xs font-semibold uppercase tracking-wider">
+              Career-Oriented Education
+            </span>
+            <h2 className="font-heading font-bold text-3xl sm:text-5xl text-white mt-3">
+              Software Development Course Tracks
+            </h2>
+            <p className="text-slate-300 text-sm mt-2">
+              Structured coding tracks designed for beginners to intermediate developers seeking real-world software engineering skills.
+            </p>
+
+            {/* Track View Toggle */}
+            <div className="inline-flex items-center p-1 bg-[#0E1430] border border-white/[0.08] rounded-xl mt-6">
+              <button
+                onClick={() => setPricingCycle('full')}
+                className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  pricingCycle === 'full'
+                    ? 'bg-brand-primary text-white shadow-md'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                Full Track (Basics to Expert)
+              </button>
+              <button
+                onClick={() => setPricingCycle('monthly')}
+                className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  pricingCycle === 'monthly'
+                    ? 'bg-brand-primary text-white shadow-md'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                Short-Term Modular Track
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Track 1: MERN Stack */}
+            <div className="glass-panel rounded-3xl p-8 border border-white/[0.08] flex flex-col justify-between group hover:border-brand-primary/50 transition-all">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-brand-primary/20 text-brand-cyan">
+                    Fullstack Web
+                  </span>
+                  <span className="text-[10px] text-slate-400 font-mono">100% Practical</span>
+                </div>
+
+                <h3 className="font-heading font-bold text-xl text-white mb-2">MERN Stack Development</h3>
+                <p className="text-xs text-slate-400 leading-relaxed mb-6">
+                  Master end-to-end JavaScript/TypeScript engineering. Build real SaaS projects using React, Node.js, Express, and MongoDB.
+                </p>
+
+                <div className="p-4 rounded-xl bg-[#03050D] border border-white/[0.06] mb-6">
+                  <span className="text-[11px] text-slate-400 block">Core Technologies Covered</span>
+                  <span className="text-sm font-bold text-white">React • Node.js • Express • MongoDB</span>
+                </div>
+
+                <div className="space-y-2.5 mb-8 text-xs text-slate-300">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-brand-accent flex-shrink-0" />
+                    <span>Modern JavaScript (ES6+) & TypeScript Basics</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-brand-accent flex-shrink-0" />
+                    <span>React Components, Hooks, State & Routing</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-brand-accent flex-shrink-0" />
+                    <span>RESTful API Architecture & Authentication (JWT)</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-brand-accent flex-shrink-0" />
+                    <span>Live Capstone: Build a Real SaaS Web Application</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-brand-accent flex-shrink-0" />
+                    <span>Git, GitHub & Cloud Deployment Mentorship</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-white/[0.08]">
+                <Link
+                  to="/training#mern"
+                  className="w-full py-3 bg-gradient-to-r from-brand-primary to-brand-secondary text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 shadow-glow-primary hover:opacity-95 transition-opacity"
+                >
+                  <span>Enroll in MERN Track</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Track 2: Python Development */}
+            <div className="glass-panel rounded-3xl p-8 border border-brand-cyan/40 shadow-glow-cyan flex flex-col justify-between relative group">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-gradient-to-r from-brand-primary to-brand-cyan text-white text-[10px] font-extrabold uppercase tracking-wider">
+                Most In-Demand Track
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300">
+                    Backend & Automation
+                  </span>
+                  <span className="text-[10px] text-slate-400 font-mono">Basics to Expert</span>
+                </div>
+
+                <h3 className="font-heading font-bold text-xl text-white mb-2">Python Development Track</h3>
+                <p className="text-xs text-slate-400 leading-relaxed mb-6">
+                  Learn Python from fundamentals to scalable backend web services, data manipulation, automated scripting, and API design.
+                </p>
+
+                <div className="p-4 rounded-xl bg-[#03050D] border border-white/[0.06] mb-6">
+                  <span className="text-[11px] text-slate-400 block">Core Technologies Covered</span>
+                  <span className="text-sm font-bold text-white">Python 3 • FastAPI • Django • PostgreSQL</span>
+                </div>
+
+                <div className="space-y-2.5 mb-8 text-xs text-slate-300">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-brand-cyan flex-shrink-0" />
+                    <span>Python Core, OOP, Data Structures & Algorithms</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-brand-cyan flex-shrink-0" />
+                    <span>Backend Web APIs with FastAPI & Django</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-brand-cyan flex-shrink-0" />
+                    <span>Relational Database Management with PostgreSQL</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-brand-cyan flex-shrink-0" />
+                    <span>Web Scraping, Automation Scripts & Task Runners</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-brand-cyan flex-shrink-0" />
+                    <span>Code Reviews & Portfolio Project Guidance</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-white/[0.08]">
+                <Link
+                  to="/training#python"
+                  className="w-full py-3 bg-gradient-to-r from-brand-cyan to-brand-primary text-black font-bold text-xs rounded-xl flex items-center justify-center gap-2 shadow-lg hover:opacity-95 transition-opacity"
+                >
+                  <span>Enroll in Python Track</span>
+                  <ArrowRight className="w-4 h-4 text-black" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Track 3: B2B Enterprise / Custom Software Request */}
+            <div className="glass-panel rounded-3xl p-8 border border-white/[0.08] flex flex-col justify-between group hover:border-brand-accent/50 transition-all">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400">
+                    B2B Solutions
+                  </span>
+                  <span className="text-[10px] text-slate-400 font-mono">Custom Scope</span>
+                </div>
+
+                <h3 className="font-heading font-bold text-xl text-white mb-2">Corporate & Custom SaaS</h3>
+                <p className="text-xs text-slate-400 leading-relaxed mb-6">
+                  Need a tailored software deployment for your business chain or custom corporate training for your engineering staff?
+                </p>
+
+                <div className="p-4 rounded-xl bg-[#03050D] border border-white/[0.06] mb-6">
+                  <span className="text-[11px] text-slate-400 block">Deliverables</span>
+                  <span className="text-sm font-bold text-white">Full Custom Scope & SLA Support</span>
+                </div>
+
+                <div className="space-y-2.5 mb-8 text-xs text-slate-300">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-brand-accent flex-shrink-0" />
+                    <span>Dedicated Technical Project Manager</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-brand-accent flex-shrink-0" />
+                    <span>Custom Feature Design & Integration</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-brand-accent flex-shrink-0" />
+                    <span>On-Premise or Cloud Managed Deployment</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-brand-accent flex-shrink-0" />
+                    <span>24/7 Enterprise Maintenance & Bug SLA</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-white/[0.08]">
+                <button
+                  onClick={() => onOpenDemo('Custom B2B Software Request')}
+                  className="w-full py-3 bg-[#0E1430] hover:bg-[#151D42] border border-white/[0.1] text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 hover:border-brand-primary transition-all cursor-pointer"
+                >
+                  <span>Request a Custom Quote</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 
+        SECTION 9: WHY CHOOSE THINKINIT
+      */}
+      <section className="py-24 bg-[#060919] relative border-b border-white/[0.08]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-xs font-bold text-brand-cyan uppercase tracking-wider">
+              The ThinkinIT Standard
+            </span>
+            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white mt-2">
+              Why Businesses & Students Choose ThinkinIT Technologies
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((t, idx) => (
-              <div key={idx} className="p-8 rounded-3xl bg-brand-card border border-brand-border flex flex-col justify-between">
-                <div>
-                  <div className="flex gap-1 text-brand-highlight mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-slate-300 text-sm italic leading-relaxed mb-6">"{t.quote}"</p>
-                </div>
-
-                <div className="pt-4 border-t border-brand-border/60 flex items-center justify-between">
-                  <div>
-                    <h4 className="font-bold text-sm text-white">{t.author}</h4>
-                    <p className="text-xs text-slate-400">{t.role}</p>
-                  </div>
-                  <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs font-mono font-bold">
-                    {t.metrics}
-                  </span>
-                </div>
+            <div className="glass-panel p-8 rounded-3xl border border-white/[0.08] space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-brand-primary/20 text-brand-primary flex items-center justify-center">
+                <ShieldCheck className="w-6 h-6" />
               </div>
-            ))}
+              <h3 className="font-bold text-lg text-white">Zero Bloat, High Performance</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                We write clean, efficient, maintainable software. No sluggish legacy templates or unnecessary third-party lock-ins. Every feature is tuned for sub-second execution.
+              </p>
+            </div>
+
+            <div className="glass-panel p-8 rounded-3xl border border-white/[0.08] space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-brand-cyan/20 text-brand-cyan flex items-center justify-center">
+                <Users className="w-6 h-6" />
+              </div>
+              <h3 className="font-bold text-lg text-white">Direct Engineer Access</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                You work directly with senior software architects and builders, ensuring immediate technical clarity, rapid iterations, and genuine mentorship for coding students.
+              </p>
+            </div>
+
+            <div className="glass-panel p-8 rounded-3xl border border-white/[0.08] space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-brand-accent/20 text-brand-accent flex items-center justify-center">
+                <Award className="w-6 h-6" />
+              </div>
+              <h3 className="font-bold text-lg text-white">Transparent & Grounded</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                We take pride in truthful software scoping, transparent delivery timelines, and genuine career outcomes without exaggerated marketing jargon.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 10: CALL TO ACTION BANNER */}
-      <section className="py-24 bg-gradient-to-b from-brand-dark via-brand-card to-brand-dark border-t border-brand-border relative overflow-hidden">
+      {/* 
+        SECTION 10: CALL TO ACTION BANNER
+      */}
+      <section className="py-24 bg-gradient-to-b from-[#0A0E27] via-[#0E1430] to-[#060919] relative overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-primary to-brand-accent p-0.5 mx-auto mb-6">
-            <div className="w-full h-full bg-brand-dark rounded-[14px] flex items-center justify-center text-brand-accent">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-primary via-brand-secondary to-brand-cyan p-0.5 mx-auto mb-6">
+            <div className="w-full h-full bg-[#060919] rounded-[14px] flex items-center justify-center text-brand-cyan">
               <Sparkles className="w-8 h-8 animate-pulse" />
             </div>
           </div>
 
           <h2 className="font-heading font-bold text-3xl sm:text-5xl text-white mb-6">
-            Ready to Digitize & Scale Your Business?
+            Ready to Automate Your Operations or Master Full-Stack Engineering?
           </h2>
-          <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-            Partner with ThinkinIT Technologies today. Experience live platform demos, white-label apps, and custom software architecture built for your goals.
+          <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-10 leading-relaxed">
+            Partner with ThinkinIT Technologies. Connect with our engineering team for live SaaS software demonstrations or apply for upcoming coding course batches.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
-              onClick={onOpenDemo}
-              className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-accent text-white font-bold rounded-2xl shadow-glow-primary hover:scale-[1.03] active:scale-95 transition-all flex items-center justify-center gap-2"
+              onClick={() => onOpenDemo('General Inquiry')}
+              className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-cyan text-white font-bold rounded-xl shadow-glow-primary hover:scale-[1.03] active:scale-95 transition-all flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer"
             >
-              <Sparkles className="w-5 h-5" />
-              <span>Request Platform Demo</span>
+              <Sparkles className="w-4 h-4 text-brand-highlight" />
+              <span>Talk to Our Engineering Team</span>
             </button>
 
             <Link
               to="/contact"
-              className="w-full sm:w-auto px-8 py-4 bg-brand-card border border-brand-border text-white font-bold rounded-2xl hover:border-brand-primary transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-8 py-4 bg-[#0E1430] hover:bg-[#151D42] border border-white/[0.1] text-white font-bold rounded-xl hover:border-brand-primary transition-all flex items-center justify-center gap-2 text-xs sm:text-sm"
             >
-              <span>Contact Engineering Team</span>
-              <ArrowRight className="w-5 h-5" />
+              <span>Contact Us</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

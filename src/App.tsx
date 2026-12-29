@@ -7,13 +7,14 @@ import { AIAssistantWidget } from './components/AIAssistantWidget';
 
 import { Home } from './pages/Home';
 import { Products } from './pages/Products';
-import { Solutions } from './pages/Solutions';
+import { Training } from './pages/Training';
 import { Services } from './pages/Services';
 import { About } from './pages/About';
+import { Contact } from './pages/Contact';
 import { Careers } from './pages/Careers';
 import { Blog } from './pages/Blog';
-import { Contact } from './pages/Contact';
 import { AdminDashboard } from './pages/AdminDashboard';
+import { Solutions } from './pages/Solutions';
 
 // Scroll to top on route change
 const ScrollToTop: React.FC = () => {
@@ -26,31 +27,32 @@ const ScrollToTop: React.FC = () => {
 
 export const App: React.FC = () => {
   const [isDemoOpen, setIsDemoOpen] = useState(false);
-  const [demoIndustry, setDemoIndustry] = useState('');
+  const [demoTopic, setDemoTopic] = useState('');
 
-  const handleOpenDemo = (industry?: string) => {
-    if (industry) setDemoIndustry(industry);
+  const handleOpenDemo = (topic?: string) => {
+    if (topic) setDemoTopic(topic);
     setIsDemoOpen(true);
   };
 
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen bg-brand-dark text-slate-100 flex flex-col font-sans selection:bg-brand-primary selection:text-white relative">
+      <div className="min-h-screen bg-[#060919] text-slate-100 flex flex-col font-sans selection:bg-brand-primary selection:text-white relative">
         {/* Sticky Navbar */}
-        <Navbar onOpenDemo={() => handleOpenDemo()} />
+        <Navbar onOpenDemo={(topic) => handleOpenDemo(topic)} />
 
         {/* Main Route Views */}
         <main className="flex-grow">
           <Routes>
-            <Route path="/" element={<Home onOpenDemo={() => handleOpenDemo()} />} />
-            <Route path="/products" element={<Products onOpenDemo={() => handleOpenDemo()} />} />
+            <Route path="/" element={<Home onOpenDemo={(topic) => handleOpenDemo(topic)} />} />
+            <Route path="/products" element={<Products onOpenDemo={(topic) => handleOpenDemo(topic)} />} />
+            <Route path="/training" element={<Training onOpenDemo={(topic) => handleOpenDemo(topic)} />} />
+            <Route path="/services" element={<Services onOpenDemo={(topic) => handleOpenDemo(topic)} />} />
+            <Route path="/about" element={<About onOpenDemo={() => handleOpenDemo('General Inquiry')} />} />
+            <Route path="/contact" element={<Contact />} />
             <Route path="/solutions" element={<Solutions onOpenDemo={(ind) => handleOpenDemo(ind)} />} />
-            <Route path="/services" element={<Services onOpenDemo={() => handleOpenDemo()} />} />
-            <Route path="/about" element={<About onOpenDemo={() => handleOpenDemo()} />} />
             <Route path="/careers" element={<Careers />} />
             <Route path="/blog" element={<Blog />} />
-            <Route path="/contact" element={<Contact />} />
             <Route path="/admin" element={<AdminDashboard />} />
           </Routes>
         </main>
@@ -58,15 +60,15 @@ export const App: React.FC = () => {
         {/* Enterprise Footer */}
         <Footer />
 
-        {/* Interactive Lead Capture Demo Modal */}
+        {/* Interactive Consultation / Demo Modal */}
         <DemoModal
           isOpen={isDemoOpen}
           onClose={() => setIsDemoOpen(false)}
-          defaultIndustry={demoIndustry}
+          defaultIndustry={demoTopic}
         />
 
         {/* Floating AI Chat Assistant Widget */}
-        <AIAssistantWidget onBookDemo={() => handleOpenDemo('AI Platform')} />
+        <AIAssistantWidget onBookDemo={() => handleOpenDemo('General Platform Inquiry')} />
       </div>
     </Router>
   );
