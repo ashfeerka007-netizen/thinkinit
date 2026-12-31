@@ -70,8 +70,10 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
   return (
     <header
       ref={headerRef}
-      className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
-        scrolled ? 'bg-white/85 backdrop-blur-md' : 'bg-transparent'
+      className={`sticky top-0 z-50 w-full transition-colors duration-200 border-b ${
+        scrolled
+          ? 'bg-white border-border-corporate/80'
+          : 'bg-transparent border-transparent'
       }`}
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
