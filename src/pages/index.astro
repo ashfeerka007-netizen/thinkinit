@@ -126,27 +126,31 @@ const faqSchema = {
   canonicalPath="/"
   extraSchema={faqSchema}
 >
-  {/* 1 & 2. SIGNATURE ANIMATED HERO — CONNECTED BUSINESS WORLD */}
-  <section class="py-10 sm:py-14 lg:py-16">
-    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
-      <div class="max-w-3xl mx-auto text-center space-y-4 animate-fade-up">
-        <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-brand-violet">
+  {/* 1. HERO — FULL ABOVE-THE-FOLD BRAND STATEMENT */}
+  <section class="min-h-[calc(100vh-78px)] flex items-center py-12 sm:py-16 lg:py-20">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 w-full">
+      <div class="max-w-4xl mx-auto text-center animate-fade-up">
+        <div class="font-heading text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-tight leading-[1.08] text-graphite">
+          ThinkinIT Technologies
+        </div>
+
+        <p class="mt-4 sm:mt-5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-brand-violet">
           INNOVATE. INTEGRATE. ELEVATE.
         </p>
 
-        <h1 class="text-hero text-graphite">
+        <h1 class="mt-6 sm:mt-7 text-hero text-graphite-secondary">
           Life needs technology.<br />
           We make it simple.
         </h1>
 
-        <p class="text-base sm:text-lg text-secondary-text leading-relaxed max-w-2xl mx-auto">
+        <p class="mt-5 text-base sm:text-lg text-secondary-text leading-relaxed max-w-2xl mx-auto">
           We understand your needs, simplify technology and create digital solutions that help your business move forward.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
+        <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
           <a
             href="/products/"
-            class="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-lg bg-graphite hover:bg-graphite-secondary text-white text-sm sm:text-base font-medium transition-colors duration-150 group"
+            class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-lg bg-graphite hover:bg-graphite-secondary text-white text-sm sm:text-base font-medium transition-colors duration-150 group"
           >
             <span>Find Your Solution</span>
             <ArrowRight
@@ -156,13 +160,18 @@ const faqSchema = {
           </a>
           <a
             href="/contact/"
-            class="inline-flex items-center justify-center min-h-[46px] px-6 py-2.5 rounded-lg border border-[#D0D5DD] hover:border-graphite-secondary bg-white/80 text-graphite text-sm sm:text-base font-medium transition-colors duration-150"
+            class="inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-lg border border-[#D0D5DD] hover:border-graphite-secondary bg-white/80 text-graphite text-sm sm:text-base font-medium transition-colors duration-150"
           >
             Let&apos;s Discuss Your Needs
           </a>
         </div>
       </div>
+    </div>
+  </section>
 
+  {/* 2. CONNECTED BUSINESS WORLD — FULL-VIEW ECOSYSTEM */}
+  <section class="py-10 sm:py-14 lg:py-16">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
       <ConnectedBusinessWorld client:load />
     </div>
   </section>

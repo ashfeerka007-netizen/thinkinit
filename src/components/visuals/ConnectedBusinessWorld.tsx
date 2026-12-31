@@ -14,7 +14,7 @@ const BUSINESS_NODES: BusinessNode[] = [
   {
     id: 'fitness',
     label: 'Fitness Centres',
-    x: 130,
+    x: 140,
     y: 72,
     href: '/products/gym-management-software/',
     // Isometric dumbbell / studio bar
@@ -23,7 +23,7 @@ const BUSINESS_NODES: BusinessNode[] = [
   {
     id: 'laundry',
     label: 'Laundry',
-    x: 360,
+    x: 380,
     y: 44,
     href: '/products/laundry-management-software/',
     // Architectural drum / garment care
@@ -32,7 +32,7 @@ const BUSINESS_NODES: BusinessNode[] = [
   {
     id: 'salons',
     label: 'Salons & Barbers',
-    x: 590,
+    x: 620,
     y: 72,
     href: '/products/salon-queue-management-software/',
     // Geometric styling / mirror frame
@@ -41,8 +41,8 @@ const BUSINESS_NODES: BusinessNode[] = [
   {
     id: 'hospitality',
     label: 'Resorts & Homestays',
-    x: 92,
-    y: 224,
+    x: 102,
+    y: 218,
     href: '/services/resort-homestay-website-development/',
     // Architectural gable roof
     svgPath: 'M12 4.5 3.5 11.5h2.2V19h12.6v-7.5h2.2L12 4.5zm-2 13v-4h4v4h-4z',
@@ -50,8 +50,8 @@ const BUSINESS_NODES: BusinessNode[] = [
   {
     id: 'retail',
     label: 'Retail Businesses',
-    x: 628,
-    y: 224,
+    x: 658,
+    y: 218,
     href: '/services/business-management-software/',
     // Isometric storefront / counter
     svgPath: 'M4.5 7.5 6 4.5h12l1.5 3v2a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2v-2zm2 5h11V19h-11v-6.5z',
@@ -59,7 +59,7 @@ const BUSINESS_NODES: BusinessNode[] = [
   {
     id: 'accounting',
     label: 'Accounting & Finance',
-    x: 205,
+    x: 215,
     y: 316,
     href: '/services/accounting-software-development/',
     // Structured ledger bars
@@ -68,7 +68,7 @@ const BUSINESS_NODES: BusinessNode[] = [
   {
     id: 'delivery',
     label: 'Delivery & Logistics',
-    x: 515,
+    x: 545,
     y: 316,
     href: '/services/delivery-management-software/',
     // Isometric parcel cube
@@ -94,7 +94,7 @@ const STAGES = [
   },
 ];
 
-const CENTER_X = 360;
+const CENTER_X = 380;
 const CENTER_Y = 186;
 
 export const ConnectedBusinessWorld: React.FC = () => {
@@ -140,11 +140,10 @@ export const ConnectedBusinessWorld: React.FC = () => {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setStage(s.id)}
-                className={`px-3 py-1 rounded-md text-xs font-medium transition-colors duration-200 cursor-pointer ${
-                  active
-                    ? 'bg-graphite text-white'
-                    : 'bg-white/80 text-secondary-text border border-border-corporate hover:text-graphite'
-                }`}
+                className={`px-3 py-1 rounded-md text-xs font-medium transition-colors duration-200 cursor-pointer ${active
+                  ? 'bg-graphite text-white'
+                  : 'bg-white/80 text-secondary-text border border-border-corporate hover:text-graphite'
+                  }`}
               >
                 {s.tag}
               </button>
@@ -159,7 +158,7 @@ export const ConnectedBusinessWorld: React.FC = () => {
       {/* Connected Business World Canvas */}
       <div className="relative rounded-xl border border-border-corporate bg-white/85 backdrop-blur-xs overflow-hidden shadow-xs">
         <svg
-          viewBox="0 0 720 368"
+          viewBox="0 0 760 368"
           className="w-full h-auto block"
           role="img"
           aria-label="Connected Business World — ThinkinIT Technologies connecting fitness centres, laundries, salons, hospitality, retail, accounting, and delivery businesses"
@@ -185,9 +184,8 @@ export const ConnectedBusinessWorld: React.FC = () => {
 
           {/* Connection Paths from Each Business Node to ThinkinIT Core */}
           {BUSINESS_NODES.map((node, index) => {
-            const d = `M ${node.x} ${node.y} Q ${(node.x + CENTER_X) / 2} ${
-              node.y < CENTER_Y ? node.y + 30 : node.y - 30
-            } ${CENTER_X} ${CENTER_Y}`;
+            const d = `M ${node.x} ${node.y} Q ${(node.x + CENTER_X) / 2} ${node.y < CENTER_Y ? node.y + 30 : node.y - 30
+              } ${CENTER_X} ${CENTER_Y}`;
             const isConnected = stage >= 1;
             const isElevated = stage === 2;
 
@@ -280,9 +278,9 @@ export const ConnectedBusinessWorld: React.FC = () => {
                 >
                   {/* Node Surface */}
                   <rect
-                    x={node.x - 68}
+                    x={node.x - 86}
                     y={node.y - 24}
-                    width="136"
+                    width="172"
                     height="48"
                     rx="10"
                     fill="#FFFFFF"
@@ -291,14 +289,14 @@ export const ConnectedBusinessWorld: React.FC = () => {
                   />
                   {/* Architectural Glyph Container */}
                   <rect
-                    x={node.x - 58}
+                    x={node.x - 76}
                     y={node.y - 14}
                     width="28"
                     height="28"
                     rx="6"
                     fill={isElevated ? '#F3F1F8' : '#F8F9FC'}
                   />
-                  <g transform={`translate(${node.x - 56}, ${node.y - 12})`}>
+                  <g transform={`translate(${node.x - 74}, ${node.y - 12})`}>
                     <path
                       d={node.svgPath}
                       fill={isElevated ? '#6254A4' : '#344054'}
@@ -306,10 +304,10 @@ export const ConnectedBusinessWorld: React.FC = () => {
                   </g>
                   {/* Industry Label */}
                   <text
-                    x={node.x - 22}
-                    y={node.y + 4}
+                    x={node.x - 40}
+                    y={node.y + 3.5}
                     fill="#121826"
-                    fontSize="10.2"
+                    fontSize="10"
                     fontWeight="600"
                     fontFamily="Inter, sans-serif"
                   >
