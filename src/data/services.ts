@@ -1,16 +1,16 @@
-import type { Service } from '@/types';
+﻿import type { Service } from '@/types';
 
 export const services: Service[] = [
   {
     slug: 'resort-homestay-website-development',
     id: 'resort-homestay-websites',
-    name: 'Resort & Homestay Website Development',
-    shortName: 'Resort & Homestay Websites',
-    heroHeading: 'Turn Online Visitors into Potential Guests.',
+    name: 'Resort & Hotel Booking Websites',
+    shortName: 'Resort & Hotel Booking Websites',
+    heroHeading: 'Beautiful websites. Seamless booking experiences.',
     shortDescription:
-      'Visually engaging, mobile-friendly hospitality websites that showcase rooms, amenities, location and drive direct booking enquiries.',
+      'We develop professional resort, hotel and homestay websites with intuitive accommodation discovery, reservation workflows and customised booking solutions designed around your hospitality business.',
     description:
-      'We develop visually engaging, mobile-friendly hospitality websites that help resorts, homestays and accommodation providers establish a professional online presence.',
+      'Help guests discover your property, explore accommodation options and enquire or book through a professional digital experience built around your hospitality business.',
     iconName: 'Building2',
     problemsAddressed: [
       'Reliance solely on third-party OTAs reduces direct guest inquiries and brand identity.',
@@ -18,58 +18,61 @@ export const services: Service[] = [
       'Outdated galleries and unclear room details fail to convey the true guest experience.',
     ],
     capabilities: [
-      'Premium property websites',
-      'Accommodation showcases',
-      'Room and cottage pages',
-      'Image galleries',
+      'Premium property presentation',
+      'Room and accommodation showcases',
+      'Photo galleries',
       'Amenities and facilities',
-      'Location information & nearby attractions',
-      'Booking enquiry forms',
-      'WhatsApp enquiry integration',
-      'Third-party booking links',
-      'Google Maps integration',
-      'Search engine optimisation',
-      'Mobile-responsive layouts',
-      'Performance optimisation',
+      'Nearby attractions',
+      'Contact and location information',
+      'Mobile-responsive design',
+      'SEO-friendly content',
+      'Check-in and check-out selection',
+      'Room availability management',
+      'Tariff configuration',
+      'Reservation workflows & guest information',
+      'Booking confirmations & payment integration',
     ],
     deliverables: [
-      'Custom-designed responsive property website',
-      'Dedicated room, cottage, and amenities sections',
-      'Direct booking enquiry form & WhatsApp integration',
-      'SEO-ready structure with location and attraction pages',
+      'Custom-designed responsive resort, hotel, or homestay website',
+      'Dedicated room, cottage, villa, and amenities showcases',
+      'Configurable booking enquiry or reservation workflow',
+      'SEO-ready structure with location and attraction highlights',
       'Production deployment and launch support',
     ],
     targetCustomers: [
       'Resorts & eco-lodges',
-      'Homestays & serviced villas',
-      'Boutique hotels',
-      'Plantation stays & hospitality groups',
+      'Hotels & boutique stays',
+      'Homestays & service villas',
+      'Cottages & hospitality groups',
     ],
     relatedPortfolioSlugs: ['fortune-nest-resort'],
     faqs: [
       {
         question: 'Can guests send booking enquiries directly via WhatsApp or a form?',
         answer:
-          'Yes. We integrate structured booking enquiry forms and direct WhatsApp enquiry buttons, and can also link to your existing third-party booking engine if you use one.',
+          'Yes. We integrate structured booking enquiry forms and direct WhatsApp enquiry buttons, and can also build custom reservation workflows or link to your existing booking engine.',
       },
       {
-        question: 'Do you build websites specifically for properties in Wayanad and Kerala?',
+        question: 'Do you build custom hotel and resort booking websites in Wayanad and Kerala?',
         answer:
-          'Yes. We understand regional hospitality needs in Wayanad and across Kerala, and we build fast, mobile-first sites that highlight your property and nearby attractions.',
+          'Yes. We build fast, mobile-first hospitality websites for resorts, hotels, homestays, service villas, and cottages across Wayanad, Kerala, and beyond.',
       },
     ],
     seo: {
-      title: 'Resort & Homestay Website Development in Kerala | ThinkinIT',
+      title: 'Resort & Hotel Booking Website Development | ThinkinIT',
       description:
-        'Hospitality website design for resorts and homestays in Wayanad and Kerala. Showcase rooms, amenities, galleries, and capture direct booking enquiries.',
+        'Custom resort, hotel and homestay website development with accommodation showcases, booking workflows and tailored hospitality technology solutions.',
       keywords: [
         'Resort website development Kerala',
+        'Hotel booking website development',
         'Homestay website development Wayanad',
-        'Hospitality website design',
+        'Online hotel reservation website development',
+        'Custom hotel booking software',
+        'Hospitality software development Kerala',
       ],
     },
     whatsappMessage:
-      'Hello ThinkinIT Technologies, I would like to discuss Resort & Homestay Website Development for our property.',
+      'Hello ThinkinIT, I would like to discuss a Resort & Hotel Booking Website project.',
   },
   {
     slug: 'custom-website-development',
@@ -128,7 +131,7 @@ export const services: Service[] = [
       },
     ],
     seo: {
-      title: 'Custom Website Development | ThinkinIT Technologies',
+      title: 'Custom Website Development | ThinkinIT',
       description:
         'Custom corporate, institutional, and small business website development in Kerala. Fast, SEO-friendly, responsive websites built by ThinkinIT.',
       keywords: [
@@ -138,7 +141,7 @@ export const services: Service[] = [
       ],
     },
     whatsappMessage:
-      'Hello ThinkinIT Technologies, I would like to discuss a Custom Website Development project.',
+      'Hello ThinkinIT, I would like to discuss a Custom Website Development project.',
   },
   {
     slug: 'accounting-software-development',
@@ -198,7 +201,7 @@ export const services: Service[] = [
       },
     ],
     seo: {
-      title: 'Custom Accounting Software Development | ThinkinIT Technologies',
+      title: 'Custom Accounting Software Development | ThinkinIT',
       description:
         'Custom accounting software development in Kerala for small businesses and enterprises. Tailored ledgers, invoicing, GST workflows, and financial reporting.',
       keywords: [
@@ -207,7 +210,7 @@ export const services: Service[] = [
       ],
     },
     whatsappMessage:
-      'Hello ThinkinIT Technologies, I would like to discuss Custom Accounting Software Development.',
+      'Hello ThinkinIT, I would like to discuss Custom Accounting Software Development.',
   },
   {
     slug: 'business-management-software',
@@ -264,7 +267,7 @@ export const services: Service[] = [
       },
     ],
     seo: {
-      title: 'Business Management Software Development | ThinkinIT Technologies',
+      title: 'Business Management Software Development | ThinkinIT',
       description:
         'Custom business management and ERP software development for SMEs. Unify inventory, sales, purchases, billing, and operational reporting.',
       keywords: [
@@ -273,7 +276,7 @@ export const services: Service[] = [
       ],
     },
     whatsappMessage:
-      'Hello ThinkinIT Technologies, I would like to discuss Business Management Software for our organisation.',
+      'Hello ThinkinIT, I would like to discuss Business Management Software for our organisation.',
   },
   {
     slug: 'delivery-management-software',
@@ -330,7 +333,7 @@ export const services: Service[] = [
       },
     ],
     seo: {
-      title: 'Delivery Management Software Development | ThinkinIT Technologies',
+      title: 'Delivery Management Software Development | ThinkinIT',
       description:
         'Custom delivery management software and delivery partner application development. Dispatch dashboards, order tracking, and settlement systems.',
       keywords: [
@@ -339,7 +342,7 @@ export const services: Service[] = [
       ],
     },
     whatsappMessage:
-      'Hello ThinkinIT Technologies, I would like to discuss Delivery Management Software Development.',
+      'Hello ThinkinIT, I would like to discuss Delivery Management Software Development.',
   },
   {
     slug: 'custom-software-development',
@@ -395,7 +398,7 @@ export const services: Service[] = [
       },
     ],
     seo: {
-      title: 'Custom Software Development | ThinkinIT Technologies',
+      title: 'Custom Software Development | ThinkinIT',
       description:
         'Custom software development company in Wayanad, Kerala. Web applications, internal admin systems, workflow automation, and software modernisation.',
       keywords: [
@@ -405,7 +408,7 @@ export const services: Service[] = [
       ],
     },
     whatsappMessage:
-      'Hello ThinkinIT Technologies, I would like to discuss a Custom Software Development project.',
+      'Hello ThinkinIT, I would like to discuss a Custom Software Development project.',
   },
 ];
 

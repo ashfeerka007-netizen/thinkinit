@@ -47,10 +47,10 @@ const businessPhone = (import.meta.env.PUBLIC_BUSINESS_PHONE || '').trim();
 export const siteConfig: SiteConfig = {
   companyName: 'ThinkinIT Technologies',
   brandName: 'ThinkinIT',
-  tagline: 'Innovate. Integrate. Elevate.',
+  tagline: 'Innovate. Integrate. Elevate',
   marketingHeadline: 'Smart Software. Stronger Businesses.',
   description:
-    'ThinkinIT Technologies is a software development and digital solutions company focused on simplifying business operations through practical, intelligent and scalable technology.',
+    'ThinkinIT is a software development and digital solutions company focused on simplifying business operations through practical, intelligent and scalable technology.',
   vision:
     'To empower businesses of every size through accessible, innovative and reliable technology solutions.',
   mission:
@@ -71,14 +71,14 @@ export const siteConfig: SiteConfig = {
   phone: businessPhone,
   whatsappNumber,
   whatsappDefaultMessage:
-    'Hello ThinkinIT Technologies, I would like to know more about your software development services.',
+    'Hello ThinkinIT, I would like to know more about your software development services.',
   businessHours: '',
   socialLinks: [],
   defaultSeo: {
-    title: 'ThinkinIT Technologies | Software Development Company in Wayanad',
+    title: 'ThinkinIT | Software Development & Digital Solutions',
     description:
-      'ThinkinIT Technologies builds industry-specific software products, custom business management applications, accounting solutions, and professional websites in Wayanad, Kerala.',
-    ogImage: '/images/brand/og-default.svg',
+      'ThinkinIT builds industry-specific software products, custom business management applications, accounting solutions, and professional websites in Wayanad, Kerala.',
+    ogImage: '/images/brand/og-default.png',
   },
   analytics: {
     gaMeasurementId: (import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '').trim(),

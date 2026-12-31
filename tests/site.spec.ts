@@ -153,4 +153,60 @@ test.describe('ThinkinIT Technologies Website QA', () => {
     expect(notFoundRes?.status()).toBe(404);
     await expect(page.getByRole('heading', { name: 'Page Not Found.' })).toBeVisible();
   });
+
+  test('product showcase device switcher, lightbox, and interactive demos work', async ({
+    page,
+  }) => {
+    // Gym detail page: device switcher, lightbox, and tabs
+    await page.goto('/products/gym-management-software/');
+    await page.getByRole('button', { name: 'Mobile', exact: true }).click();
+    await page.getByRole('button', { name: 'Enlarge Gym Management Software preview' }).click();
+    await expect(page.getByRole('dialog', { name: /enlarged preview/i })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog', { name: /enlarged preview/i })).toBeHidden();
+
+    const membersTab = page.getByRole('tab', { name: 'Members' });
+    await membersTab.scrollIntoViewIfNeeded();
+    await membersTab.click();
+    await expect(page.getByText('Rahul Menon')).toBeVisible();
+
+    // Laundry detail page: advance order workflow
+    await page.goto('/products/laundry-management-software/');
+    const advanceBtn = page.getByRole('button', { name: 'Advance Stage' });
+    await advanceBtn.scrollIntoViewIfNeeded();
+    await advanceBtn.click();
+    await expect(page.getByText('#LD-204 · Arjun Krishnan — Washing')).toBeVisible();
+
+    // Salon detail page: live queue controls
+    await page.goto('/products/salon-queue-management-software/');
+    const callNextBtn = page.getByRole('button', { name: 'Call Next Customer' });
+    await callNextBtn.scrollIntoViewIfNeeded();
+    await callNextBtn.click();
+    await expect(page.getByText('Vikram N. · Beard Grooming')).toBeVisible();
+  });
+
+  test('hospitality service and FlyNest demo showcase work across pages', async ({ page }) => {
+    await page.goto('/services/resort-homestay-website-development/');
+    await expect(
+      page.getByRole('heading', { name: 'Beautiful websites. Seamless booking experiences.' })
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Hospitality websites' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Booking and reservation solutions' })
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Custom integration options' })).toBeVisible();
+
+    const demoLink = page.getByRole('link', { name: /Explore Live Demo/i }).first();
+    await expect(demoLink).toHaveAttribute(
+      'href',
+      'https://ashfeerka007-netizen.github.io/flyNest/'
+    );
+    await expect(demoLink).toHaveAttribute('target', '_blank');
+    await expect(demoLink).toHaveAttribute('rel', /noopener/);
+
+    await page.getByRole('button', { name: 'View fullscreen preview of FlyNest' }).click();
+    await expect(page.getByRole('dialog', { name: 'FlyNest fullscreen preview' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog', { name: 'FlyNest fullscreen preview' })).toBeHidden();
+  });
 });

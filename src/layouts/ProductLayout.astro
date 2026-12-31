@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
-import ProductVisual from '@/components/visuals/ProductVisual.astro';
+import { ProductShowcase } from '@/components/products/ProductShowcase';
+import { GymDemo } from '@/components/products/GymDemo';
+import { LaundryDemo } from '@/components/products/LaundryDemo';
+import { SalonDemo } from '@/components/products/SalonDemo';
+import { productMediaSets } from '@/data/productAssets';
 import CtaSection from '@/components/common/CtaSection.astro';
 import { FaqAccordion } from '@/components/common/FaqAccordion';
 import { IconMap } from '@/components/common/IconMap';
@@ -23,12 +27,7 @@ const breadcrumbs = [
   { name: product.shortName, url: `/products/${product.slug}/` },
 ];
 
-const mockupVariant =
-  product.id === 'gym-management'
-    ? 'gym'
-    : product.id === 'laundry-management'
-      ? 'laundry'
-      : 'salon';
+const media = productMediaSets[product.id]!;
 
 const availableFeatures = product.features.filter((f) => f.status === 'Available');
 const configurableFeatures = product.features.filter((f) => f.status === 'Configurable');
@@ -92,7 +91,15 @@ const softwareSchema = {
 
         {/* 6. Illustrative Interface Preview */}
         <div class="lg:col-span-6">
-          <ProductVisual variant={mockupVariant} />
+          <ProductShowcase
+            client:load
+            productId={product.id}
+            productTitle={product.name}
+            desktopImage={media.desktop}
+            mobileImage={media.mobile}
+            previewType={media.previewType}
+            compact={true}
+          />
         </div>
       </div>
     </div>
@@ -193,6 +200,22 @@ const softwareSchema = {
           </div>
         </div>
       )}
+    </div>
+  </section>
+
+  {/* Interactive Concept Demonstration */}
+  <section class="py-12 lg:py-16">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="max-w-2xl mb-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-brand-violet mb-2">
+          INTERACTIVE CONCEPT PREVIEW
+        </p>
+        <h2 class="text-section-title text-graphite">Explore the Workflow</h2>
+      </div>
+
+      {product.id === 'gym-management' && <GymDemo client:visible />}
+      {product.id === 'laundry-management' && <LaundryDemo client:visible />}
+      {product.id === 'salon-queue' && <SalonDemo client:visible />}
     </div>
   </section>
 

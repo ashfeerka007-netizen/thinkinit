@@ -80,7 +80,12 @@ export interface PortfolioProject {
   designDirection: string;
   verifiedFunctionality: string[];
   screenshotDesktop?: string;
+  screenshotDesktopFull?: string;
+  screenshotTablet?: string;
   screenshotMobile?: string;
+  screenshotMobileFull?: string;
+  thumbnail?: string;
+  gallery?: Array<{ src: string; caption: string }>;
   seo: {
     title: string;
     description: string;

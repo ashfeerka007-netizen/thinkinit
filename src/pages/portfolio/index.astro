@@ -1,9 +1,11 @@
----
+﻿---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
 import CtaSection from '@/components/common/CtaSection.astro';
 import { PortfolioGrid } from '@/components/portfolio/PortfolioGrid';
-import { portfolioProjects } from '@/data/portfolio';
+import { ProjectDevicePreview } from '@/components/portfolio/ProjectDevicePreview';
+import { portfolioProjects, flyNestDemo } from '@/data/portfolio';
+import { ExternalLink, ArrowRight } from 'lucide-react';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -12,8 +14,8 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  title="Our Website Development Portfolio | ThinkinIT Technologies"
-  description="Explore completed website development projects by ThinkinIT Technologies, including Fortune Nest Resort and Wayanad District Police Co-operative Society."
+  title="Our Website Development Portfolio | ThinkinIT"
+  description="Explore completed website development projects by ThinkinIT, including Fortune Nest Resort and Wayanad District Police Co-operative Society, plus our FlyNest booking demo."
   canonicalPath="/portfolio/"
   breadcrumbs={breadcrumbs}
 >
@@ -21,24 +23,96 @@ const breadcrumbs = [
     <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
       <Breadcrumbs items={breadcrumbs} dark={false} />
       <div class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-violet mb-2.5">SELECTED WORK</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-violet mb-2.5">
+          SELECTED WORK
+        </p>
         <h1 class="text-page-title text-graphite">Our Work. Your Possibilities.</h1>
         <p class="mt-4 text-base sm:text-lg text-secondary-text leading-relaxed">
-          Explore how we transform business requirements into meaningful digital experiences.
+          Explore completed client websites alongside our interactive technology demonstrations.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="py-10 lg:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  {/* Completed Client Projects */}
+  <section class="py-10 lg:py-14">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="mb-8">
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand-violet">
+          COMPLETED CLIENT PROJECTS
+        </p>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-graphite mt-1">
+          Published Client Websites
+        </h2>
+      </div>
       <PortfolioGrid client:load projects={portfolioProjects} />
+    </div>
+  </section>
+
+  {/* Interactive Demo Projects */}
+  <section class="py-12 lg:py-16">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="mb-8">
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand-violet">
+          DEMO PROJECTS
+        </p>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-graphite mt-1">
+          Interactive Booking Demonstration
+        </h2>
+      </div>
+
+      <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-7">
+          <ProjectDevicePreview
+            client:visible
+            title={flyNestDemo.title}
+            liveUrl={flyNestDemo.liveUrl}
+            screenshotDesktop={flyNestDemo.screenshotDesktop}
+            screenshotDesktopFull={flyNestDemo.screenshotDesktopFull}
+            screenshotMobile={flyNestDemo.screenshotMobile}
+            gallery={flyNestDemo.gallery}
+            badgeLabel={flyNestDemo.classification}
+          />
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-text">
+            <span class="text-brand-violet font-semibold">{flyNestDemo.classification}</span>
+          </div>
+          <h3 class="text-2xl sm:text-[26px] font-semibold text-graphite">
+            {flyNestDemo.title}
+          </h3>
+          <p class="text-sm text-brand-violet font-medium">{flyNestDemo.category}</p>
+          <p class="text-sm sm:text-base text-secondary-text leading-relaxed">
+            {flyNestDemo.description} Demo reservations are illustrative only and not genuine hotel bookings.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href={flyNestDemo.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2 rounded-lg bg-graphite hover:bg-graphite-secondary text-white text-sm font-medium transition-colors"
+            >
+              <span>Explore Live Demo</span>
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href="/services/resort-homestay-website-development/"
+              class="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2 rounded-lg border border-[#D0D5DD] hover:border-graphite-secondary bg-white/80 text-graphite text-sm font-medium transition-colors"
+            >
+              <span>Hospitality Service</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
   <CtaSection
     heading="Ready to Launch Your Digital Presence?"
-    description="Tell us about your website or software goals and let us build a tailored solution for your organisation."
+    description="Tell us about your website or booking platform goals and let us build a tailored solution for your organisation."
     primaryLabel="Get a Quote"
     primaryHref="/get-a-quote/"
     secondaryLabel="Contact Us"

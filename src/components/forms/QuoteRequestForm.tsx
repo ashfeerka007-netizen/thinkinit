@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { Send, AlertCircle, Loader2 } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 
@@ -356,7 +356,7 @@ export const QuoteRequestForm: React.FC = () => {
             className="mt-1 w-4 h-4 rounded border-border-slate text-brand-blue focus:ring-brand-blue"
           />
           <span className="text-xs sm:text-sm text-text-secondary">
-            I agree to ThinkinIT Technologies processing my project enquiry in accordance with the{' '}
+            I agree to ThinkinIT processing my project enquiry in accordance with the{' '}
             <a href="/privacy-policy/" className="text-brand-blue underline hover:text-brand-blue-hover">
               Privacy Policy
             </a>

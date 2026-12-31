@@ -1,4 +1,4 @@
-import type { PortfolioProject } from '@/types';
+﻿import type { PortfolioProject } from '@/types';
 
 export const portfolioProjects: PortfolioProject[] = [
   {
@@ -22,10 +22,26 @@ export const portfolioProjects: PortfolioProject[] = [
       'Visual presentation of guest experience and surroundings',
       'Direct visitor contact and enquiry pathways',
     ],
+    screenshotDesktop: '/images/portfolio/fortune-nest/desktop.webp',
+    screenshotDesktopFull: '/images/portfolio/fortune-nest/desktop-full.webp',
+    screenshotTablet: '/images/portfolio/fortune-nest/tablet.webp',
+    screenshotMobile: '/images/portfolio/fortune-nest/mobile.webp',
+    screenshotMobileFull: '/images/portfolio/fortune-nest/mobile-full.webp',
+    thumbnail: '/images/portfolio/fortune-nest/thumbnail.webp',
+    gallery: [
+      {
+        src: '/images/portfolio/fortune-nest/gallery-01.webp',
+        caption: 'About Fortune Nest Resort',
+      },
+      {
+        src: '/images/portfolio/fortune-nest/gallery-02.webp',
+        caption: 'Accommodation & Stay Showcase',
+      },
+    ],
     seo: {
-      title: 'Fortune Nest Resort Case Study | ThinkinIT Technologies',
+      title: 'Fortune Nest Resort Case Study | ThinkinIT',
       description:
-        'Hospitality website development case study for Fortune Nest Resort in Wayanad, Kerala by ThinkinIT Technologies.',
+        'Hospitality website development case study for Fortune Nest Resort in Wayanad, Kerala by ThinkinIT.',
     },
   },
   {
@@ -49,13 +65,82 @@ export const portfolioProjects: PortfolioProject[] = [
       'Clear navigation for members and visitors',
       'Accessible contact and institutional details',
     ],
+    screenshotDesktop: '/images/portfolio/wdpcs/desktop.webp',
+    screenshotDesktopFull: '/images/portfolio/wdpcs/desktop-full.webp',
+    screenshotTablet: '/images/portfolio/wdpcs/tablet.webp',
+    screenshotMobile: '/images/portfolio/wdpcs/mobile.webp',
+    screenshotMobileFull: '/images/portfolio/wdpcs/mobile-full.webp',
+    thumbnail: '/images/portfolio/wdpcs/thumbnail.webp',
+    gallery: [
+      {
+        src: '/images/portfolio/wdpcs/gallery-01.webp',
+        caption: 'WDPCS Institutional Homepage',
+      },
+      {
+        src: '/images/portfolio/wdpcs/gallery-02.webp',
+        caption: 'About the Co-operative Society',
+      },
+    ],
     seo: {
       title: 'Wayanad District Police Co-operative Society Case Study | ThinkinIT',
       description:
-        'Institutional website development case study for Wayanad District Police Co-operative Society (WDPCS) by ThinkinIT Technologies.',
+        'Institutional website development case study for Wayanad District Police Co-operative Society (WDPCS) by ThinkinIT.',
     },
   },
 ];
+
+export interface DemoProject {
+  slug: string;
+  title: string;
+  classification: string;
+  category: string;
+  liveUrl: string;
+  description: string;
+  verifiedDemoFeatures: string[];
+  screenshotDesktop: string;
+  screenshotDesktopFull: string;
+  screenshotTablet: string;
+  screenshotMobile: string;
+  screenshotMobileFull: string;
+  thumbnail: string;
+  gallery: Array<{ src: string; caption: string }>;
+}
+
+export const flyNestDemo: DemoProject = {
+  slug: 'flynest-demo',
+  title: 'FlyNest',
+  classification: 'Interactive Booking Website Demo',
+  category: 'Hotel & Resort Booking Website Demo',
+  liveUrl: 'https://ashfeerka007-netizen.github.io/flyNest/',
+  description:
+    'Explore an interactive demonstration of how a modern accommodation booking website can present properties and simplify the guest reservation experience.',
+  verifiedDemoFeatures: [
+    'Destination, check-in/check-out date, and guest count search bar',
+    'Stay category filtering (Hotels, Resorts, Homestays, Villas, Cottages, Eco Stays)',
+    'Property listing cards with stay details and instant-explore links',
+    'Dedicated property detail pages with photo galleries and reservation summary card',
+  ],
+  screenshotDesktop: '/images/demos/flynest/desktop.webp',
+  screenshotDesktopFull: '/images/demos/flynest/desktop-full.webp',
+  screenshotTablet: '/images/demos/flynest/tablet.webp',
+  screenshotMobile: '/images/demos/flynest/mobile.webp',
+  screenshotMobileFull: '/images/demos/flynest/mobile-full.webp',
+  thumbnail: '/images/demos/flynest/thumbnail.webp',
+  gallery: [
+    {
+      src: '/images/demos/flynest/desktop.webp',
+      caption: 'FlyNest Homepage — Search & Destination Discovery',
+    },
+    {
+      src: '/images/demos/flynest/property-listing.webp',
+      caption: 'Property Listing & Stay Category Filters',
+    },
+    {
+      src: '/images/demos/flynest/property-details.webp',
+      caption: 'Property Detail Showcase & Reservation Summary',
+    },
+  ],
+};
 
 export function getPortfolioBySlug(slug: string): PortfolioProject | undefined {
   return portfolioProjects.find((p) => p.slug === slug);

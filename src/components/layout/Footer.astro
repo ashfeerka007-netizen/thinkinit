@@ -1,5 +1,6 @@
 ---
 import { siteConfig, buildWhatsAppUrl } from '@/config/site';
+import { BrandLogo } from '@/components/common/BrandLogo';
 import { Mail, MapPin, Phone, MessageSquare } from 'lucide-react';
 
 const currentYear = new Date().getFullYear();
@@ -11,21 +12,16 @@ const whatsappUrl = buildWhatsAppUrl();
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-10">
       {/* Column 1: Company */}
       <div class="sm:col-span-2 lg:col-span-1 space-y-4">
-        <a href="/" class="inline-block" aria-label="ThinkinIT Technologies Home">
-          <img
-            src="/images/brand/logo.png"
-            alt="ThinkinIT Technologies"
-            width="175"
-            height="56"
-            class="h-11 w-auto object-contain"
+        <a href="/" class="inline-block" aria-label="ThinkinIT — Home">
+          <BrandLogo
+            variant="horizontal-colour"
+            alt="ThinkinIT"
             loading="lazy"
+            className="w-[180px] sm:w-[200px] h-auto"
           />
         </a>
         <p class="text-sm text-muted-text leading-relaxed">
           Practical, intelligent, and scalable software products and custom digital solutions built around real business workflows.
-        </p>
-        <p class="text-xs font-semibold tracking-wider uppercase text-brand-violet">
-          {siteConfig.tagline}
         </p>
       </div>
 
@@ -179,7 +175,7 @@ const whatsappUrl = buildWhatsAppUrl();
 
     {/* Bottom Bar */}
     <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-text">
-      <p>© {currentYear} {siteConfig.companyName}. All rights reserved.</p>
+      <p>© {currentYear} {siteConfig.brandName}. All rights reserved.</p>
       <div class="flex items-center gap-6">
         <a href="/privacy-policy/" class="hover:text-graphite transition-colors">
           Privacy Policy

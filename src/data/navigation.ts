@@ -40,9 +40,9 @@ export const mainNavigation: NavItem[] = [
     href: '/services/',
     children: [
       {
-        label: 'Resort & Homestay Websites',
+        label: 'Resort & Hotel Booking Websites',
         href: '/services/resort-homestay-website-development/',
-        description: 'Hospitality sites designed for direct guest enquiries',
+        description: 'Property showcases & customised reservation workflows',
         iconName: 'Building2',
       },
       {

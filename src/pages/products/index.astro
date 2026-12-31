@@ -1,7 +1,8 @@
----
+﻿---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
-import ProductVisual from '@/components/visuals/ProductVisual.astro';
+import { ProductShowcase } from '@/components/products/ProductShowcase';
+import { productMediaSets } from '@/data/productAssets';
 import CtaSection from '@/components/common/CtaSection.astro';
 import { IconMap } from '@/components/common/IconMap';
 import { products } from '@/data/products';
@@ -14,8 +15,8 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  title="Business Software Products | ThinkinIT Technologies"
-  description="Discover industry-focused applications built by ThinkinIT Technologies—Gym Management, Laundry Management, and Salon Queue Management software."
+  title="Business Software Products | ThinkinIT"
+  description="Discover industry-focused applications built by ThinkinIT—Gym Management, Laundry Management, and Salon Queue Management software."
   canonicalPath="/products/"
   breadcrumbs={breadcrumbs}
 >
@@ -39,18 +40,13 @@ const breadcrumbs = [
   <section class="py-10 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
       {products.map((product, index) => {
-        const mockupVariant =
-          product.id === 'gym-management'
-            ? 'gym'
-            : product.id === 'laundry-management'
-              ? 'laundry'
-              : 'salon';
+        const media = productMediaSets[product.id]!;
         const availableFeatures = product.features.filter((f) => f.status === 'Available').slice(0, 6);
 
         return (
-          <article class="rounded-3xl border border-border-slate bg-surface-cloud p-6 sm:p-8 lg:p-10">
+          <article class="rounded-2xl border border-border-corporate bg-white/80 p-6 sm:p-8 lg:p-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              <div class={`lg:col-span-7 space-y-5 ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
+              <div class={`lg:col-span-6 space-y-5 ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
                 <div class="flex items-center gap-3">
                   <div class="w-11 h-11 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
                     <IconMap name={product.iconName} className="w-5 h-5" />
@@ -114,8 +110,16 @@ const breadcrumbs = [
                 </div>
               </div>
 
-              <div class={`lg:col-span-5 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
-                <ProductVisual variant={mockupVariant} />
+              <div class={`lg:col-span-6 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
+                <ProductShowcase
+                  client:visible
+                  productId={product.id}
+                  productTitle={product.name}
+                  desktopImage={media.desktop}
+                  mobileImage={media.mobile}
+                  previewType={media.previewType}
+                  compact={true}
+                />
               </div>
             </div>
           </article>
