@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import { CustomWebsiteExpandedDemo } from '@/components/demos/custom-website/CustomWebsiteExpandedDemo';
+import { DemoCTA } from '@/components/demos/shared/DemoCTA';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Live Demos', url: '/demos/' },
+  { name: 'Custom Website Demo', url: '/demos/custom-website/' },
+];
+---
+
+<BaseLayout
+  title="Custom Website Development Demo | ThinkinIT"
+  description="Interactive responsive website demonstration showing desktop, tablet, and mobile layouts designed by ThinkinIT."
+  canonicalPath="/demos/custom-website/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="py-10 lg:py-14">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <Breadcrumbs items={breadcrumbs} dark={false} />
+      <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-brand-violet">
+        INTERACTIVE CONCEPT DEMO · CUSTOM WEBSITES
+      </p>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-bold text-graphite">
+        Custom Website Development Preview
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-secondary-text max-w-2xl">
+        Switch between desktop, tablet, and mobile viewports, browse internal pages, and explore how ThinkinIT structures responsive business websites.
+      </p>
+
+      <div class="mt-8">
+        <CustomWebsiteExpandedDemo client:load />
+      </div>
+
+      <DemoCTA
+        serviceId="custom-websites"
+        serviceSlug="custom-website-development"
+        serviceName="Custom Website Development"
+      />
+    </div>
+  </section>
+</BaseLayout>

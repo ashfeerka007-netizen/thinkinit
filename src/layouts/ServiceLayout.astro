@@ -2,7 +2,12 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
 import ProcessTimeline from '@/components/common/ProcessTimeline.astro';
-import ServiceVisual from '@/components/visuals/ServiceVisual.astro';
+import { CustomWebsiteMiniPreview } from '@/components/demos/custom-website/CustomWebsiteMiniPreview';
+import { AccountingMiniPreview } from '@/components/demos/accounting/AccountingMiniPreview';
+import { BusinessMiniPreview } from '@/components/demos/business-management/BusinessMiniPreview';
+import { DeliveryMiniPreview } from '@/components/demos/delivery-management/DeliveryMiniPreview';
+import { WorkflowMiniPreview } from '@/components/demos/workflow-studio/WorkflowMiniPreview';
+import { SERVICE_DEMO_ROUTES } from '@/data/demos';
 import { ProjectDevicePreview } from '@/components/portfolio/ProjectDevicePreview';
 import CtaSection from '@/components/common/CtaSection.astro';
 import { FaqAccordion } from '@/components/common/FaqAccordion';
@@ -25,6 +30,7 @@ const breadcrumbs = [
 ];
 
 const isHospitality = service.id === 'resort-homestay-websites';
+const demoRoute = SERVICE_DEMO_ROUTES[service.id];
 const relatedProjects = portfolioProjects.filter((p) =>
   service.relatedPortfolioSlugs.includes(p.slug)
 );
@@ -97,19 +103,27 @@ const serviceSchema = {
           </div>
           <h1 class="text-page-title text-graphite">{service.heroHeading}</h1>
           <p class="text-base sm:text-lg text-secondary-text leading-relaxed max-w-2xl">{service.description}</p>
-          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <div class="flex flex-wrap gap-3 pt-2">
+            {demoRoute && (
+              <a
+                href={demoRoute.url}
+                target={demoRoute.external ? '_blank' : undefined}
+                rel={demoRoute.external ? 'noopener noreferrer' : undefined}
+                class="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-lg bg-graphite hover:bg-graphite-secondary text-white text-sm sm:text-base font-medium transition-colors"
+              >
+                <span>{demoRoute.label}</span>
+                {demoRoute.external ? (
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                ) : (
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                )}
+              </a>
+            )}
             <a
               href={`/get-a-quote/?service=${service.id}`}
-              class="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-lg bg-graphite hover:bg-graphite-secondary text-white text-sm sm:text-base font-medium transition-colors"
+              class="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-lg border border-[#D0D5DD] hover:border-graphite-secondary bg-white text-graphite text-sm sm:text-base font-medium transition-colors"
             >
               <span>Get a Quote</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </a>
-            <a
-              href="/contact/"
-              class="inline-flex items-center justify-center min-h-[46px] px-6 py-2.5 rounded-lg border border-[#D0D5DD] hover:border-graphite-secondary bg-white text-graphite text-sm sm:text-base font-medium transition-colors"
-            >
-              Discuss Requirements
             </a>
           </div>
         </div>
@@ -125,18 +139,16 @@ const serviceSchema = {
               gallery={flyNestDemo.gallery}
               badgeLabel={flyNestDemo.classification}
             />
+          ) : service.id === 'custom-websites' ? (
+            <CustomWebsiteMiniPreview client:visible />
+          ) : service.id === 'accounting-software' ? (
+            <AccountingMiniPreview client:visible />
+          ) : service.id === 'business-management' ? (
+            <BusinessMiniPreview client:visible />
+          ) : service.id === 'delivery-management' ? (
+            <DeliveryMiniPreview client:visible />
           ) : (
-            <ServiceVisual
-              variant={
-                service.id as
-                  | 'resort-homestay-websites'
-                  | 'custom-websites'
-                  | 'accounting-software'
-                  | 'business-management'
-                  | 'delivery-management'
-                  | 'custom-software'
-              }
-            />
+            <WorkflowMiniPreview client:visible />
           )}
         </div>
       </div>

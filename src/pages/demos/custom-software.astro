@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import { WorkflowExpandedDemo } from '@/components/demos/workflow-studio/WorkflowExpandedDemo';
+import { DemoCTA } from '@/components/demos/shared/DemoCTA';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Live Demos', url: '/demos/' },
+  { name: 'Workflow Studio Demo', url: '/demos/custom-software/' },
+];
+---
+
+<BaseLayout
+  title="ThinkinIT Workflow Studio — Concept Demo | ThinkinIT"
+  description="Interactive custom software workflow demonstration showing 5-stage business process routing, owner assignment, and stage progression."
+  canonicalPath="/demos/custom-software/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="py-10 lg:py-14">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <Breadcrumbs items={breadcrumbs} dark={false} />
+      <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-brand-violet">
+        INTERACTIVE CONCEPT DEMO · CUSTOM SOFTWARE
+      </p>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-bold text-graphite">
+        ThinkinIT Workflow Studio — Concept Demo
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-secondary-text max-w-2xl">
+        Explore how ThinkinIT builds bespoke operational applications tailored to your exact approval stages, team roles, and business rules.
+      </p>
+
+      <div class="mt-8">
+        <WorkflowExpandedDemo client:load />
+      </div>
+
+      <DemoCTA
+        serviceId="custom-software"
+        serviceSlug="custom-software-development"
+        serviceName="Custom Software Development"
+      />
+    </div>
+  </section>
+</BaseLayout>
