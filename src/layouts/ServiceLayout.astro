@@ -7,7 +7,7 @@ import { ProjectDevicePreview } from '@/components/portfolio/ProjectDevicePrevie
 import CtaSection from '@/components/common/CtaSection.astro';
 import { FaqAccordion } from '@/components/common/FaqAccordion';
 import { IconMap } from '@/components/common/IconMap';
-import { portfolioProjects } from '@/data/portfolio';
+import { portfolioProjects, flyNestDemo } from '@/data/portfolio';
 import { siteConfig } from '@/config/site';
 import type { Service } from '@/types';
 import { ArrowRight, CheckCircle2, AlertCircle, ExternalLink } from 'lucide-react';
@@ -24,9 +24,41 @@ const breadcrumbs = [
   { name: service.shortName, url: `/services/${service.slug}/` },
 ];
 
+const isHospitality = service.id === 'resort-homestay-websites';
 const relatedProjects = portfolioProjects.filter((p) =>
   service.relatedPortfolioSlugs.includes(p.slug)
 );
+
+const hospitalityWebsiteItems = [
+  'Premium property presentation',
+  'Room and accommodation showcases',
+  'Photo galleries',
+  'Amenities and facilities',
+  'Nearby attractions',
+  'Contact and location information',
+  'Mobile-responsive design',
+  'SEO-friendly content',
+];
+
+const bookingSolutionItems = [
+  'Check-in and check-out selection',
+  'Room availability management',
+  'Tariff configuration',
+  'Guest information',
+  'Reservation workflows',
+  'Booking confirmations',
+  'Payment integration',
+  'Booking administration',
+];
+
+const customIntegrationItems = [
+  'WhatsApp notifications',
+  'Email notifications',
+  'Payment gateways',
+  'Property management systems',
+  'Channel manager integrations',
+  'Third-party booking platforms',
+];
 
 const serviceSchema = {
   '@context': 'https://schema.org',
@@ -82,17 +114,30 @@ const serviceSchema = {
           </div>
         </div>
         <div class="lg:col-span-5">
-          <ServiceVisual
-            variant={
-              service.id as
-                | 'resort-homestay-websites'
-                | 'custom-websites'
-                | 'accounting-software'
-                | 'business-management'
-                | 'delivery-management'
-                | 'custom-software'
-            }
-          />
+          {isHospitality ? (
+            <ProjectDevicePreview
+              client:load
+              title={flyNestDemo.title}
+              liveUrl={flyNestDemo.liveUrl}
+              screenshotDesktop={flyNestDemo.screenshotDesktop}
+              screenshotDesktopFull={flyNestDemo.screenshotDesktopFull}
+              screenshotMobile={flyNestDemo.screenshotMobile}
+              gallery={flyNestDemo.gallery}
+              badgeLabel={flyNestDemo.classification}
+            />
+          ) : (
+            <ServiceVisual
+              variant={
+                service.id as
+                  | 'resort-homestay-websites'
+                  | 'custom-websites'
+                  | 'accounting-software'
+                  | 'business-management'
+                  | 'delivery-management'
+                  | 'custom-software'
+              }
+            />
+          )}
         </div>
       </div>
     </div>
@@ -148,21 +193,127 @@ const serviceSchema = {
   {/* Development Capabilities */}
   <section class="py-12 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mb-10">
-        <p class="text-xs font-bold uppercase tracking-widest text-brand-blue mb-2">
-          DEVELOPMENT CAPABILITIES
-        </p>
-        <h2 class="text-section-title text-text-primary">What We Can Build for You</h2>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {service.capabilities.map((cap) => (
-          <div class="flex items-center gap-3 p-4 rounded-xl bg-white border border-border-slate">
-            <CheckCircle2 className="w-5 h-5 text-brand-blue shrink-0" aria-hidden="true" />
-            <span class="text-sm sm:text-base font-medium text-text-primary">{cap}</span>
+      {isHospitality ? (
+        <div class="space-y-12">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-widest text-brand-violet mb-2">
+              HOSPITALITY &amp; RESERVATION SOLUTIONS
+            </p>
+            <h2 class="text-section-title text-graphite">Configurable Capabilities</h2>
           </div>
-        ))}
-      </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="rounded-xl border border-border-corporate bg-white p-6 space-y-4">
+              <h3 class="text-lg font-semibold text-graphite">Hospitality websites</h3>
+              <ul class="space-y-2.5">
+                {hospitalityWebsiteItems.map((item) => (
+                  <li class="flex items-start gap-2.5 text-sm text-secondary-text">
+                    <CheckCircle2 className="w-4 h-4 text-brand-violet shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="rounded-xl border border-border-corporate bg-white p-6 space-y-4">
+              <h3 class="text-lg font-semibold text-graphite">Booking and reservation solutions</h3>
+              <ul class="space-y-2.5">
+                {bookingSolutionItems.map((item) => (
+                  <li class="flex items-start gap-2.5 text-sm text-secondary-text">
+                    <CheckCircle2 className="w-4 h-4 text-brand-violet shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="rounded-xl border border-border-corporate bg-white p-6 space-y-4">
+              <h3 class="text-lg font-semibold text-graphite">Custom integration options</h3>
+              <p class="text-xs text-muted-text">
+                Available as configurable development capabilities tailored to your operations.
+              </p>
+              <ul class="space-y-2.5">
+                {customIntegrationItems.map((item) => (
+                  <li class="flex items-start gap-2.5 text-sm text-secondary-text">
+                    <CheckCircle2 className="w-4 h-4 text-brand-violet shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* FlyNest Interactive Demo Showcase */}
+          <div class="rounded-2xl border border-border-corporate bg-white/85 p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <span class="inline-flex px-2.5 py-1 rounded-md bg-soft-lavender text-brand-violet text-xs font-semibold">
+                  {flyNestDemo.classification}
+                </span>
+                <h3 class="text-2xl font-semibold text-graphite mt-2">
+                  {flyNestDemo.title} — {flyNestDemo.category}
+                </h3>
+                <p class="text-sm sm:text-base text-secondary-text mt-2 max-w-2xl">
+                  {flyNestDemo.description} Demo reservations are illustrative only and not genuine hotel bookings.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-3 shrink-0">
+                <a
+                  href={flyNestDemo.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-graphite hover:bg-graphite-secondary text-white text-sm font-medium transition-colors"
+                >
+                  <span>Explore Live Demo</span>
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </a>
+                <a
+                  href="/get-a-quote/?service=resort-homestay-websites"
+                  class="inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-lg border border-[#D0D5DD] hover:border-graphite-secondary bg-white text-graphite text-sm font-medium transition-colors"
+                >
+                  Request a Similar Website
+                </a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {flyNestDemo.gallery.map((item) => (
+                <figure class="rounded-lg border border-border-corporate bg-cloud-white overflow-hidden">
+                  <img
+                    src={item.src}
+                    alt={item.caption}
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    class="w-full aspect-[16/10] object-cover object-top"
+                  />
+                  <figcaption class="px-3.5 py-2.5 text-xs font-medium text-secondary-text bg-white border-t border-border-corporate">
+                    {item.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div class="max-w-2xl mb-10">
+            <p class="text-xs font-bold uppercase tracking-widest text-brand-blue mb-2">
+              DEVELOPMENT CAPABILITIES
+            </p>
+            <h2 class="text-section-title text-text-primary">What We Can Build for You</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {service.capabilities.map((cap) => (
+              <div class="flex items-center gap-3 p-4 rounded-xl bg-white border border-border-slate">
+                <CheckCircle2 className="w-5 h-5 text-brand-blue shrink-0" aria-hidden="true" />
+                <span class="text-sm sm:text-base font-medium text-text-primary">{cap}</span>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   </section>
 

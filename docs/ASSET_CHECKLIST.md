@@ -12,6 +12,7 @@ The following visual assets should be captured or provided by the business and p
 - `public/images/products/laundry-management/` — Conceptual UI renders generated (`hero.webp`, `desktop.webp`, `mobile.webp`, `thumbnail.webp`); replace with authentic production screenshots when available
 - `public/images/products/salon-queue/` — Conceptual UI renders generated (`hero.webp`, `desktop.webp`, `mobile.webp`, `thumbnail.webp`); replace with authentic production screenshots when available
 
-## 3. Portfolio Website Screenshots
+## 3. Portfolio & Demo Website Screenshots
 - `public/images/portfolio/fortune-nest/` — Captured (`desktop.webp`, `desktop-full.webp`, `tablet.webp`, `mobile.webp`, `mobile-full.webp`, `thumbnail.webp`, `gallery-01.webp`, `gallery-02.webp`)
 - `public/images/portfolio/wdpcs/` — Captured (`desktop.webp`, `desktop-full.webp`, `tablet.webp`, `mobile.webp`, `mobile-full.webp`, `thumbnail.webp`, `gallery-01.webp`, `gallery-02.webp`)
+- `public/images/demos/flynest/` — Captured (`desktop.webp`, `desktop-full.webp`, `tablet.webp`, `mobile.webp`, `mobile-full.webp`, `thumbnail.webp`, `property-listing.webp`, `property-details.webp`)

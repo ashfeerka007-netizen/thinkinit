@@ -89,6 +89,59 @@ export const portfolioProjects: PortfolioProject[] = [
   },
 ];
 
+export interface DemoProject {
+  slug: string;
+  title: string;
+  classification: string;
+  category: string;
+  liveUrl: string;
+  description: string;
+  verifiedDemoFeatures: string[];
+  screenshotDesktop: string;
+  screenshotDesktopFull: string;
+  screenshotTablet: string;
+  screenshotMobile: string;
+  screenshotMobileFull: string;
+  thumbnail: string;
+  gallery: Array<{ src: string; caption: string }>;
+}
+
+export const flyNestDemo: DemoProject = {
+  slug: 'flynest-demo',
+  title: 'FlyNest',
+  classification: 'Interactive Booking Website Demo',
+  category: 'Hotel & Resort Booking Website Demo',
+  liveUrl: 'https://ashfeerka007-netizen.github.io/flyNest/',
+  description:
+    'Explore an interactive demonstration of how a modern accommodation booking website can present properties and simplify the guest reservation experience.',
+  verifiedDemoFeatures: [
+    'Destination, check-in/check-out date, and guest count search bar',
+    'Stay category filtering (Hotels, Resorts, Homestays, Villas, Cottages, Eco Stays)',
+    'Property listing cards with stay details and instant-explore links',
+    'Dedicated property detail pages with photo galleries and reservation summary card',
+  ],
+  screenshotDesktop: '/images/demos/flynest/desktop.webp',
+  screenshotDesktopFull: '/images/demos/flynest/desktop-full.webp',
+  screenshotTablet: '/images/demos/flynest/tablet.webp',
+  screenshotMobile: '/images/demos/flynest/mobile.webp',
+  screenshotMobileFull: '/images/demos/flynest/mobile-full.webp',
+  thumbnail: '/images/demos/flynest/thumbnail.webp',
+  gallery: [
+    {
+      src: '/images/demos/flynest/desktop.webp',
+      caption: 'FlyNest Homepage — Search & Destination Discovery',
+    },
+    {
+      src: '/images/demos/flynest/property-listing.webp',
+      caption: 'Property Listing & Stay Category Filters',
+    },
+    {
+      src: '/images/demos/flynest/property-details.webp',
+      caption: 'Property Detail Showcase & Reservation Summary',
+    },
+  ],
+};
+
 export function getPortfolioBySlug(slug: string): PortfolioProject | undefined {
   return portfolioProjects.find((p) => p.slug === slug);
 }

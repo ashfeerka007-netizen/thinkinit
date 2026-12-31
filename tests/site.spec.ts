@@ -184,4 +184,29 @@ test.describe('ThinkinIT Technologies Website QA', () => {
     await callNextBtn.click();
     await expect(page.getByText('Vikram N. · Beard Grooming')).toBeVisible();
   });
+
+  test('hospitality service and FlyNest demo showcase work across pages', async ({ page }) => {
+    await page.goto('/services/resort-homestay-website-development/');
+    await expect(
+      page.getByRole('heading', { name: 'Beautiful websites. Seamless booking experiences.' })
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Hospitality websites' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Booking and reservation solutions' })
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Custom integration options' })).toBeVisible();
+
+    const demoLink = page.getByRole('link', { name: /Explore Live Demo/i }).first();
+    await expect(demoLink).toHaveAttribute(
+      'href',
+      'https://ashfeerka007-netizen.github.io/flyNest/'
+    );
+    await expect(demoLink).toHaveAttribute('target', '_blank');
+    await expect(demoLink).toHaveAttribute('rel', /noopener/);
+
+    await page.getByRole('button', { name: 'View fullscreen preview of FlyNest' }).click();
+    await expect(page.getByRole('dialog', { name: 'FlyNest fullscreen preview' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog', { name: 'FlyNest fullscreen preview' })).toBeHidden();
+  });
 });
