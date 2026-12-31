@@ -1,60 +1,72 @@
 @import "tailwindcss";
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
-@import "@fontsource/manrope/500.css";
-@import "@fontsource/manrope/600.css";
-@import "@fontsource/manrope/700.css";
-@import "@fontsource/manrope/800.css";
+@import "@fontsource/sora/300.css";
+@import "@fontsource/sora/400.css";
+@import "@fontsource/sora/600.css";
+@import "@fontsource/sora/700.css";
 
 @theme {
   --color-pure-white: #FFFFFF;
-  --color-cloud-white: #F8F9FC;
-  --color-soft-lavender: #F3F1F8;
-  --color-mist-grey: #EEF1F5;
-  --color-silver-mist: #E4E6ED;
-  --color-graphite: #121826;
-  --color-graphite-secondary: #344054;
-  --color-brand-violet: #6254A4;
-  --color-muted-text: #667085;
-  --color-secondary-text: #475467;
-  --color-border-corporate: #E4E6ED;
+  --color-cloud-white: #F9F8FD;
+  --color-soft-lavender: #F4F2FB;
+  --color-mist-grey: #ECE9F7;
+  --color-silver-mist: #E1DCF0;
+  --color-graphite: #0C1638;
+  --color-graphite-secondary: #1E294E;
+  --color-brand-navy: #0C1638;
+  --color-brand-violet: #7C5CFC;
+  --color-brand-gold: #F5B921;
+  --color-brand-mist: #F4F2FB;
+  --color-muted-text: #525B76;
+  --color-secondary-text: #3B445E;
+  --color-border-corporate: #E4E1F0;
   --color-status-success: #027A48;
   --color-status-error: #B42318;
 
   /* Compatibility aliases */
-  --color-navy: #121826;
-  --color-slate-deep: #344054;
-  --color-brand-blue: #121826;
-  --color-brand-blue-hover: #344054;
+  --color-navy: #0C1638;
+  --color-slate-deep: #1E294E;
+  --color-brand-blue: #0C1638;
+  --color-brand-blue-hover: #1E294E;
   --color-surface-white: #FFFFFF;
-  --color-surface-secondary: #F8F9FC;
-  --color-surface-cloud: #F8F9FC;
-  --color-accent-subtle: #F3F1F8;
-  --color-border-slate: #E4E6ED;
-  --color-text-primary: #121826;
-  --color-text-secondary: #667085;
+  --color-surface-secondary: #F4F2FB;
+  --color-surface-cloud: #F9F8FD;
+  --color-accent-subtle: #F4F2FB;
+  --color-border-slate: #E4E1F0;
+  --color-text-primary: #0C1638;
+  --color-text-secondary: #525B76;
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: 'Manrope', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Sora', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Sora', ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 :root {
+  --brand-navy: #0C1638;
+  --brand-violet: #7C5CFC;
+  --brand-gold: #F5B921;
+  --brand-mist: #F4F2FB;
+  --color-background: #FFFFFF;
+  --color-surface: var(--brand-mist);
+  --color-text: var(--brand-navy);
+  --color-accent: var(--brand-violet);
+  --color-primary: var(--brand-navy);
+  --color-primary-text: #FFFFFF;
+  --font-primary: 'Sora', ui-sans-serif, system-ui, sans-serif;
+
   --canvas-white: #FFFFFF;
-  --canvas-cloud: #F8F9FC;
-  --canvas-lavender: #F3F1F8;
-  --canvas-mist: #EEF1F5;
-  --canvas-silver: #E4E6ED;
-  --ink-primary: #121826;
-  --ink-secondary: #667085;
-  --accent-muted: #6254A4;
+  --canvas-cloud: #F9F8FD;
+  --canvas-lavender: #F4F2FB;
+  --canvas-mist: #ECE9F7;
+  --canvas-silver: #E1DCF0;
+  --ink-primary: #0C1638;
+  --ink-secondary: #525B76;
+  --accent-muted: #7C5CFC;
 }
 
 @layer base {
   html {
-    font-family: var(--font-sans);
-    color: var(--ink-primary);
-    background-color: var(--canvas-white);
+    font-family: var(--font-primary);
+    color: var(--color-text);
+    background-color: var(--color-background);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -66,32 +78,31 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
+    font-family: var(--font-primary);
     letter-spacing: -0.02em;
-    color: var(--ink-primary);
+    color: var(--color-text);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-muted);
+    outline: 2px solid var(--brand-violet);
     outline-offset: 2px;
   }
 }
 
 /* Shared Continuous Background Canvas */
 .bg-seamless-canvas {
-  background-color: var(--canvas-white);
+  background-color: var(--color-background);
   background-image:
-    radial-gradient(ellipse 80% 420px at 78% 2%, rgba(243, 241, 248, 0.72), transparent 72%),
-    radial-gradient(ellipse 70% 520px at 18% 42%, rgba(238, 241, 245, 0.65), transparent 75%),
-    radial-gradient(ellipse 75% 480px at 82% 58%, rgba(243, 241, 248, 0.5), transparent 75%),
+    radial-gradient(ellipse at 90% 8%, rgba(124, 92, 252, 0.06), transparent 35%),
+    radial-gradient(ellipse 65% 480px at 15% 45%, rgba(244, 242, 251, 0.75), transparent 75%),
+    radial-gradient(ellipse 70% 440px at 82% 72%, rgba(124, 92, 252, 0.04), transparent 70%),
     linear-gradient(
       180deg,
       #FFFFFF 0%,
-      #F8F9FC 24%,
-      #FFFFFF 48%,
-      #F8F9FC 74%,
-      #EEF1F5 91%,
-      #E4E6ED 100%
+      #F4F2FB 30%,
+      #FFFFFF 55%,
+      #F4F2FB 85%,
+      #FFFFFF 100%
     );
 }
 

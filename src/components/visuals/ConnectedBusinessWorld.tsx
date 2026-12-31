@@ -162,7 +162,7 @@ export const ConnectedBusinessWorld: React.FC = () => {
           viewBox="0 0 760 368"
           className="w-full h-auto block"
           role="img"
-          aria-label="Connected Business World — ThinkinIT Technologies connecting fitness centres, laundries, salons, hospitality, retail, accounting, and delivery businesses"
+          aria-label="Connected Business World — ThinkinIT connecting fitness centres, laundries, salons, hospitality, retail, accounting, and delivery businesses"
         >
           {/* Subtle Concentric Orbit Rings */}
           <motion.circle
@@ -170,7 +170,7 @@ export const ConnectedBusinessWorld: React.FC = () => {
             cy={CENTER_Y}
             r="105"
             fill="none"
-            stroke="#E4E6ED"
+            stroke="#E4E1F0"
             strokeWidth="1"
             strokeDasharray="4 4"
             animate={
@@ -186,7 +186,7 @@ export const ConnectedBusinessWorld: React.FC = () => {
             cy={CENTER_Y}
             r="175"
             fill="none"
-            stroke="#EEF1F5"
+            stroke="#ECE9F7"
             strokeWidth="1"
           />
 
@@ -199,11 +199,11 @@ export const ConnectedBusinessWorld: React.FC = () => {
 
             return (
               <g key={`link-${node.id}`}>
-                <path d={d} fill="none" stroke="#E4E6ED" strokeWidth="1.25" />
+                <path d={d} fill="none" stroke="#E4E1F0" strokeWidth="1.25" />
                 <motion.path
                   d={d}
                   fill="none"
-                  stroke={isElevated ? '#6254A4' : '#344054'}
+                  stroke={isElevated ? '#7C5CFC' : '#0C1638'}
                   strokeWidth={isElevated ? '2' : '1.5'}
                   strokeLinecap="round"
                   initial={{ pathLength: shouldReduceMotion ? 1 : 0.15, opacity: 0.25 }}
@@ -217,6 +217,14 @@ export const ConnectedBusinessWorld: React.FC = () => {
                     ease: 'easeInOut',
                   }}
                 />
+                {isElevated && (
+                  <circle
+                    cx={(node.x + CENTER_X) / 2}
+                    cy={(node.y + CENTER_Y) / 2 + (node.y < CENTER_Y ? 15 : -15)}
+                    r="3.5"
+                    fill="#F5B921"
+                  />
+                )}
               </g>
             );
           })}
@@ -233,19 +241,19 @@ export const ConnectedBusinessWorld: React.FC = () => {
               cx={CENTER_X}
               cy={CENTER_Y}
               r="48"
-              fill={stage === 2 ? '#F3F1F8' : '#F8F9FC'}
-              stroke={stage >= 1 ? '#6254A4' : '#E4E6ED'}
+              fill={stage === 2 ? '#F4F2FB' : '#F9F8FD'}
+              stroke={stage >= 1 ? '#7C5CFC' : '#E4E1F0'}
               strokeWidth="1.5"
             />
-            <circle cx={CENTER_X} cy={CENTER_Y} r="36" fill="#121826" />
+            <circle cx={CENTER_X} cy={CENTER_Y} r="36" fill="#0C1638" />
             <text
               x={CENTER_X}
               y={CENTER_Y - 2}
               textAnchor="middle"
               fill="#FFFFFF"
               fontSize="12"
-              fontWeight="600"
-              fontFamily="Manrope, Inter, sans-serif"
+              fontWeight="700"
+              fontFamily="Sora, sans-serif"
             >
               ThinkinIT
             </text>
@@ -253,11 +261,11 @@ export const ConnectedBusinessWorld: React.FC = () => {
               x={CENTER_X}
               y={CENTER_Y + 13}
               textAnchor="middle"
-              fill="#D0D5DD"
+              fill={stage === 2 ? '#F5B921' : '#D4CEF6'}
               fontSize="7.5"
-              fontWeight="500"
+              fontWeight="600"
               letterSpacing="0.8"
-              fontFamily="Inter, sans-serif"
+              fontFamily="Sora, sans-serif"
             >
               {stage === 0 ? 'UNDERSTAND' : stage === 1 ? 'INTEGRATE' : 'ELEVATE'}
             </text>
@@ -288,7 +296,7 @@ export const ConnectedBusinessWorld: React.FC = () => {
                     height="48"
                     rx="10"
                     fill="#FFFFFF"
-                    stroke={isElevated ? '#6254A4' : isActive ? '#D0D5DD' : '#E4E6ED'}
+                    stroke={isElevated ? '#7C5CFC' : isActive ? '#D1CBEB' : '#E4E1F0'}
                     strokeWidth={isElevated ? '1.3' : '1'}
                   />
                   <rect
@@ -297,18 +305,18 @@ export const ConnectedBusinessWorld: React.FC = () => {
                     width="28"
                     height="28"
                     rx="6"
-                    fill={isElevated ? '#F3F1F8' : '#F8F9FC'}
+                    fill={isElevated ? '#F4F2FB' : '#F9F8FD'}
                   />
                   <g transform={`translate(${node.x - 74}, ${node.y - 12})`}>
-                    <path d={node.svgPath} fill={isElevated ? '#6254A4' : '#344054'} />
+                    <path d={node.svgPath} fill={isElevated ? '#7C5CFC' : '#0C1638'} />
                   </g>
                   <text
                     x={node.x - 40}
                     y={node.y + 3.5}
-                    fill="#121826"
+                    fill="#0C1638"
                     fontSize="10"
                     fontWeight="600"
-                    fontFamily="Inter, sans-serif"
+                    fontFamily="Sora, sans-serif"
                   >
                     {node.label}
                   </text>

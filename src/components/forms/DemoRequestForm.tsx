@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { Calendar, AlertCircle, Loader2, Info } from 'lucide-react';
 
 const PRODUCT_OPTIONS: Record<string, string> = {
@@ -300,7 +300,7 @@ export const DemoRequestForm: React.FC = () => {
             className="mt-1 w-4 h-4 rounded border-border-slate text-brand-blue focus:ring-brand-blue"
           />
           <span className="text-xs sm:text-sm text-text-secondary">
-            I agree to ThinkinIT Technologies processing my demo request in accordance with the{' '}
+            I agree to ThinkinIT processing my demo request in accordance with the{' '}
             <a href="/privacy-policy/" className="text-brand-blue underline hover:text-brand-blue-hover">
               Privacy Policy
             </a>

@@ -35,10 +35,10 @@ const absoluteOgImage = ogImage.startsWith('http')
 const organizationSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: siteConfig.companyName,
-  alternateName: siteConfig.brandName,
+  name: siteConfig.brandName,
+  legalName: siteConfig.companyName,
   url: siteConfig.siteUrl,
-  logo: `${siteConfig.siteUrl}/images/brand/logo.png`,
+  logo: `${siteConfig.siteUrl}/images/brand/logos/horizontal-colour.svg`,
   description: siteConfig.description,
   email: siteConfig.email,
   areaServed: {
@@ -57,7 +57,7 @@ if (siteConfig.socialLinks.length > 0) {
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: siteConfig.companyName,
+  name: siteConfig.brandName,
   url: siteConfig.siteUrl,
 };
 
@@ -107,8 +107,12 @@ if (extraSchema) {
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalUrl} />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<meta name="theme-color" content="#0B1120" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/images/brand/icons/icon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/icons/icon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/images/brand/icons/icon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/images/brand/icons/icon-180.png" />
+<meta name="theme-color" content="#0C1638" />
 
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 
@@ -118,7 +122,7 @@ if (extraSchema) {
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content={siteConfig.companyName} />
+<meta property="og:site_name" content={siteConfig.brandName} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />

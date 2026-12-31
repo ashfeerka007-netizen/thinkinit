@@ -1,4 +1,4 @@
-import type { Product } from '@/types';
+﻿import type { Product } from '@/types';
 
 export const products: Product[] = [
   {
@@ -132,7 +132,7 @@ export const products: Product[] = [
       },
     ],
     seo: {
-      title: 'Gym Management Software | ThinkinIT Technologies',
+      title: 'Gym Management Software | ThinkinIT',
       description:
         'Gym management software in Kerala for fitness centres, boxing clubs, and studios. Manage member registrations, subscriptions, attendance, payments, and renewals.',
       keywords: [
@@ -142,7 +142,7 @@ export const products: Product[] = [
       ],
     },
     whatsappMessage:
-      'Hello ThinkinIT Technologies, I would like to know more about your Gym Management Software and request a demo.',
+      'Hello ThinkinIT, I would like to know more about your Gym Management Software and request a demo.',
   },
   {
     slug: 'laundry-management-software',
@@ -268,7 +268,7 @@ export const products: Product[] = [
       },
     ],
     seo: {
-      title: 'Laundry Management Software | ThinkinIT Technologies',
+      title: 'Laundry Management Software | ThinkinIT',
       description:
         'Laundry management and billing software in India for dry cleaners and commercial laundries. Track garments, orders, billing, and deliveries.',
       keywords: [
@@ -278,7 +278,7 @@ export const products: Product[] = [
       ],
     },
     whatsappMessage:
-      'Hello ThinkinIT Technologies, I would like to know more about your Laundry Management Application and request a demo.',
+      'Hello ThinkinIT, I would like to know more about your Laundry Management Application and request a demo.',
   },
   {
     slug: 'salon-queue-management-software',
@@ -415,7 +415,7 @@ export const products: Product[] = [
       ],
     },
     whatsappMessage:
-      'Hello ThinkinIT Technologies, I would like to know more about your Salon & Barber Queue Management Software and request a demo.',
+      'Hello ThinkinIT, I would like to know more about your Salon & Barber Queue Management Software and request a demo.',
   },
 ];
 

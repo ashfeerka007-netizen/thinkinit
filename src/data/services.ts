@@ -1,4 +1,4 @@
-import type { Service } from '@/types';
+﻿import type { Service } from '@/types';
 
 export const services: Service[] = [
   {
@@ -59,7 +59,7 @@ export const services: Service[] = [
       },
     ],
     seo: {
-      title: 'Resort & Hotel Booking Website Development | ThinkinIT Technologies',
+      title: 'Resort & Hotel Booking Website Development | ThinkinIT',
       description:
         'Custom resort, hotel and homestay website development with accommodation showcases, booking workflows and tailored hospitality technology solutions.',
       keywords: [
@@ -72,7 +72,7 @@ export const services: Service[] = [
       ],
     },
     whatsappMessage:
-      'Hello ThinkinIT Technologies, I would like to discuss a Resort & Hotel Booking Website project.',
+      'Hello ThinkinIT, I would like to discuss a Resort & Hotel Booking Website project.',
   },
   {
     slug: 'custom-website-development',
@@ -131,7 +131,7 @@ export const services: Service[] = [
       },
     ],
     seo: {
-      title: 'Custom Website Development | ThinkinIT Technologies',
+      title: 'Custom Website Development | ThinkinIT',
       description:
         'Custom corporate, institutional, and small business website development in Kerala. Fast, SEO-friendly, responsive websites built by ThinkinIT.',
       keywords: [
@@ -141,7 +141,7 @@ export const services: Service[] = [
       ],
     },
     whatsappMessage:
-      'Hello ThinkinIT Technologies, I would like to discuss a Custom Website Development project.',
+      'Hello ThinkinIT, I would like to discuss a Custom Website Development project.',
   },
   {
     slug: 'accounting-software-development',
@@ -201,7 +201,7 @@ export const services: Service[] = [
       },
     ],
     seo: {
-      title: 'Custom Accounting Software Development | ThinkinIT Technologies',
+      title: 'Custom Accounting Software Development | ThinkinIT',
       description:
         'Custom accounting software development in Kerala for small businesses and enterprises. Tailored ledgers, invoicing, GST workflows, and financial reporting.',
       keywords: [
@@ -210,7 +210,7 @@ export const services: Service[] = [
       ],
     },
     whatsappMessage:
-      'Hello ThinkinIT Technologies, I would like to discuss Custom Accounting Software Development.',
+      'Hello ThinkinIT, I would like to discuss Custom Accounting Software Development.',
   },
   {
     slug: 'business-management-software',
@@ -267,7 +267,7 @@ export const services: Service[] = [
       },
     ],
     seo: {
-      title: 'Business Management Software Development | ThinkinIT Technologies',
+      title: 'Business Management Software Development | ThinkinIT',
       description:
         'Custom business management and ERP software development for SMEs. Unify inventory, sales, purchases, billing, and operational reporting.',
       keywords: [
@@ -276,7 +276,7 @@ export const services: Service[] = [
       ],
     },
     whatsappMessage:
-      'Hello ThinkinIT Technologies, I would like to discuss Business Management Software for our organisation.',
+      'Hello ThinkinIT, I would like to discuss Business Management Software for our organisation.',
   },
   {
     slug: 'delivery-management-software',
@@ -333,7 +333,7 @@ export const services: Service[] = [
       },
     ],
     seo: {
-      title: 'Delivery Management Software Development | ThinkinIT Technologies',
+      title: 'Delivery Management Software Development | ThinkinIT',
       description:
         'Custom delivery management software and delivery partner application development. Dispatch dashboards, order tracking, and settlement systems.',
       keywords: [
@@ -342,7 +342,7 @@ export const services: Service[] = [
       ],
     },
     whatsappMessage:
-      'Hello ThinkinIT Technologies, I would like to discuss Delivery Management Software Development.',
+      'Hello ThinkinIT, I would like to discuss Delivery Management Software Development.',
   },
   {
     slug: 'custom-software-development',
@@ -398,7 +398,7 @@ export const services: Service[] = [
       },
     ],
     seo: {
-      title: 'Custom Software Development | ThinkinIT Technologies',
+      title: 'Custom Software Development | ThinkinIT',
       description:
         'Custom software development company in Wayanad, Kerala. Web applications, internal admin systems, workflow automation, and software modernisation.',
       keywords: [
@@ -408,7 +408,7 @@ export const services: Service[] = [
       ],
     },
     whatsappMessage:
-      'Hello ThinkinIT Technologies, I would like to discuss a Custom Software Development project.',
+      'Hello ThinkinIT, I would like to discuss a Custom Software Development project.',
   },
 ];
 

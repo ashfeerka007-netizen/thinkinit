@@ -1,4 +1,4 @@
-import type { PortfolioProject } from '@/types';
+﻿import type { PortfolioProject } from '@/types';
 
 export const portfolioProjects: PortfolioProject[] = [
   {
@@ -39,9 +39,9 @@ export const portfolioProjects: PortfolioProject[] = [
       },
     ],
     seo: {
-      title: 'Fortune Nest Resort Case Study | ThinkinIT Technologies',
+      title: 'Fortune Nest Resort Case Study | ThinkinIT',
       description:
-        'Hospitality website development case study for Fortune Nest Resort in Wayanad, Kerala by ThinkinIT Technologies.',
+        'Hospitality website development case study for Fortune Nest Resort in Wayanad, Kerala by ThinkinIT.',
     },
   },
   {
@@ -84,7 +84,7 @@ export const portfolioProjects: PortfolioProject[] = [
     seo: {
       title: 'Wayanad District Police Co-operative Society Case Study | ThinkinIT',
       description:
-        'Institutional website development case study for Wayanad District Police Co-operative Society (WDPCS) by ThinkinIT Technologies.',
+        'Institutional website development case study for Wayanad District Police Co-operative Society (WDPCS) by ThinkinIT.',
     },
   },
 ];

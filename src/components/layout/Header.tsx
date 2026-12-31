@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, X, ArrowUpRight } from 'lucide-react';
 import { mainNavigation } from '@/data/navigation';
 import { IconMap } from '@/components/common/IconMap';
+import { BrandLogo } from '@/components/common/BrandLogo';
 
 interface HeaderProps {
   currentPath: string;
@@ -78,18 +79,16 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
         <div className="flex items-center justify-between h-[72px] lg:h-[78px]">
-          {/* Prominent Existing ThinkinIT Logo */}
+          {/* Official ThinkinIT Horizontal Logo */}
           <a
             href="/"
             className="flex items-center shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-brand-violet"
-            aria-label="ThinkinIT Technologies Home"
+            aria-label="ThinkinIT — Home"
           >
-            <img
-              src="/images/brand/logo.png"
-              alt="ThinkinIT Technologies"
-              width="210"
-              height="68"
-              className="h-12 sm:h-13 lg:h-14 w-auto object-contain"
+            <BrandLogo
+              variant="horizontal-colour"
+              alt="ThinkinIT"
+              className="w-[160px] sm:w-[190px] lg:w-[225px] h-auto"
             />
           </a>
 
@@ -225,12 +224,10 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
 
           <div className="fixed inset-y-0 right-0 w-full max-w-sm bg-white shadow-xl flex flex-col overflow-hidden border-l border-border-corporate">
             <div className="flex items-center justify-between px-5 h-[72px] border-b border-border-corporate shrink-0">
-              <img
-                src="/images/brand/logo.png"
-                alt="ThinkinIT Technologies"
-                width="160"
-                height="52"
-                className="h-11 w-auto object-contain"
+              <BrandLogo
+                variant="horizontal-colour"
+                alt="ThinkinIT"
+                className="w-[155px] h-auto"
               />
               <button
                 type="button"
