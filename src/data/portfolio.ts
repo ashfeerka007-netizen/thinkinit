@@ -22,6 +22,22 @@ export const portfolioProjects: PortfolioProject[] = [
       'Visual presentation of guest experience and surroundings',
       'Direct visitor contact and enquiry pathways',
     ],
+    screenshotDesktop: '/images/portfolio/fortune-nest/desktop.webp',
+    screenshotDesktopFull: '/images/portfolio/fortune-nest/desktop-full.webp',
+    screenshotTablet: '/images/portfolio/fortune-nest/tablet.webp',
+    screenshotMobile: '/images/portfolio/fortune-nest/mobile.webp',
+    screenshotMobileFull: '/images/portfolio/fortune-nest/mobile-full.webp',
+    thumbnail: '/images/portfolio/fortune-nest/thumbnail.webp',
+    gallery: [
+      {
+        src: '/images/portfolio/fortune-nest/gallery-01.webp',
+        caption: 'About Fortune Nest Resort',
+      },
+      {
+        src: '/images/portfolio/fortune-nest/gallery-02.webp',
+        caption: 'Accommodation & Stay Showcase',
+      },
+    ],
     seo: {
       title: 'Fortune Nest Resort Case Study | ThinkinIT Technologies',
       description:
@@ -48,6 +64,22 @@ export const portfolioProjects: PortfolioProject[] = [
       'Structured presentation of organisational information and services',
       'Clear navigation for members and visitors',
       'Accessible contact and institutional details',
+    ],
+    screenshotDesktop: '/images/portfolio/wdpcs/desktop.webp',
+    screenshotDesktopFull: '/images/portfolio/wdpcs/desktop-full.webp',
+    screenshotTablet: '/images/portfolio/wdpcs/tablet.webp',
+    screenshotMobile: '/images/portfolio/wdpcs/mobile.webp',
+    screenshotMobileFull: '/images/portfolio/wdpcs/mobile-full.webp',
+    thumbnail: '/images/portfolio/wdpcs/thumbnail.webp',
+    gallery: [
+      {
+        src: '/images/portfolio/wdpcs/gallery-01.webp',
+        caption: 'WDPCS Institutional Homepage',
+      },
+      {
+        src: '/images/portfolio/wdpcs/gallery-02.webp',
+        caption: 'About the Co-operative Society',
+      },
     ],
     seo: {
       title: 'Wayanad District Police Co-operative Society Case Study | ThinkinIT',

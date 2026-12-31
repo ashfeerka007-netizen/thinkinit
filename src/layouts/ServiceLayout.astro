@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
 import ProcessTimeline from '@/components/common/ProcessTimeline.astro';
 import ServiceVisual from '@/components/visuals/ServiceVisual.astro';
-import PortfolioMockup from '@/components/portfolio/PortfolioMockup.astro';
+import { ProjectDevicePreview } from '@/components/portfolio/ProjectDevicePreview';
 import CtaSection from '@/components/common/CtaSection.astro';
 import { FaqAccordion } from '@/components/common/FaqAccordion';
 import { IconMap } from '@/components/common/IconMap';
@@ -183,15 +183,16 @@ const serviceSchema = {
         <h2 class="text-section-title text-text-primary mb-10">Relevant Completed Work</h2>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {relatedProjects.map((project) => (
-            <article class="rounded-2xl border border-border-slate bg-white p-6">
-              <PortfolioMockup
+            <article class="rounded-xl border border-border-corporate bg-white p-6">
+              <ProjectDevicePreview
+                client:visible
                 title={project.title}
                 liveUrl={project.liveUrl}
-                category={project.service}
-                screenshotDesktop={project.screenshotDesktop}
-                screenshotMobile={project.screenshotMobile}
+                screenshotDesktop={project.screenshotDesktop ?? ''}
+                screenshotDesktopFull={project.screenshotDesktopFull}
+                screenshotMobile={project.screenshotMobile ?? ''}
               />
-              <h3 class="text-xl font-bold text-text-primary mt-5">{project.title}</h3>
+              <h3 class="text-xl font-semibold text-graphite mt-5">{project.title}</h3>
               <p class="text-sm text-text-secondary mt-2">{project.shortDescription}</p>
               <div class="mt-4 flex flex-wrap gap-3">
                 <a

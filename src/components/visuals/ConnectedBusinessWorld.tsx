@@ -141,11 +141,10 @@ export const ConnectedBusinessWorld: React.FC = () => {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setStage(s.id)}
-                className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors duration-200 cursor-pointer ${
-                  active
-                    ? 'bg-graphite text-white'
-                    : 'bg-white/85 text-secondary-text border border-border-corporate hover:text-graphite'
-                }`}
+                className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors duration-200 cursor-pointer ${active
+                  ? 'bg-graphite text-white'
+                  : 'bg-white/85 text-secondary-text border border-border-corporate hover:text-graphite'
+                  }`}
               >
                 {s.tag}
               </button>
@@ -193,9 +192,8 @@ export const ConnectedBusinessWorld: React.FC = () => {
 
           {/* Connection Paths from Each Business Node to ThinkinIT Core */}
           {BUSINESS_NODES.map((node, index) => {
-            const d = `M ${node.x} ${node.y} Q ${(node.x + CENTER_X) / 2} ${
-              node.y < CENTER_Y ? node.y + 30 : node.y - 30
-            } ${CENTER_X} ${CENTER_Y}`;
+            const d = `M ${node.x} ${node.y} Q ${(node.x + CENTER_X) / 2} ${node.y < CENTER_Y ? node.y + 30 : node.y - 30
+              } ${CENTER_X} ${CENTER_Y}`;
             const isConnected = stage >= 1;
             const isElevated = stage === 2;
 

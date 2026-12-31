@@ -13,7 +13,5 @@ The following visual assets should be captured or provided by the business and p
 - `public/images/products/salon-queue.webp` — Actual Salon & Barber Queue Management screenshot
 
 ## 3. Portfolio Website Screenshots
-- `public/images/portfolio/fortune-nest-desktop.webp` (`1440x900`) — Fortune Nest Resort desktop screenshot
-- `public/images/portfolio/fortune-nest-mobile.webp` (`390x844`) — Fortune Nest Resort mobile screenshot
-- `public/images/portfolio/wdpcs-desktop.webp` (`1440x900`) — WDPCS desktop screenshot
-- `public/images/portfolio/wdpcs-mobile.webp` (`390x844`) — WDPCS mobile screenshot
+- `public/images/portfolio/fortune-nest/` — Captured (`desktop.webp`, `desktop-full.webp`, `tablet.webp`, `mobile.webp`, `mobile-full.webp`, `thumbnail.webp`, `gallery-01.webp`, `gallery-02.webp`)
+- `public/images/portfolio/wdpcs/` — Captured (`desktop.webp`, `desktop-full.webp`, `tablet.webp`, `mobile.webp`, `mobile-full.webp`, `thumbnail.webp`, `gallery-01.webp`, `gallery-02.webp`)
