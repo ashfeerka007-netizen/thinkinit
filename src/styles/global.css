@@ -23,6 +23,10 @@
   --color-status-error: #B42318;
 
   /* Compatibility aliases */
+  --color-navy: #121826;
+  --color-slate-deep: #344054;
+  --color-brand-blue: #121826;
+  --color-brand-blue-hover: #344054;
   --color-surface-white: #FFFFFF;
   --color-surface-secondary: #F8F9FC;
   --color-surface-cloud: #F8F9FC;
