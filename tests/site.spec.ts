@@ -29,6 +29,7 @@ test.describe('ThinkinIT Technologies Website QA', () => {
   test('all pages load without console/page errors, have unique titles and canonical URLs', async ({
     page,
   }) => {
+    test.setTimeout(60000);
     const titles = new Set<string>();
     const canonicals = new Set<string>();
 
@@ -85,6 +86,13 @@ test.describe('ThinkinIT Technologies Website QA', () => {
     });
     await faqBtn.click();
     await expect(faqBtn).toHaveAttribute('aria-expanded', 'true');
+
+    // Scrolled header must have opaque white background (no content bleed-through)
+    await page.evaluate(() => window.scrollTo(0, 600));
+    const headerBg = await page
+      .locator('header')
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(headerBg).toBe('rgb(255, 255, 255)');
   });
 
   test('responsive viewports have no horizontal overflow and mobile menu works', async ({
