@@ -1,0 +1,153 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import ProductVisual from '@/components/visuals/ProductVisual.astro';
+import CtaSection from '@/components/common/CtaSection.astro';
+import { IconMap } from '@/components/common/IconMap';
+import { products } from '@/data/products';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Products', url: '/products/' },
+];
+---
+
+<BaseLayout
+  title="Business Software Products | ThinkinIT Technologies"
+  description="Discover industry-focused applications built by ThinkinIT Technologies—Gym Management, Laundry Management, and Salon Queue Management software."
+  canonicalPath="/products/"
+  breadcrumbs={breadcrumbs}
+>
+  {/* Hero */}
+  <section class="py-10 lg:py-16">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <Breadcrumbs items={breadcrumbs} dark={false} />
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-violet mb-2.5">
+          OUR PRODUCTS
+        </p>
+        <h1 class="text-page-title text-graphite">Software Designed for the Way You Work.</h1>
+        <p class="mt-4 text-base sm:text-lg text-secondary-text leading-relaxed">
+          Discover industry-focused applications built to simplify everyday business operations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* Product List */}
+  <section class="py-10 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      {products.map((product, index) => {
+        const mockupVariant =
+          product.id === 'gym-management'
+            ? 'gym'
+            : product.id === 'laundry-management'
+              ? 'laundry'
+              : 'salon';
+        const availableFeatures = product.features.filter((f) => f.status === 'Available').slice(0, 6);
+
+        return (
+          <article class="rounded-3xl border border-border-slate bg-surface-cloud p-6 sm:p-8 lg:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div class={`lg:col-span-7 space-y-5 ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
+                    <IconMap name={product.iconName} className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-blue">
+                      {product.tagline}
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-text-primary">
+                      {product.name}
+                    </h2>
+                  </div>
+                </div>
+
+                <p class="text-base text-text-secondary leading-relaxed">{product.overview}</p>
+
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-text-secondary mb-2">
+                    Target Businesses
+                  </h3>
+                  <div class="flex flex-wrap gap-2">
+                    {product.targetCustomers.map((target) => (
+                      <span class="px-3 py-1 rounded-full bg-white border border-border-slate text-xs font-medium text-text-primary">
+                        {target}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-text-secondary mb-2.5">
+                    Core Feature Highlights
+                  </h3>
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {availableFeatures.map((feat) => (
+                      <li class="flex items-start gap-2 text-sm text-text-primary">
+                        <CheckCircle2
+                          className="w-4 h-4 text-status-success shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
+                        <span>{feat.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <a
+                    href={`/products/${product.slug}/`}
+                    class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white text-sm font-semibold transition-colors"
+                  >
+                    <span>View Product Details</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={`/request-demo/?product=${product.id}`}
+                    class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-xl border border-border-slate bg-white hover:bg-slate-50 text-text-primary text-sm font-semibold transition-colors"
+                  >
+                    Request a Demo
+                  </a>
+                </div>
+              </div>
+
+              <div class={`lg:col-span-5 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
+                <ProductVisual variant={mockupVariant} />
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  {/* Custom Solution Callout */}
+  <section class="py-12 lg:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-section-title text-text-primary">Need Something More Specific?</h2>
+      <p class="mt-4 text-base sm:text-lg text-text-secondary leading-relaxed">
+        We can develop a customised software solution tailored to your business workflows, billing rules, and operational requirements.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a
+          href="/services/custom-software-development/"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-xl bg-navy hover:bg-slate-deep text-white text-sm font-semibold transition-colors"
+        >
+          <span>Explore Custom Software</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </a>
+        <a
+          href="/get-a-quote/"
+          class="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-xl border border-border-slate bg-white hover:bg-slate-50 text-text-primary text-sm font-semibold transition-colors"
+        >
+          Get a Quote
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</BaseLayout>

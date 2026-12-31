@@ -1,0 +1,157 @@
+---
+interface Props {
+  variant:
+    | 'resort-homestay-websites'
+    | 'custom-websites'
+    | 'accounting-software'
+    | 'business-management'
+    | 'delivery-management'
+    | 'custom-software';
+}
+
+const { variant } = Astro.props;
+---
+
+{variant === 'resort-homestay-websites' && (
+  <div
+    class="rounded-lg border border-border-corporate bg-white overflow-hidden"
+    role="img"
+    aria-label="Hospitality Website Concept Preview"
+  >
+    <div class="flex items-center justify-between px-3 py-1.5 bg-surface-secondary border-b border-border-corporate">
+      <span class="text-[10px] font-medium text-secondary-text">Hospitality Showcase</span>
+      <span class="text-[9px] text-muted-text">Responsive</span>
+    </div>
+    <div class="p-3 space-y-2">
+      <div class="h-14 rounded-md bg-graphite p-2.5 flex flex-col justify-end text-white">
+        <div class="text-[9px] uppercase tracking-wider text-slate-300">Property &amp; Rooms</div>
+        <div class="text-xs font-semibold">Direct Guest Enquiries</div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-[10px]">
+        <div class="px-2 py-1.5 rounded bg-surface-secondary border border-border-corporate font-medium text-graphite">
+          Gallery &amp; Map
+        </div>
+        <div class="px-2 py-1.5 rounded bg-graphite text-white font-medium text-center">
+          Enquiry Form
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+
+{variant === 'custom-websites' && (
+  <div
+    class="rounded-lg border border-border-corporate bg-white p-3 space-y-2"
+    role="img"
+    aria-label="Custom Website Architecture Preview"
+  >
+    <div class="flex items-center justify-between text-[10px] text-muted-text">
+      <span class="font-semibold text-graphite">Corporate Web Layout</span>
+      <span>SEO-Ready</span>
+    </div>
+    <div class="p-2.5 rounded-md bg-surface-secondary border border-border-corporate space-y-1.5">
+      <div class="w-10 h-1 rounded bg-brand-violet"></div>
+      <div class="w-3/4 h-2 rounded bg-graphite/80"></div>
+      <div class="w-1/2 h-1.5 rounded bg-slate-300"></div>
+    </div>
+    <div class="grid grid-cols-3 gap-1.5">
+      <div class="h-6 rounded bg-surface-secondary border border-border-corporate"></div>
+      <div class="h-6 rounded bg-surface-secondary border border-border-corporate"></div>
+      <div class="h-6 rounded bg-accent-subtle border border-border-corporate"></div>
+    </div>
+  </div>
+)}
+
+{variant === 'accounting-software' && (
+  <div
+    class="rounded-lg border border-border-corporate bg-white p-3 space-y-2"
+    role="img"
+    aria-label="Accounting Ledger Interface Preview"
+  >
+    <div class="flex items-center justify-between text-[10px]">
+      <span class="font-semibold text-graphite">General Ledger &amp; Registers</span>
+      <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-status-success font-semibold">Balanced</span>
+    </div>
+    <div class="space-y-1.5 text-[10px]">
+      <div class="flex justify-between px-2.5 py-1.5 rounded bg-surface-secondary">
+        <span class="text-secondary-text">Sales &amp; Purchase Register</span>
+        <span class="font-semibold text-graphite">Double-Entry</span>
+      </div>
+      <div class="flex justify-between px-2.5 py-1.5 rounded bg-surface-secondary">
+        <span class="text-secondary-text">P&amp;L and Balance Sheet</span>
+        <span class="font-semibold text-brand-violet">Audit Trail</span>
+      </div>
+    </div>
+  </div>
+)}
+
+{variant === 'business-management' && (
+  <div
+    class="rounded-lg border border-border-corporate bg-white p-3 space-y-2"
+    role="img"
+    aria-label="Business Operations Dashboard Preview"
+  >
+    <div class="flex items-center justify-between text-[10px]">
+      <span class="font-semibold text-graphite">Inventory &amp; Operations</span>
+      <span class="text-brand-violet font-semibold">ERP Modules</span>
+    </div>
+    <div class="grid grid-cols-3 gap-1.5 text-center text-[10px]">
+      <div class="p-2 rounded bg-surface-secondary border border-border-corporate">
+        <div class="font-semibold text-graphite">Stock</div>
+        <div class="text-muted-text">Movement</div>
+      </div>
+      <div class="p-2 rounded bg-surface-secondary border border-border-corporate">
+        <div class="font-semibold text-graphite">Sales</div>
+        <div class="text-muted-text">Billing</div>
+      </div>
+      <div class="p-2 rounded bg-surface-secondary border border-border-corporate">
+        <div class="font-semibold text-graphite">Staff</div>
+        <div class="text-muted-text">Workflows</div>
+      </div>
+    </div>
+  </div>
+)}
+
+{variant === 'delivery-management' && (
+  <div
+    class="rounded-lg border border-border-corporate bg-white p-3 space-y-2"
+    role="img"
+    aria-label="Delivery Dispatch and Partner Workflow Preview"
+  >
+    <div class="flex items-center justify-between text-[10px]">
+      <span class="font-semibold text-graphite">Dispatch &amp; Rider Tracking</span>
+      <span class="px-1.5 py-0.5 rounded bg-accent-subtle text-brand-violet font-semibold">Configurable</span>
+    </div>
+    <div class="flex items-center gap-1.5 text-[10px]">
+      <span class="px-2 py-1 rounded bg-graphite text-white font-medium">Merchant</span>
+      <span class="flex-1 h-px bg-border-corporate"></span>
+      <span class="px-2 py-1 rounded bg-brand-violet text-white font-medium">Partner</span>
+      <span class="flex-1 h-px bg-border-corporate"></span>
+      <span class="px-2 py-1 rounded bg-status-success text-white font-medium">Delivered</span>
+    </div>
+  </div>
+)}
+
+{variant === 'custom-software' && (
+  <div
+    class="rounded-lg border border-border-corporate bg-white p-3 space-y-2"
+    role="img"
+    aria-label="Custom Software Architecture Preview"
+  >
+    <div class="flex items-center justify-between text-[10px]">
+      <span class="font-semibold text-graphite">Tailored Web Architecture</span>
+      <span class="text-brand-violet font-medium">APIs &amp; Data</span>
+    </div>
+    <div class="grid grid-cols-3 gap-1.5 text-[10px] text-center">
+      <div class="p-2 rounded bg-surface-secondary border border-border-corporate text-graphite">
+        UI Layer
+      </div>
+      <div class="p-2 rounded bg-accent-subtle border border-border-corporate text-brand-violet font-semibold">
+        Logic
+      </div>
+      <div class="p-2 rounded bg-surface-secondary border border-border-corporate text-graphite">
+        Database
+      </div>
+    </div>
+  </div>
+)}

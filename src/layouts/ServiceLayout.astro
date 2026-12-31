@@ -1,0 +1,238 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import ProcessTimeline from '@/components/common/ProcessTimeline.astro';
+import ServiceVisual from '@/components/visuals/ServiceVisual.astro';
+import PortfolioMockup from '@/components/portfolio/PortfolioMockup.astro';
+import CtaSection from '@/components/common/CtaSection.astro';
+import { FaqAccordion } from '@/components/common/FaqAccordion';
+import { IconMap } from '@/components/common/IconMap';
+import { portfolioProjects } from '@/data/portfolio';
+import { siteConfig } from '@/config/site';
+import type { Service } from '@/types';
+import { ArrowRight, CheckCircle2, AlertCircle, ExternalLink } from 'lucide-react';
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Services', url: '/services/' },
+  { name: service.shortName, url: `/services/${service.slug}/` },
+];
+
+const relatedProjects = portfolioProjects.filter((p) =>
+  service.relatedPortfolioSlugs.includes(p.slug)
+);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.name,
+  description: service.description,
+  provider: {
+    '@type': 'Organization',
+    name: siteConfig.companyName,
+    url: siteConfig.siteUrl,
+  },
+  areaServed: {
+    '@type': 'Place',
+    name: 'Wayanad, Kerala, India',
+  },
+};
+---
+
+<BaseLayout
+  title={service.seo.title}
+  description={service.seo.description}
+  canonicalPath={`/services/${service.slug}/`}
+  breadcrumbs={breadcrumbs}
+  extraSchema={serviceSchema}
+  whatsappMessage={service.whatsappMessage}
+>
+  {/* Service Hero */}
+  <section class="py-10 lg:py-16">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <Breadcrumbs items={breadcrumbs} dark={false} />
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-violet">
+            <IconMap name={service.iconName} className="w-4 h-4" />
+            <span>{service.name}</span>
+          </div>
+          <h1 class="text-page-title text-graphite">{service.heroHeading}</h1>
+          <p class="text-base sm:text-lg text-secondary-text leading-relaxed max-w-2xl">{service.description}</p>
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <a
+              href={`/get-a-quote/?service=${service.id}`}
+              class="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-lg bg-graphite hover:bg-graphite-secondary text-white text-sm sm:text-base font-medium transition-colors"
+            >
+              <span>Get a Quote</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a
+              href="/contact/"
+              class="inline-flex items-center justify-center min-h-[46px] px-6 py-2.5 rounded-lg border border-[#D0D5DD] hover:border-graphite-secondary bg-white text-graphite text-sm sm:text-base font-medium transition-colors"
+            >
+              Discuss Requirements
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <ServiceVisual
+            variant={
+              service.id as
+                | 'resort-homestay-websites'
+                | 'custom-websites'
+                | 'accounting-software'
+                | 'business-management'
+                | 'delivery-management'
+                | 'custom-software'
+            }
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Problems Addressed & Target Customers */}
+  <section class="py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <div class="rounded-2xl border border-border-slate bg-surface-cloud p-6 sm:p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-text-primary">Challenges We Address</h2>
+        <ul class="space-y-3">
+          {service.problemsAddressed.map((problem) => (
+            <li class="flex items-start gap-3 text-sm sm:text-base text-text-secondary">
+              <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{problem}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-border-slate bg-surface-cloud p-6 sm:p-8 space-y-5">
+        <div>
+          <h2 class="text-2xl font-bold text-text-primary mb-3">Typical Deliverables</h2>
+          <ul class="space-y-2.5">
+            {service.deliverables.map((del) => (
+              <li class="flex items-start gap-2.5 text-sm sm:text-base text-text-primary">
+                <CheckCircle2
+                  className="w-5 h-5 text-status-success shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <span>{del}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-border-slate">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-text-secondary mb-2.5">
+            Ideal For
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            {service.targetCustomers.map((target) => (
+              <span class="px-3 py-1.5 rounded-lg bg-white border border-border-slate text-xs font-semibold text-text-primary">
+                {target}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Development Capabilities */}
+  <section class="py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-brand-blue mb-2">
+          DEVELOPMENT CAPABILITIES
+        </p>
+        <h2 class="text-section-title text-text-primary">What We Can Build for You</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {service.capabilities.map((cap) => (
+          <div class="flex items-center gap-3 p-4 rounded-xl bg-white border border-border-slate">
+            <CheckCircle2 className="w-5 h-5 text-brand-blue shrink-0" aria-hidden="true" />
+            <span class="text-sm sm:text-base font-medium text-text-primary">{cap}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Development Process */}
+  <section class="py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-section-title text-text-primary text-center mb-12">
+        How We Deliver Your Project
+      </h2>
+      <ProcessTimeline />
+    </div>
+  </section>
+
+  {/* Related Portfolio Projects (only if relevant) */}
+  {relatedProjects.length > 0 && (
+    <section class="py-12 lg:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-section-title text-text-primary mb-10">Relevant Completed Work</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {relatedProjects.map((project) => (
+            <article class="rounded-2xl border border-border-slate bg-white p-6">
+              <PortfolioMockup
+                title={project.title}
+                liveUrl={project.liveUrl}
+                category={project.service}
+                screenshotDesktop={project.screenshotDesktop}
+                screenshotMobile={project.screenshotMobile}
+              />
+              <h3 class="text-xl font-bold text-text-primary mt-5">{project.title}</h3>
+              <p class="text-sm text-text-secondary mt-2">{project.shortDescription}</p>
+              <div class="mt-4 flex flex-wrap gap-3">
+                <a
+                  href={`/portfolio/${project.slug}/`}
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue hover:underline"
+                >
+                  <span>View Case Study</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-text-secondary hover:text-text-primary"
+                >
+                  <span>Live Website</span>
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {/* FAQs */}
+  <section class="py-12 lg:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-section-title text-text-primary text-center mb-10">Common Questions</h2>
+      <FaqAccordion client:idle items={service.faqs} idPrefix={service.id} />
+    </div>
+  </section>
+
+  <CtaSection
+    heading="Ready to Discuss Your Project?"
+    description="Share your requirements and timeline so we can prepare a tailored proposal."
+    primaryLabel="Get a Quote"
+    primaryHref={`/get-a-quote/?service=${service.id}`}
+    secondaryLabel="Contact Us"
+    secondaryHref="/contact/"
+    whatsappMessage={service.whatsappMessage}
+  />
+</BaseLayout>

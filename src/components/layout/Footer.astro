@@ -1,0 +1,193 @@
+---
+import { siteConfig, buildWhatsAppUrl } from '@/config/site';
+import { Mail, MapPin, Phone, MessageSquare } from 'lucide-react';
+
+const currentYear = new Date().getFullYear();
+const whatsappUrl = buildWhatsAppUrl();
+---
+
+<footer class="text-secondary-text">
+  <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-10">
+      {/* Column 1: Company */}
+      <div class="sm:col-span-2 lg:col-span-1 space-y-4">
+        <a href="/" class="inline-block" aria-label="ThinkinIT Technologies Home">
+          <img
+            src="/images/brand/logo.png"
+            alt="ThinkinIT Technologies"
+            width="175"
+            height="56"
+            class="h-11 w-auto object-contain"
+            loading="lazy"
+          />
+        </a>
+        <p class="text-sm text-muted-text leading-relaxed">
+          Practical, intelligent, and scalable software products and custom digital solutions built around real business workflows.
+        </p>
+        <p class="text-xs font-semibold tracking-wider uppercase text-brand-violet">
+          {siteConfig.tagline}
+        </p>
+      </div>
+
+      {/* Column 2: Products */}
+      <div class="space-y-3.5">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-graphite">Products</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a href="/products/gym-management-software/" class="text-muted-text hover:text-graphite transition-colors">
+              Gym Management
+            </a>
+          </li>
+          <li>
+            <a href="/products/laundry-management-software/" class="text-muted-text hover:text-graphite transition-colors">
+              Laundry Management
+            </a>
+          </li>
+          <li>
+            <a href="/products/salon-queue-management-software/" class="text-muted-text hover:text-graphite transition-colors">
+              Salon Queue Management
+            </a>
+          </li>
+          <li>
+            <a href="/products/" class="text-brand-violet hover:underline transition-colors text-xs font-medium">
+              All Products ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      {/* Column 3: Services */}
+      <div class="space-y-3.5">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-graphite">Services</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a href="/services/custom-website-development/" class="text-muted-text hover:text-graphite transition-colors">
+              Website Development
+            </a>
+          </li>
+          <li>
+            <a href="/services/resort-homestay-website-development/" class="text-muted-text hover:text-graphite transition-colors">
+              Resort &amp; Homestay Websites
+            </a>
+          </li>
+          <li>
+            <a href="/services/accounting-software-development/" class="text-muted-text hover:text-graphite transition-colors">
+              Accounting Software
+            </a>
+          </li>
+          <li>
+            <a href="/services/business-management-software/" class="text-muted-text hover:text-graphite transition-colors">
+              Business Management
+            </a>
+          </li>
+          <li>
+            <a href="/services/delivery-management-software/" class="text-muted-text hover:text-graphite transition-colors">
+              Delivery Software
+            </a>
+          </li>
+          <li>
+            <a href="/services/custom-software-development/" class="text-muted-text hover:text-graphite transition-colors">
+              Custom Software
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      {/* Column 4: Company Links */}
+      <div class="space-y-3.5">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-graphite">Company</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a href="/about/" class="text-muted-text hover:text-graphite transition-colors">About</a>
+          </li>
+          <li>
+            <a href="/portfolio/" class="text-muted-text hover:text-graphite transition-colors">Our Work</a>
+          </li>
+          <li>
+            <a href="/contact/" class="text-muted-text hover:text-graphite transition-colors">Contact</a>
+          </li>
+          <li>
+            <a href="/request-demo/" class="text-muted-text hover:text-graphite transition-colors">Request a Demo</a>
+          </li>
+          <li>
+            <a href="/get-a-quote/" class="text-muted-text hover:text-graphite transition-colors">Get a Quote</a>
+          </li>
+        </ul>
+      </div>
+
+      {/* Column 5: Contact */}
+      <div class="space-y-3.5">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-graphite">Contact</h3>
+        <ul class="space-y-3 text-sm">
+          {siteConfig.email && (
+            <li>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                class="flex items-start gap-2.5 text-muted-text hover:text-graphite transition-colors"
+              >
+                <Mail className="w-4 h-4 text-brand-violet shrink-0 mt-0.5" aria-hidden="true" />
+                <span class="break-all">{siteConfig.email}</span>
+              </a>
+            </li>
+          )}
+          {siteConfig.phone && (
+            <li>
+              <a
+                href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}
+                class="flex items-start gap-2.5 text-muted-text hover:text-graphite transition-colors"
+              >
+                <Phone className="w-4 h-4 text-brand-violet shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{siteConfig.phone}</span>
+              </a>
+            </li>
+          )}
+          {whatsappUrl && (
+            <li>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-start gap-2.5 text-muted-text hover:text-graphite transition-colors"
+              >
+                <MessageSquare className="w-4 h-4 text-brand-violet shrink-0 mt-0.5" aria-hidden="true" />
+                <span>WhatsApp Enquiry</span>
+              </a>
+            </li>
+          )}
+          <li class="flex items-start gap-2.5 text-muted-text">
+            <MapPin className="w-4 h-4 text-brand-violet shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{siteConfig.locationLabel}</span>
+          </li>
+        </ul>
+
+        {siteConfig.socialLinks.length > 0 && (
+          <div class="pt-2 flex flex-wrap gap-3">
+            {siteConfig.socialLinks.map((social) => (
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs text-muted-text hover:text-graphite underline"
+              >
+                {social.name}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+
+    {/* Bottom Bar */}
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-text">
+      <p>© {currentYear} {siteConfig.companyName}. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="/privacy-policy/" class="hover:text-graphite transition-colors">
+          Privacy Policy
+        </a>
+        <a href="/terms-of-service/" class="hover:text-graphite transition-colors">
+          Terms of Service
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

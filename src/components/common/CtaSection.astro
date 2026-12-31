@@ -1,0 +1,71 @@
+---
+import { buildWhatsAppUrl } from '@/config/site';
+import { ArrowUpRight, MessageSquare } from 'lucide-react';
+
+interface Props {
+  heading?: string;
+  description?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  whatsappMessage?: string;
+}
+
+const {
+  heading = "Let's make technology work for you.",
+  description = 'Tell us what you need. Together, we can find the right digital solution for your business.',
+  primaryLabel = "Let's Talk About Your Business",
+  primaryHref = '/contact/',
+  secondaryLabel = 'Explore Our Solutions',
+  secondaryHref = '/products/',
+  whatsappMessage,
+} = Astro.props;
+
+const whatsappUrl = buildWhatsAppUrl(whatsappMessage);
+---
+
+<section class="py-16 lg:py-20">
+  <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div class="max-w-2xl">
+        <h2 class="text-page-title text-graphite">{heading}</h2>
+        <p class="mt-3 text-base sm:text-lg text-secondary-text leading-relaxed">
+          {description}
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 shrink-0">
+        <a
+          href={primaryHref}
+          class="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-lg bg-graphite hover:bg-graphite-secondary text-white text-sm sm:text-base font-medium transition-colors duration-150 group"
+        >
+          <span>{primaryLabel}</span>
+          <ArrowUpRight
+            className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
+        </a>
+        {secondaryLabel && secondaryHref && (
+          <a
+            href={secondaryHref}
+            class="inline-flex items-center justify-center min-h-[46px] px-6 py-3 rounded-lg border border-[#D0D5DD] hover:border-graphite-secondary bg-white/80 text-graphite text-sm sm:text-base font-medium transition-colors duration-150"
+          >
+            {secondaryLabel}
+          </a>
+        )}
+        {whatsappUrl && (
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-lg border border-[#D0D5DD] hover:border-graphite-secondary bg-white/80 text-graphite text-sm font-medium transition-colors"
+          >
+            <MessageSquare className="w-4 h-4" aria-hidden="true" />
+            <span>WhatsApp</span>
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

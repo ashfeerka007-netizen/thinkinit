@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import { DemoRequestForm } from '@/components/forms/DemoRequestForm';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Request a Demo', url: '/request-demo/' },
+];
+---
+
+<BaseLayout
+  title="Request a Software Demo | ThinkinIT Technologies"
+  description="Schedule a guided demonstration of ThinkinIT Gym Management, Laundry Management, or Salon & Barber Queue Management software."
+  canonicalPath="/request-demo/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="py-10 lg:py-16">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <Breadcrumbs items={breadcrumbs} dark={false} />
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-violet mb-2.5">
+          SOFTWARE DEMONSTRATION
+        </p>
+        <h1 class="text-page-title text-graphite">Experience Our Software in Action.</h1>
+        <p class="mt-4 text-base sm:text-lg text-secondary-text leading-relaxed">
+          Request a guided walkthrough of our software products to see how they fit your daily operations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 lg:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border border-border-slate bg-white p-6 sm:p-8 lg:p-10 shadow-xs">
+        <h2 class="text-2xl font-bold text-text-primary mb-6">Demo Request Details</h2>
+        <DemoRequestForm client:load />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

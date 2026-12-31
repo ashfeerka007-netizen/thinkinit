@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import CtaSection from '@/components/common/CtaSection.astro';
+import { PortfolioGrid } from '@/components/portfolio/PortfolioGrid';
+import { portfolioProjects } from '@/data/portfolio';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Portfolio', url: '/portfolio/' },
+];
+---
+
+<BaseLayout
+  title="Our Website Development Portfolio | ThinkinIT Technologies"
+  description="Explore completed website development projects by ThinkinIT Technologies, including Fortune Nest Resort and Wayanad District Police Co-operative Society."
+  canonicalPath="/portfolio/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="py-10 lg:py-16">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <Breadcrumbs items={breadcrumbs} dark={false} />
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-violet mb-2.5">SELECTED WORK</p>
+        <h1 class="text-page-title text-graphite">Our Work. Your Possibilities.</h1>
+        <p class="mt-4 text-base sm:text-lg text-secondary-text leading-relaxed">
+          Explore how we transform business requirements into meaningful digital experiences.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <PortfolioGrid client:load projects={portfolioProjects} />
+    </div>
+  </section>
+
+  <CtaSection
+    heading="Ready to Launch Your Digital Presence?"
+    description="Tell us about your website or software goals and let us build a tailored solution for your organisation."
+    primaryLabel="Get a Quote"
+    primaryHref="/get-a-quote/"
+    secondaryLabel="Contact Us"
+    secondaryHref="/contact/"
+  />
+</BaseLayout>

@@ -1,0 +1,156 @@
+---
+import { siteConfig } from '@/config/site';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  extraSchema?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title = siteConfig.defaultSeo.title,
+  description = siteConfig.defaultSeo.description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = siteConfig.defaultSeo.ogImage,
+  noindex = false,
+  breadcrumbs = [],
+  extraSchema,
+} = Astro.props;
+
+const normalizedPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
+const canonicalUrl = `${siteConfig.siteUrl}${normalizedPath}`;
+const absoluteOgImage = ogImage.startsWith('http')
+  ? ogImage
+  : `${siteConfig.siteUrl}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
+
+const organizationSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: siteConfig.companyName,
+  alternateName: siteConfig.brandName,
+  url: siteConfig.siteUrl,
+  logo: `${siteConfig.siteUrl}/images/brand/logo.png`,
+  description: siteConfig.description,
+  email: siteConfig.email,
+  areaServed: {
+    '@type': 'Place',
+    name: 'Wayanad, Kerala, India',
+  },
+};
+
+if (siteConfig.phone) {
+  organizationSchema.telephone = siteConfig.phone;
+}
+if (siteConfig.socialLinks.length > 0) {
+  organizationSchema.sameAs = siteConfig.socialLinks.map((s) => s.url);
+}
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteConfig.companyName,
+  url: siteConfig.siteUrl,
+};
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: canonicalUrl,
+  isPartOf: {
+    '@type': 'WebSite',
+    url: siteConfig.siteUrl,
+  },
+};
+
+const breadcrumbSchema =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          item: item.url.startsWith('http') ? item.url : `${siteConfig.siteUrl}${item.url}`,
+        })),
+      }
+    : null;
+
+const schemas: Array<Record<string, unknown>> = [
+  organizationSchema,
+  websiteSchema,
+  webPageSchema,
+];
+if (breadcrumbSchema) schemas.push(breadcrumbSchema);
+if (extraSchema) {
+  if (Array.isArray(extraSchema)) {
+    schemas.push(...extraSchema);
+  } else {
+    schemas.push(extraSchema);
+  }
+}
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#0B1120" />
+
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+{siteConfig.analytics.gscVerification && (
+  <meta name="google-site-verification" content={siteConfig.analytics.gscVerification} />
+)}
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteConfig.companyName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={absoluteOgImage} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={absoluteOgImage} />
+
+<!-- Structured Data -->
+{schemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}
+
+{siteConfig.analytics.gaMeasurementId && (
+  <>
+    <script
+      async
+      src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.analytics.gaMeasurementId}`}
+    />
+    <script
+      is:inline
+      define:vars={{ gaId: siteConfig.analytics.gaMeasurementId }}
+    >
+      window.dataLayer = window.dataLayer || [];
+      function gtag(...args) {
+        window.dataLayer.push(args);
+      }
+      gtag('js', new Date());
+      gtag('config', gaId);
+    </script>
+  </>
+)}

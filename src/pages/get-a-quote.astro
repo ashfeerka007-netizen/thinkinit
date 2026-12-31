@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import { QuoteRequestForm } from '@/components/forms/QuoteRequestForm';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Get a Quote', url: '/get-a-quote/' },
+];
+---
+
+<BaseLayout
+  title="Get a Project Quote | ThinkinIT Technologies"
+  description="Request a custom quote for website development, hospitality websites, accounting software, business management systems, or custom software."
+  canonicalPath="/get-a-quote/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="py-10 lg:py-16">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <Breadcrumbs items={breadcrumbs} dark={false} />
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-violet mb-2.5">
+          PROJECT ENQUIRY
+        </p>
+        <h1 class="text-page-title text-graphite">Tell Us What You Want to Build.</h1>
+        <p class="mt-4 text-base sm:text-lg text-secondary-text leading-relaxed">
+          Share your project scope, required features, and goals so we can prepare a tailored recommendation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 lg:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border border-border-slate bg-white p-6 sm:p-8 lg:p-10 shadow-xs">
+        <h2 class="text-2xl font-bold text-text-primary mb-6">Project Requirements Form</h2>
+        <QuoteRequestForm client:load />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

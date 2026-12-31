@@ -1,0 +1,157 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import { ContactForm } from '@/components/forms/ContactForm';
+import { siteConfig, buildWhatsAppUrl } from '@/config/site';
+import { Mail, MapPin, Phone, MessageSquare, Clock } from 'lucide-react';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Contact', url: '/contact/' },
+];
+
+const whatsappUrl = buildWhatsAppUrl();
+---
+
+<BaseLayout
+  title="Contact ThinkinIT Technologies | Discuss Your Project"
+  description="Contact ThinkinIT Technologies in Wayanad, Kerala to discuss software products, custom software development, or website design."
+  canonicalPath="/contact/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="py-10 lg:py-16">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <Breadcrumbs items={breadcrumbs} dark={false} />
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-violet mb-2.5">CONTACT US</p>
+        <h1 class="text-page-title text-graphite">Let's Talk About Your Business.</h1>
+        <p class="mt-4 text-base sm:text-lg text-secondary-text leading-relaxed">
+          Tell us about your requirements, challenges or ideas. We will help you explore the right technology solution for your business.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        {/* Left Column: Verified Contact Details */}
+        <div class="lg:col-span-5 space-y-6">
+          <div class="rounded-2xl border border-border-slate bg-white p-6 sm:p-8 space-y-6">
+            <div>
+              <h2 class="text-xl font-bold text-text-primary">{siteConfig.companyName}</h2>
+              <p class="text-sm text-text-secondary mt-1">{siteConfig.tagline}</p>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              {siteConfig.email && (
+                <div class="flex items-start gap-3">
+                  <Mail className="w-5 h-5 text-brand-blue shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-text-secondary">
+                      Email
+                    </div>
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      class="font-semibold text-text-primary hover:text-brand-blue break-all"
+                    >
+                      {siteConfig.email}
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              {siteConfig.phone && (
+                <div class="flex items-start gap-3">
+                  <Phone className="w-5 h-5 text-brand-blue shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-text-secondary">
+                      Phone
+                    </div>
+                    <a
+                      href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}
+                      class="font-semibold text-text-primary hover:text-brand-blue"
+                    >
+                      {siteConfig.phone}
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              {whatsappUrl && (
+                <div class="flex items-start gap-3">
+                  <MessageSquare
+                    className="w-5 h-5 text-status-success shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-text-secondary">
+                      WhatsApp
+                    </div>
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-semibold text-status-success hover:underline"
+                    >
+                      Start a WhatsApp Conversation
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              <div class="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-brand-blue shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-text-secondary">
+                    Location
+                  </div>
+                  <p class="font-semibold text-text-primary">{siteConfig.locationLabel}</p>
+                </div>
+              </div>
+
+              {siteConfig.businessHours && (
+                <div class="flex items-start gap-3">
+                  <Clock className="w-5 h-5 text-brand-blue shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-text-secondary">
+                      Business Hours
+                    </div>
+                    <p class="font-semibold text-text-primary">{siteConfig.businessHours}</p>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-border-slate bg-white p-6 space-y-3">
+            <h3 class="text-base font-bold text-text-primary">Looking for a Product Demo or Quote?</h3>
+            <p class="text-sm text-text-secondary">
+              Use our dedicated forms for faster routing of software demonstrations or custom project estimates.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a
+                href="/request-demo/"
+                class="text-sm font-semibold text-brand-blue hover:underline"
+              >
+                Request a Demo →
+              </a>
+              <a
+                href="/get-a-quote/"
+                class="text-sm font-semibold text-brand-blue hover:underline"
+              >
+                Get a Quote →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Contact Form */}
+        <div class="lg:col-span-7 rounded-2xl border border-border-slate bg-white p-6 sm:p-8 lg:p-10">
+          <h2 class="text-2xl font-bold text-text-primary mb-6">Send Us a Message</h2>
+          <ContactForm client:load />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
