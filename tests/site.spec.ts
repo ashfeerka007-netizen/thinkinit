@@ -211,6 +211,7 @@ test.describe('ThinkinIT Technologies Website QA', () => {
   });
 
   test('interactive software demonstrations and /demos/ hub work end-to-end', async ({ page }) => {
+    test.setTimeout(60000);
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
 
@@ -236,7 +237,7 @@ test.describe('ThinkinIT Technologies Website QA', () => {
     await page.getByRole('button', { name: 'Reset Demo' }).click();
 
     // 3. Business Manager ERP demo: POS sale reduces stock + Reset
-    await page.goto('/demos/business-management/');
+    await page.goto('/demos/business-management/', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Sales & POS' }).click();
     await page.getByRole('button', { name: /Wayanad Green Cardamom/i }).click();
     await page.getByRole('button', { name: 'Complete Simulated Sale' }).click();

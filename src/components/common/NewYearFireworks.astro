@@ -1,0 +1,292 @@
+---
+// Temporary New Year 2027 Fireworks Celebration (active exclusively on 1 Jan 2027 IST)
+---
+
+<canvas
+  id="ny2027-fireworks-canvas"
+  class="new-year-fireworks hidden"
+  aria-hidden="true"
+></canvas>
+
+<style>
+  .new-year-fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    pointer-events: none;
+    z-index: 100;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const start = Date.parse('2027-01-01T00:00:00+05:30');
+    const end = Date.parse('2027-01-02T00:00:00+05:30');
+    const now = Date.now();
+    const isCelebrationDay = now >= start && now < end;
+
+    if (!isCelebrationDay) return;
+
+    const greetingEl = document.getElementById('ny2027-greeting');
+    const canvas = document.getElementById('ny2027-fireworks-canvas');
+    if (!canvas || !(canvas instanceof HTMLCanvasElement)) return;
+
+    const SESSION_KEY = 'thinkinit_ny2027_played';
+    let alreadyPlayed = false;
+    try {
+      alreadyPlayed = sessionStorage.getItem(SESSION_KEY) === '1';
+    } catch {
+      alreadyPlayed = false;
+    }
+
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (greetingEl) {
+      greetingEl.textContent = 'Happy New Year 2027!';
+      requestAnimationFrame(() => {
+        greetingEl.classList.remove('opacity-0');
+        greetingEl.classList.add('opacity-100');
+      });
+
+      if (!prefersReducedMotion) {
+        window.setTimeout(() => {
+          greetingEl.classList.remove('opacity-100');
+          greetingEl.classList.add('opacity-0');
+        }, 13200);
+      }
+    }
+
+    if (alreadyPlayed || prefersReducedMotion) {
+      canvas.remove();
+      return;
+    }
+
+    try {
+      sessionStorage.setItem(SESSION_KEY, '1');
+    } catch {
+      // Ignore storage restrictions
+    }
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      canvas.remove();
+      return;
+    }
+
+    canvas.classList.remove('hidden');
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const isMobile = width < 768;
+    const COLORS = [
+      '#7C5CFC', // Think Violet
+      '#5B3FD9', // Deep Violet for light-bg contrast
+      '#F5B921', // Spark Gold
+      '#D99B08', // Rich Amber Gold for light-bg contrast
+      '#0C1638', // Deep Navy
+    ];
+
+    const rockets = [];
+    const particles = [];
+
+    const spawnRocket = (side, burstScale = 1) => {
+      const startX =
+        side === 'left'
+          ? width * (isMobile ? 0.08 : 0.06 + Math.random() * 0.08)
+          : width * (isMobile ? 0.92 : 0.86 + Math.random() * 0.08);
+      const targetX =
+        side === 'left'
+          ? width * (isMobile ? 0.14 + Math.random() * 0.14 : 0.1 + Math.random() * 0.14)
+          : width * (isMobile ? 0.72 + Math.random() * 0.14 : 0.76 + Math.random() * 0.14);
+      const targetY = height * (isMobile ? 0.16 + Math.random() * 0.16 : 0.16 + Math.random() * 0.22);
+
+      const durationFrames = isMobile ? 34 : 38;
+      const vx = (targetX - startX) / durationFrames;
+      const gravity = 0.14;
+      const vy = (targetY - height - 0.5 * gravity * durationFrames * durationFrames) / durationFrames;
+
+      rockets.push({
+        x: startX,
+        y: height + 8,
+        vx,
+        vy,
+        gravity,
+        targetY,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        trail: [],
+        burstScale,
+      });
+    };
+
+    const explode = (x, y, primaryColor, burstScale) => {
+      const baseCount = isMobile ? 26 : 46;
+      const count = Math.max(14, Math.round(baseCount * burstScale));
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const speed = (isMobile ? 1.6 : 2.2) + Math.random() * (isMobile ? 2.2 : 3.4);
+        const color =
+          Math.random() > 0.32
+            ? primaryColor
+            : COLORS[Math.floor(Math.random() * COLORS.length)];
+
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.0085 + Math.random() * 0.007,
+          size: (isMobile ? 1.6 : 2.1) + Math.random() * 1.4,
+          color,
+          trail: [],
+        });
+      }
+    };
+
+    // Staggered launches concentrated along hero left/right edges (~14s celebration)
+    const launchSchedule = isMobile
+      ? [
+          { t: 250, side: 'left', scale: 1.0 },
+          { t: 1100, side: 'right', scale: 1.0 },
+          { t: 2400, side: 'left', scale: 0.95 },
+          { t: 3700, side: 'right', scale: 0.95 },
+          { t: 5200, side: 'left', scale: 0.85 },
+          { t: 6800, side: 'right', scale: 0.85 },
+          { t: 8400, side: 'left', scale: 0.75 },
+          { t: 9800, side: 'right', scale: 0.7 },
+        ]
+      : [
+          { t: 250, side: 'left', scale: 1.05 },
+          { t: 750, side: 'right', scale: 1.05 },
+          { t: 1800, side: 'left', scale: 1.0 },
+          { t: 2600, side: 'right', scale: 1.0 },
+          { t: 3800, side: 'left', scale: 0.95 },
+          { t: 4800, side: 'right', scale: 0.95 },
+          { t: 6100, side: 'left', scale: 0.9 },
+          { t: 7200, side: 'right', scale: 0.85 },
+          { t: 8400, side: 'left', scale: 0.8 },
+          { t: 9400, side: 'right', scale: 0.75 },
+          { t: 10500, side: 'left', scale: 0.65 },
+        ];
+
+    const startTime = performance.now();
+    let nextLaunchIdx = 0;
+    let rafId = 0;
+    const TOTAL_DURATION_MS = 14000;
+
+    const tick = (nowTs) => {
+      const elapsed = nowTs - startTime;
+
+      while (nextLaunchIdx < launchSchedule.length && elapsed >= launchSchedule[nextLaunchIdx].t) {
+        const item = launchSchedule[nextLaunchIdx];
+        spawnRocket(item.side, item.scale);
+        nextLaunchIdx++;
+      }
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Global fade-out in the final 1.8s
+      const globalFade = elapsed > TOTAL_DURATION_MS - 1800
+        ? Math.max(0, (TOTAL_DURATION_MS - elapsed) / 1800)
+        : 1;
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 6) r.trail.shift();
+
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += r.gravity;
+
+        // Draw rocket trail
+        for (let t = 0; t < r.trail.length; t++) {
+          const pt = r.trail[t];
+          ctx.globalAlpha = ((t + 1) / r.trail.length) * 0.55 * globalFade;
+          ctx.fillStyle = r.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalAlpha = 0.9 * globalFade;
+        ctx.fillStyle = r.color;
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (r.vy >= 0 || r.y <= r.targetY) {
+          explode(r.x, r.y, r.color, r.burstScale);
+          rockets.splice(i, 1);
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.trail.push({ x: p.x, y: p.y });
+        if (p.trail.length > 4) p.trail.shift();
+
+        p.vx *= 0.985;
+        p.vy = p.vy * 0.985 + 0.045;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0.02) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        for (let t = 0; t < p.trail.length; t++) {
+          const pt = p.trail[t];
+          ctx.globalAlpha = p.alpha * ((t + 1) / p.trail.length) * 0.35 * globalFade;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, p.size * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalAlpha = p.alpha * globalFade;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.globalAlpha = 1;
+
+      if (elapsed < TOTAL_DURATION_MS && (nextLaunchIdx < launchSchedule.length || rockets.length > 0 || particles.length > 0)) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        cleanup();
+      }
+    };
+
+    const cleanup = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      ctx.clearRect(0, 0, width, height);
+      canvas.remove();
+    };
+
+    rafId = requestAnimationFrame(tick);
+  })();
+</script>

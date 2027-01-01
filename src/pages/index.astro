@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/common/SectionHeading.astro';
 import { ConnectedBusinessWorld } from '@/components/visuals/ConnectedBusinessWorld';
+import NewYearFireworks from '@/components/common/NewYearFireworks.astro';
 import { ProductShowcase } from '@/components/products/ProductShowcase';
 import { productMediaSets } from '@/data/productAssets';
 import { CustomWebsiteMiniPreview } from '@/components/demos/custom-website/CustomWebsiteMiniPreview';
@@ -146,7 +147,13 @@ const faqSchema = {
             INNOVATE. INTEGRATE. ELEVATE
           </p>
 
-          <h1 class="mt-5 text-hero text-graphite-secondary">
+          <p
+            id="ny2027-greeting"
+            aria-live="polite"
+            class="mt-2 h-5 text-xs sm:text-sm font-semibold text-brand-violet opacity-0 transition-opacity duration-700 pointer-events-none select-none"
+          ></p>
+
+          <h1 class="mt-2 text-hero text-graphite-secondary">
             Life needs technology.<br />
             We make it simple.
           </h1>
@@ -555,4 +562,5 @@ const faqSchema = {
 
   {/* 11. FINAL CTA */}
   <CtaSection />
+  <NewYearFireworks />
 </BaseLayout>
