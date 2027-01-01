@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import { BusinessExpandedDemo } from '@/components/demos/business-management/BusinessExpandedDemo';
+import { DemoCTA } from '@/components/demos/shared/DemoCTA';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Live Demos', url: '/demos/' },
+  { name: 'Business Management Demo', url: '/demos/business-management/' },
+];
+---
+
+<BaseLayout
+  title="ThinkinIT Business Manager — Concept Demo | ThinkinIT"
+  description="Interactive ERP and business management concept demo featuring inventory controls, simulated POS billing, purchase entries, and revenue analytics."
+  canonicalPath="/demos/business-management/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="py-10 lg:py-14">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <Breadcrumbs items={breadcrumbs} dark={false} />
+      <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-brand-violet">
+        INTERACTIVE CONCEPT DEMO · BUSINESS MANAGEMENT &amp; ERP
+      </p>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-bold text-graphite">
+        ThinkinIT Business Manager — Concept Demo
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-secondary-text max-w-2xl">
+        Test inventory filtering, stock adjustments, simulated POS sales billing, and purchase entries using fictional retail store data.
+      </p>
+
+      <div class="mt-8">
+        <BusinessExpandedDemo client:load />
+      </div>
+
+      <DemoCTA
+        serviceId="business-management"
+        serviceSlug="business-management-software"
+        serviceName="Business Management Software"
+      />
+    </div>
+  </section>
+</BaseLayout>

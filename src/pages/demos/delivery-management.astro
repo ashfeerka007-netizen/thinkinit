@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import { DeliveryExpandedDemo } from '@/components/demos/delivery-management/DeliveryExpandedDemo';
+import { DemoCTA } from '@/components/demos/shared/DemoCTA';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Live Demos', url: '/demos/' },
+  { name: 'Delivery Management Demo', url: '/demos/delivery-management/' },
+];
+---
+
+<BaseLayout
+  title="ThinkinIT Delivery — Concept Demo | ThinkinIT"
+  description="Interactive delivery management concept demo with synchronised dispatch workspace, partner mobile app, simulated route tracking, and settlement overview."
+  canonicalPath="/demos/delivery-management/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="py-10 lg:py-14">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <Breadcrumbs items={breadcrumbs} dark={false} />
+      <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-brand-violet">
+        INTERACTIVE CONCEPT DEMO · DELIVERY &amp; LOGISTICS
+      </p>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-bold text-graphite">
+        ThinkinIT Delivery — Concept Demo
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-secondary-text max-w-2xl">
+        Assign sample delivery partners, advance order statuses from either the dispatch table or companion mobile app, and inspect live settlement calculations.
+      </p>
+
+      <div class="mt-8">
+        <DeliveryExpandedDemo client:load />
+      </div>
+
+      <DemoCTA
+        serviceId="delivery-management"
+        serviceSlug="delivery-management-software"
+        serviceName="Delivery Management Software"
+      />
+    </div>
+  </section>
+</BaseLayout>

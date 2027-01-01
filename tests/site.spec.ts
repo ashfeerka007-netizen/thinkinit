@@ -75,7 +75,7 @@ test.describe('ThinkinIT Technologies Website QA', () => {
     await page.keyboard.press('Escape');
     await expect(productsBtn).toHaveAttribute('aria-expanded', 'false');
 
-    const servicesBtn = page.getByRole('button', { name: 'Services' });
+    const servicesBtn = page.locator('header').getByRole('button', { name: 'Services' });
     await servicesBtn.click();
     await expect(servicesBtn).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByRole('link', { name: /Accounting Software/i }).first()).toBeVisible();
@@ -208,5 +208,64 @@ test.describe('ThinkinIT Technologies Website QA', () => {
     await expect(page.getByRole('dialog', { name: 'FlyNest fullscreen preview' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog', { name: 'FlyNest fullscreen preview' })).toBeHidden();
+  });
+
+  test('interactive software demonstrations and /demos/ hub work end-to-end', async ({ page }) => {
+    test.setTimeout(60000);
+    const errors: string[] = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    // 1. /demos/ hub & thumbnails
+    await page.goto('/demos/', { waitUntil: 'networkidle' });
+    await expect(
+      page.getByRole('heading', { name: 'Experience what technology can do for your business.' })
+    ).toBeVisible();
+    for (const img of await page.locator('img').all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect(img).toHaveJSProperty('complete', true);
+      const nw = await img.evaluate((el: HTMLImageElement) => el.naturalWidth);
+      expect(nw).toBeGreaterThan(0);
+    }
+
+    // 2. Accounting demo: balanced voucher entry + Trial Balance + Reset
+    await page.goto('/demos/accounting/');
+    await page.getByRole('button', { name: 'New Voucher' }).click();
+    await page.getByRole('button', { name: 'Post Voucher' }).click();
+    await expect(page.getByText('Sample customer receipt entry').first()).toBeVisible();
+    await page.getByRole('button', { name: 'Trial Balance' }).click();
+    await expect(page.getByText('Debit = Credit Verified')).toBeVisible();
+    await page.getByRole('button', { name: 'Reset Demo' }).click();
+
+    // 3. Business Manager ERP demo: POS sale reduces stock + Reset
+    await page.goto('/demos/business-management/', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Sales & POS' }).click();
+    await page.getByRole('button', { name: /Wayanad Green Cardamom/i }).click();
+    await page.getByRole('button', { name: 'Complete Simulated Sale' }).click();
+    await expect(page.getByText(/Simulated bill completed/i)).toBeVisible();
+    await page.getByRole('button', { name: 'Reset Demo' }).click();
+
+    // 4. Delivery demo: mobile partner action updates dispatch + Reset
+    await page.goto('/demos/delivery-management/');
+    await page.getByRole('button', { name: 'Accept Assignment', exact: true }).click();
+    await expect(page.getByText('Partner Assigned').first()).toBeVisible();
+    await page.getByRole('button', { name: 'Reset Demo' }).click();
+
+    // 5. Custom Website demo: device switching & internal navigation
+    await page.goto('/demos/custom-website/');
+    await page.getByRole('button', { name: 'Mobile', exact: true }).click();
+    await page.getByRole('button', { name: 'Toggle sample mobile menu' }).click();
+    await page.getByRole('button', { name: 'services', exact: true }).click();
+    await expect(page.getByText('Our Design & Build Services')).toBeVisible();
+
+    // 6. Workflow Studio demo: advance stage & CTA link
+    await page.goto('/demos/custom-software/');
+    await page.getByRole('button', { name: /Advance to Approval/i }).click();
+    await expect(page.getByText(/Stage advanced to Approval/i)).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Request a Similar Solution' })).toHaveAttribute(
+      'href',
+      '/get-a-quote/?service=custom-software'
+    );
+
+    expect(errors).toEqual([]);
   });
 });

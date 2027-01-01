@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import { AccountingExpandedDemo } from '@/components/demos/accounting/AccountingExpandedDemo';
+import { DemoCTA } from '@/components/demos/shared/DemoCTA';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Live Demos', url: '/demos/' },
+  { name: 'Accounting Software Demo', url: '/demos/accounting/' },
+];
+---
+
+<BaseLayout
+  title="ThinkinIT Accounting — Concept Demo | ThinkinIT"
+  description="Interactive double-entry accounting software concept demo with voucher entry, General Ledger, Trial Balance, Profit & Loss, and Balance Sheet."
+  canonicalPath="/demos/accounting/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="py-10 lg:py-14">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <Breadcrumbs items={breadcrumbs} dark={false} />
+      <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-brand-violet">
+        INTERACTIVE CONCEPT DEMO · FINANCE &amp; ACCOUNTING
+      </p>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-bold text-graphite">
+        ThinkinIT Accounting — Concept Demo
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-secondary-text max-w-2xl">
+        Explore a simplified double-entry accounting workspace. Post sample vouchers, validate debit-credit parity, and see Trial Balance, P&amp;L, and Balance Sheet reports update live.
+      </p>
+
+      <div class="mt-8">
+        <AccountingExpandedDemo client:load />
+      </div>
+
+      <DemoCTA
+        serviceId="accounting-software"
+        serviceSlug="accounting-software-development"
+        serviceName="Accounting Software"
+      />
+    </div>
+  </section>
+</BaseLayout>
